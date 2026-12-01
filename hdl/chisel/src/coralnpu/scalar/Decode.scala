@@ -23,6 +23,7 @@ import chisel3._
 import chisel3.util._
 import common._
 import coralnpu.float.{FloatInstruction, FloatOpcode}
+import coralnpu.hive.{HiveEncoding, HiveIssue, HiveTrap}
 import coralnpu.rvv._
 
 class DecodedInstruction(p: Parameters) extends Bundle {
@@ -151,6 +152,9 @@ class DecodedInstruction(p: Parameters) extends Bundle {
 
   val rvv = Option.when(p.enableRvv)(Valid(new RvvCompressedInstruction(p)))
 
+  // The custom-0 opcode, whose fields only Queen decodes.
+  val hive = Option.when(p.hive.enable)(Bool())
+
   val float = Option.when(p.enableFloat)(Valid(new FloatInstruction(p)))
 
   def isAluImm(): Bool = {
@@ -199,7 +203,7 @@ class DecodedInstruction(p: Parameters) extends Bundle {
   // dispatched on the same cycle.
   def forceSlot0Only(): Bool = {
     isFency() || isCsr() || isFloat() || rvvReadsFloatRs1() || rvvWritesFrd() || isVtdiscard() ||
-    isMisalignedBr()
+    isMisalignedBr() || hiveRun()
   }
 
   // Checks if an instruction is a jump or changes context switch. Instructions
@@ -248,6 +252,37 @@ class DecodedInstruction(p: Parameters) extends Bundle {
     rvv.map(_.valid).getOrElse(false.B)
   }
 
+  def isHive(): Bool = {
+    hive.getOrElse(false.B)
+  }
+
+  // A QRD writes the register Queen answers with; a QWR writes none.
+  def hiveWritesRd(): Bool = {
+    if (p.hive.enable) {
+      HiveEncoding.writesRd(inst)
+    } else {
+      false.B
+    }
+  }
+
+  // The encodings Queen rejects whatever its state. Queen only sees an instruction once it is
+  // the oldest one left, and the core cannot undo what the younger instructions have written by
+  // then, so these trap at dispatch and never reach Queen.
+  def hiveIllegal(): Bool = {
+    if (p.hive.enable) {
+      isHive() && HiveEncoding.illegal(inst)
+    } else {
+      false.B
+    }
+  }
+
+  // Queen takes a RUN only to find the job queue empty, which it reports when the instruction is
+  // the oldest one left, so a RUN goes alone and nothing follows it until it has retired.
+  def hiveRun(): Bool = {
+    if (p.hive.enable) isHive() && HiveEncoding.isRun(inst) && !hiveIllegal()
+    else false.B
+  }
+
   def readsTile(): Bool = {
     if (p.enableVme) {
       rvv.map(r => r.valid && r.bits.readsTile()).getOrElse(false.B)
@@ -288,15 +323,16 @@ class DecodedInstruction(p: Parameters) extends Bundle {
     }
   }
 
+  // A Hive instruction's rs1 and rs2 are Queen's to interpret, so both are read.
   def readsRs1(): Bool = {
     isCondBr() || isAluReg() || isAluImm() || isAlu1Bit() || isAlu2Bit() ||
-    isCsr() || isMul() || isDvu() || jalr || floatReadsScalarRs1() ||
+    isCsr() || isMul() || isDvu() || jalr || floatReadsScalarRs1() || isHive() ||
     (if (p.enableRvv) { rvv.get.valid && rvv.get.bits.readsRs1() }
      else { false.B })
   }
   def readsRs2(): Bool = {
     isCondBr() || isAluReg() || isAlu2Bit() || isScalarStore() || isCsrReg() ||
-    isMul() || isDvu() ||
+    isMul() || isDvu() || isHive() ||
     (if (p.enableRvv) { rvv.get.valid && rvv.get.bits.readsRs2() }
      else { false.B })
   }
@@ -384,6 +420,15 @@ class Dispatch(p: Parameters) extends Module {
     val vmeVsDirty       = Option.when(p.enableVme)(Output(Bool()))
     val vmeFpDirty       = Option.when(p.enableVme && p.enableFloat)(Output(Bool()))
 
+    // Hive interface
+    val hive      = Option.when(p.hive.enable)(Vec(p.instructionLanes, Decoupled(new HiveIssue)))
+    val hiveQrd   = Option.when(p.hive.enable)(Output(Vec(p.instructionLanes, Bool())))
+    val hiveStale = Option.when(p.hive.enable)(Input(Bool()))
+    // An illegal Hive instruction in the fetch lanes, trapped here and never sent to Queen.
+    val hiveFault = Option.when(p.hive.enable)(Output(Vec(p.instructionLanes, Bool())))
+    // A RUN is in the retirement buffer or the command queue.
+    val hiveRunActive = Option.when(p.hive.enable)(Input(Bool()))
+
     // Float interface
     val float  = Option.when(p.enableFloat)(Decoupled(new FloatInstruction(p)))
     val csrFrm = Option.when(p.enableFloat)(Input(UInt(3.W)))
@@ -431,13 +476,15 @@ class DispatchV2(p: Parameters) extends Dispatch(p) {
   // Scalar Scoreboard
   val rdAddr   = io.inst.map(_.bits.inst(11, 7))
   val writesRd = decodedInsts.map(d =>
-    (!d.isVector() && !d.isScalarStore() && !d.isCondBr() && !d.isFloat()) ||
+    (!d.isVector() && !d.isHive() && !d.isScalarStore() && !d.isCondBr() && !d.isFloat()) ||
       (d.isFloat() && d.floatWritesRd()) ||
       d.rvvWritesRd()
   )
+  val writesRdHive = if (p.hive.enable) writesRd.zip(decodedInsts).map { case (w, d) => w || d.hiveWritesRd() }
+  else writesRd
 
   val rdScoreboard = (0 until p.instructionLanes).map { i =>
-    val rdOneHot = MuxOR(writesRd(i), UIntToOH(rdAddr(i), p.scalarRegCount))
+    val rdOneHot = MuxOR(writesRdHive(i), UIntToOH(rdAddr(i), p.scalarRegCount))
     Cat(rdOneHot(p.scalarRegCount - 1, 1), 0.U(1.W))
   }
   val scoreboardScan = rdScoreboard.scan(0.U(p.scalarRegCount.W))(_ | _)
@@ -710,6 +757,27 @@ class DispatchV2(p: Parameters) extends Dispatch(p) {
   }
 
   // ---------------------------------------------------------------------------
+  // Hive Interlock
+  // The command queue holds a Hive instruction until nothing older is left in the retirement
+  // buffer; Queen has no way to cancel an instruction it has taken. The queue's ready covers its
+  // space, and a Hive instruction also waits until Queen has answered every read a trap left.
+  // Lanes of one cycle are independent of each other here. Queen's answer to a RUN can be a
+  // trap, so a RUN goes alone and, once dispatched, holds every lane until it has retired.
+  val hiveInterlock = if (p.hive.enable) {
+    decodedInsts.map(x => !x.hive.get || !io.hiveStale.get)
+  } else {
+    Seq.fill(p.instructionLanes)(true.B)
+  }
+
+  // An illegal Hive instruction raises the trap the undef lane of FaultManager takes, so like an
+  // undef it leaves from slot 0 only.
+  val hiveIllegalInterlock = if (p.hive.enable) {
+    (0 until p.instructionLanes).map(i => (i == 0).B || !decodedInsts(i).hiveIllegal())
+  } else {
+    Seq.fill(p.instructionLanes)(true.B)
+  }
+
+  // ---------------------------------------------------------------------------
   // LSU Interlock
   val isLsu        = decodedInsts.map(x => x.isLsu())
   val isLsuCount   = isLsu.scan(0.U(4.W))(_ + _)
@@ -771,7 +839,10 @@ class DispatchV2(p: Parameters) extends Dispatch(p) {
       // rvvLsuInterlock(i) &&  // Dispatch only one Rvv LsuOp
       lsuInterlock(i) &&                     // Ensure lsu instructions can be dispatched into queue
       rvvInterlock(i) &&                     // Ensure rvv instructions can be dispatched into queue
+      hiveInterlock(i) &&                    // Hive waits for Queen to owe no stale answer
+      hiveIllegalInterlock(i) &&             // An illegal Hive instruction leaves from slot 0 only
       !undefInterlock(i) &&                  // Ensure undef is only dispatched from first slot
+      !io.hiveRunActive.getOrElse(false.B) && // Hold every lane while a RUN is in flight
       (i.U < io.retirement_buffer_nSpace) && // Retirement buffer needs space for our slot
       !io.retirement_buffer_trap_pending &&  // Stall dispatch when a trap is pending
       (!decodedInsts(i)
@@ -782,10 +853,87 @@ class DispatchV2(p: Parameters) extends Dispatch(p) {
       mpauseInterlock(i)
   )
 
+  // ---------------------------------------------------------------------------
+  // Dispatch debug observation
+  // canDispatch and the interlocks above are anonymous combinational nodes, so
+  // firtool inlines them into their consumers and they carry no name in the
+  // waveform. This bundle keeps one named copy of every dispatch gate so a stall
+  // can be attributed to a specific term. Observation only: nothing here feeds
+  // back into the dispatch logic.
+  val dbg = Wire(new Bundle {
+    val halted                   = Bool()
+    val interlock                = Bool()
+    val canDispatch              = Vec(p.instructionLanes, Bool())
+    val jumped                   = Vec(p.instructionLanes, Bool())
+    val readAfterWrite           = Vec(p.instructionLanes, Bool())
+    val writeAfterWrite          = Vec(p.instructionLanes, Bool())
+    val floatReadAfterWrite      = Vec(p.instructionLanes, Bool())
+    val floatWriteAfterWrite     = Vec(p.instructionLanes, Bool())
+    val branchInterlock          = Vec(p.instructionLanes, Bool())
+    val fence                    = Vec(p.instructionLanes, Bool())
+    val slot0Interlock           = Vec(p.instructionLanes, Bool())
+    val rvvConfigInterlock       = Vec(p.instructionLanes, Bool())
+    val rvvVstartInterlock       = Vec(p.instructionLanes, Bool())
+    val rvvDynamicInterlock      = Vec(p.instructionLanes, Bool())
+    val vmeMsOffInterlock        = Vec(p.instructionLanes, Bool())
+    val vmeDiscardVillInterlock  = Vec(p.instructionLanes, Bool())
+    val rvvVillRobEmptyInterlock = Vec(p.instructionLanes, Bool())
+    val lsuInterlock             = Vec(p.instructionLanes, Bool())
+    val rvvInterlock             = Vec(p.instructionLanes, Bool())
+    val hiveInterlock            = Vec(p.instructionLanes, Bool())
+    val undefInterlock           = Vec(p.instructionLanes, Bool())
+    val singleStepInterlock      = Vec(p.instructionLanes, Bool())
+    val mpauseInterlock          = Vec(p.instructionLanes, Bool())
+    val robSpace                 = Vec(p.instructionLanes, Bool())
+    val csrWaitRob               = Vec(p.instructionLanes, Bool())
+    val misalignedBrWaitRob      = Vec(p.instructionLanes, Bool())
+  })
+  dontTouch(dbg)
+
+  dbg.halted    := io.halted
+  dbg.interlock := io.interlock
+
+  dbg.canDispatch              := VecInit(canDispatch)
+  dbg.jumped                   := VecInit(jumped.take(p.instructionLanes))
+  dbg.readAfterWrite           := VecInit(readAfterWrite)
+  dbg.writeAfterWrite          := VecInit(writeAfterWrite)
+  dbg.floatReadAfterWrite      := VecInit(floatReadAfterWrite)
+  dbg.floatWriteAfterWrite     := VecInit(floatWriteAfterWrite)
+  dbg.branchInterlock          := VecInit(branchInterlock)
+  dbg.fence                    := VecInit(fence)
+  dbg.slot0Interlock           := VecInit(slot0Interlock)
+  dbg.rvvConfigInterlock       := VecInit(rvvConfigInterlock)
+  dbg.rvvVstartInterlock       := VecInit(rvvVstartInterlock)
+  dbg.rvvDynamicInterlock      := VecInit(rvvDynamicInterlock)
+  dbg.vmeMsOffInterlock        := VecInit(vmeMsOffInterlock)
+  dbg.vmeDiscardVillInterlock  := VecInit(vmeDiscardVillInterlock)
+  dbg.rvvVillRobEmptyInterlock := VecInit(rvvVillRobEmptyInterlock)
+  dbg.lsuInterlock             := VecInit(lsuInterlock)
+  dbg.rvvInterlock             := VecInit(rvvInterlock)
+  dbg.hiveInterlock            := VecInit(hiveInterlock)
+  dbg.undefInterlock           := VecInit(undefInterlock)
+  dbg.singleStepInterlock      := VecInit(singleStepInterlock)
+  dbg.mpauseInterlock          := VecInit(mpauseInterlock)
+
+  // These three gates are written inline in canDispatch above; keep them in sync.
+  dbg.robSpace := VecInit((0 until p.instructionLanes).map(i =>
+    i.U < io.retirement_buffer_nSpace))
+  dbg.csrWaitRob := VecInit((0 until p.instructionLanes).map(i =>
+    !decodedInsts(i).isCsr() || io.retirement_buffer_empty))
+  dbg.misalignedBrWaitRob := VecInit((0 until p.instructionLanes).map(i =>
+    !decodedInsts(i).isMisalignedBr() || io.retirement_buffer_empty))
+
   io.undefFault := (0 until p.instructionLanes).map(i =>
     if (i == 0) { canDispatch(0) && decodedInsts(0).undef }
     else { false.B }
   )
+
+  if (p.hive.enable) {
+    io.hiveFault.get := VecInit((0 until p.instructionLanes).map(i =>
+      if (i == 0) { canDispatch(0) && decodedInsts(0).hiveIllegal() }
+      else { false.B }
+    ))
+  }
 
   // ---------------------------------------------------------------------------
   // Try-dispatch loop.
@@ -1075,6 +1223,14 @@ class DispatchV2(p: Parameters) extends Dispatch(p) {
     }
 
     // -------------------------------------------------------------------------
+    // Hive
+    if (p.hive.enable) {
+      io.hive.get(i).valid     := tryDispatch && d.hive.get && !d.hiveIllegal()
+      io.hive.get(i).bits.pc    := io.inst(i).bits.addr(31, 0)
+      io.hive.get(i).bits.inst  := io.inst(i).bits.inst
+    }
+
+    // -------------------------------------------------------------------------
     // Floating point
     if (p.enableFloat && (i == 0)) {
       io.float.get.valid := tryDispatch && d.float.get.valid && !(d.isFloatLoad() || d
@@ -1096,6 +1252,7 @@ class DispatchV2(p: Parameters) extends Dispatch(p) {
       Seq(io.alu(i).fire, io.bru(i).fire, io.mlu(i).fire, io.dvu(i).fire, io.lsu(i).fire) ++
         Option.when(i == 0)(Seq(io.csr.valid, fenceValid)).getOrElse(Seq()) ++
         Option.when(p.enableRvv)(Seq(io.rvv.get(i).fire)).getOrElse(Seq()) ++
+        Option.when(p.hive.enable)(Seq(io.hive.get(i).fire)).getOrElse(Seq()) ++
         Option.when(p.enableFloat && i == 0)(Seq(io.float.get.fire)).getOrElse(Seq())
     lastReady(i + 1) := dispatched.reduce(_ || _)
   }
@@ -1193,8 +1350,16 @@ class DispatchV2(p: Parameters) extends Dispatch(p) {
          else { false.B }) ||
         (io.bru(i).valid && (io.bru(i).bits.op.isOneOf(BruOp.JAL, BruOp.JALR)) && rdAddr(i) =/= 0.U)
 
-    io.rdMark(i).valid := rdMark_valid
+    val rdMark_hive =
+      if (p.hive.enable) rdMark_valid || io.hiveQrd.get(i)
+      else rdMark_valid
+
+    io.rdMark(i).valid := rdMark_hive
     io.rdMark(i).addr  := rdAddr(i)
+
+    if (p.hive.enable) {
+      io.hiveQrd.get(i) := io.hive.get(i).fire && d.hiveWritesRd()
+    }
 
     // Set floating point registers to write
     if (p.enableFloat && (i == 0)) {
@@ -1475,11 +1640,16 @@ object DecodeInstruction {
       d.rvv.get := RvvCompressedInstruction.from_uncompressed(p, op, addr)
     }
 
+    if (p.hive.enable) {
+      d.hive.get := HiveEncoding.isHive(op)
+    }
+
     // Generate the undefined opcode.
     val decodedSignals: Seq[UInt] = tbl.map { case (name, _) => d.elements(name).asUInt } ++
       Seq(
         d.rvv.map(_.valid.asUInt).getOrElse(0.U(1.W)),
-        d.float.map(_.valid.asUInt).getOrElse(0.U(1.W))
+        d.float.map(_.valid.asUInt).getOrElse(0.U(1.W)),
+        d.hive.map(_.asUInt).getOrElse(0.U(1.W))
       )
     val decoded = Cat(decodedSignals)
 

@@ -60,6 +60,13 @@ object MemoryRegions {
   }
 }
 
+class HiveParameters(
+    var enable: Boolean = false,
+    // gemm_a/b/scale_a/scale_b/c/c_scale, dma0_rd/wr, dma1_rd/wr, sched
+    val masterPorts: Int = 11,
+    val addrBits: Int = 40
+)
+
 object Parameters {
   val itcmSizeKBytesDefault = 8  // default itcm size for current IP design
   val dtcmSizeKBytesDefault = 32 // default dtcm size for current IP design
@@ -129,6 +136,17 @@ class Parameters(var m: Seq[MemoryRegion] = Seq(), val hartId: Int = 0, var xlen
   var enableVectorBf16 = false
 
   var enableDma = false
+
+  // Nested on purpose: EmitParametersHeader reflects over Int/Bool fields, so a
+  // top-level flag would add a KP_ macro to every target's parameters header.
+  var hive = new HiveParameters
+  def hiveTlParams: TLULParameters = {
+    new TLULParameters(
+      dataBits = axi2DataBits,
+      addrBits = hive.addrBits,
+      idBits = axi2IdBits
+    )
+  }
   // Pipeline stages for FPU (default 4 stages; set to 5 for ultra-high-frequency/1GHz targets)
   var fpuPipeRegs: Int = 4
   // Use the Div/Sqrt module from PULP instead of E906.
@@ -222,6 +240,7 @@ class Parameters(var m: Seq[MemoryRegion] = Seq(), val hartId: Int = 0, var xlen
     newP.enableZfbfmin = this.enableZfbfmin
     newP.enableVectorBf16 = this.enableVectorBf16
     newP.enableDma = this.enableDma
+    newP.hive = this.hive
     newP.enableAxiInstructionFetch = this.enableAxiInstructionFetch
     newP.fetchDataBits = this.fetchDataBits
     newP.lsuDataBits = this.lsuDataBits
