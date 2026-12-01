@@ -17,6 +17,7 @@ package coralnpu
 import chisel3._
 import chisel3.util._
 import common._
+import coralnpu.hive.HiveEncoding
 import coralnpu.rvv.RvvCompressedInstruction
 
 class RetirementBufferIO(p: Parameters) extends Bundle {
@@ -43,6 +44,17 @@ class RetirementBufferIO(p: Parameters) extends Bundle {
   val empty         = Output(Bool())
   val trapPending   = Output(Bool())
   val trapRetired   = Output(Bool())
+  // The index of the oldest entry not retired yet, for the Hive command queue.
+  val deqPtr = Option.when(p.hive.enable)(Output(UInt(log2Ceil(p.retirementBufferSize).W)))
+  // A Hive instruction Queen has taken, by retirement buffer index. A Hive entry that writes no
+  // register waits for it, so nothing younger retires before Queen has passed on the instruction.
+  val hiveDone = Option.when(p.hive.enable)(
+    Input(Vec(p.instructionLanes, Valid(UInt(log2Ceil(p.retirementBufferSize).W))))
+  )
+  // True while a Hive instruction is in the buffer: Queen cannot cancel, so an interrupt waits.
+  val hiveActive = Option.when(p.hive.enable)(Output(Bool()))
+  // True while a RUN is in the buffer: Queen may answer it with a trap.
+  val hiveRunActive = Option.when(p.hive.enable)(Output(Bool()))
   val isVector      = Option.when(p.enableRvv)(Input(Vec(p.instructionLanes, Bool())))
   val isTile        = Option.when(p.enableVme)(Input(Vec(p.instructionLanes, Bool())))
   val clearVstart   = Option.when(p.enableRvv)(Output(Bool()))
@@ -81,6 +93,8 @@ class RetirementBuffer(p: Parameters, mini: Boolean = false) extends Module {
     val resetsVstart  = Bool()
     // Target storage removed in favor of linkOk check for area optimization
     val linkOk       = Bool()
+    val isHive       = Bool()
+    val isHiveRun    = Bool()
     val isEcall      = Bool()
     val isMpause     = Bool()
     val isTile       = Bool()
@@ -207,6 +221,8 @@ class RetirementBuffer(p: Parameters, mini: Boolean = false) extends Module {
     instr.isVector      := vectorValid || vectorStore
     instr.resetsVstart  := resetsVstart
     instr.linkOk        := linkOk
+    instr.isHive        := p.hive.enable.B && HiveEncoding.isHive(finst.inst)
+    instr.isHiveRun     := instr.isHive && HiveEncoding.isRun(finst.inst)
     instr.isEcall       := (finst.inst === 0x73.U)
     instr.isMpause      := (finst.inst === 0x08000073.U)
     instr.isTile        := isTile
@@ -378,6 +394,13 @@ class RetirementBuffer(p: Parameters, mini: Boolean = false) extends Module {
   val accEnqPtr = RegInit(0.U(log2Ceil(bufferSize).W))
   val accDeqPtr = RegInit(0.U(log2Ceil(bufferSize).W))
   io.enqPtr := accEnqPtr
+  io.deqPtr.foreach(_ := accDeqPtr)
+  io.hiveActive.foreach(_ :=
+    (0 until bufferSize).map(i => (i.U < instBuffer.io.nEnqueued) && instBuffer.io.dataOut(i).isHive).reduce(_ || _)
+  )
+  io.hiveRunActive.foreach(_ :=
+    (0 until bufferSize).map(i => (i.U < instBuffer.io.nEnqueued) && instBuffer.io.dataOut(i).isHiveRun).reduce(_ || _)
+  )
   val vectorWriteAccumulator = Option.when(!mini && p.enableRvv)(
     RegInit(VecInit.fill(bufferSize)(VecInit.fill(8)(0.U.asTypeOf(Valid(new VectorWrite)))))
   )
@@ -486,9 +509,11 @@ class RetirementBuffer(p: Parameters, mini: Boolean = false) extends Module {
     val mtypeReady  = if (p.enableVme) mtypeWbDone.get(pIdx) else true.B
     // Check if this entry is an operation that doesn't require a register write, but is not a store.
     val nonWritingInstr =
-      (bufferEntry.idx === noWriteRegIdx) && !bufferEntry.isTile &&
+      (bufferEntry.idx === noWriteRegIdx) && !bufferEntry.isTile && !bufferEntry.isHive &&
         (!bufferEntry.isMtypeWrite || mtypeReady)
     val storeInstr = bufferEntry.idx === storeRegIdx
+    val hiveReady = bufferEntry.isHive && (bufferEntry.idx === noWriteRegIdx) &&
+      io.hiveDone.map(_.map(x => x.valid && (x.bits === pIdx)).reduce(_ || _)).getOrElse(false.B)
 
     // Check which incoming (scalar,float) write port matches this entry's needed address.
     val scalarWriteIdxMap =
@@ -521,7 +546,7 @@ class RetirementBuffer(p: Parameters, mini: Boolean = false) extends Module {
     val rvvTagMatch =
       if (p.enableRvv) (faultRetire.bits.rob_tag.getOrElse(0.U) === pIdx) else false.B
     val isNonDecodeFault = !faultRetire.bits.decode ||
-      (faultRetire.bits.mcause === 5.U) || (faultRetire.bits.mcause === 7.U)
+      (faultRetire.bits.mcause === 5.U) || (faultRetire.bits.mcause === 7.U) || bufferEntry.isHive
     val pcFaultMatch =
       isNonDecodeFault && pendingPcFaultMatch.asUInt.orR && (i.U === firstPendingPcFault)
     val faultingInstr =
@@ -626,7 +651,7 @@ class RetirementBuffer(p: Parameters, mini: Boolean = false) extends Module {
     val dataReady = (scalarWriteIdxMap.reduce(_ | _) || floatWriteIdxMap.reduce(
       _ | _
     ) || vectorReady || nonWritingInstr || loadZeroReady ||
-      (bufferEntry.isTile && tileReady) || (storeInstr && storeReady))
+      (bufferEntry.isTile && tileReady) || (storeInstr && storeReady) || hiveReady)
     val isControlFlow = bufferEntry.isControlFlow
     val isBranch      = bufferEntry.isBranch
     // For the last entry in the buffer, we can't see the next instruction yet (it hasn't been enqueued or wrapped visibly).
@@ -767,10 +792,12 @@ class RetirementBuffer(p: Parameters, mini: Boolean = false) extends Module {
     regAfterFlush := false.B
   }
 
-  if (p.enableRvv) {
+  if (p.enableRvv || p.hive.enable) {
     accEnqPtr := Mux(trapRetired, 0.U, accEnqPtr + instBuffer.io.enqValid)
     accDeqPtr := Mux(trapRetired, 0.U, accDeqPtr + deqReady)
+  }
 
+  if (p.enableRvv) {
     val clearVstart = VecInit(
       (0 until p.retirementLanes).map { i =>
         (i.U < deqReady) && !resultUpdate(i).bits.trap && instBuffer.io.dataOut(i).resetsVstart

@@ -193,7 +193,7 @@ class CoreTlulCSR(p: Parameters, addrBits: Int = 12, extraIdBits: Int = 0) exten
 
   // A read is valid if it hits any of the registers in our map.
   val readDataValid = MuxLookup(readAddr, false.B)(
-    allReadRegs.keys.map(addr => (addr.U -> true.B)).toSeq
+    allReadRegs.keys.toSeq.map(addr => (addr.U -> true.B))
   )
 
   io.reset   := resetReg(0)
@@ -254,7 +254,7 @@ class CoreTlulCSR(p: Parameters, addrBits: Int = 12, extraIdBits: Int = 0) exten
   d_valid_reg := Mux(hold, true.B, a_fire)
 
   val writeLineValid = subLineValid && MuxLookup(alignedWriteAddr, false.B)(
-    groupedWriteRegs.map { case (base, offsets) =>
+    groupedWriteRegs.toSeq.map { case (base, offsets) =>
       val anyLaneMasked = offsets
         .map { off =>
           val byteOff = off % p.axi2DataBytes
@@ -265,7 +265,7 @@ class CoreTlulCSR(p: Parameters, addrBits: Int = 12, extraIdBits: Int = 0) exten
     }.toSeq
   )
   val writeWordValid = MuxLookup(writeAddr, false.B)(
-    allWriteRegs.map { case (k, v) => k.U -> v }.toSeq
+    allWriteRegs.toSeq.map { case (k, v) => k.U -> v }
   )
   val writeDataValid = Mux(isMultiReg, writeLineValid, writeWordValid)
 

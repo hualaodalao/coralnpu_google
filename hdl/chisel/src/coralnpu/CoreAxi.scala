@@ -20,6 +20,7 @@ import chisel3.util._
 import bus._
 import common._
 import dma.DmaCore
+import coralnpu.hive.HiveBusTop
 
 class CoreTlulInstrUser extends Bundle with TLUL_A_User_InstrType {
   val instr_type = UInt(4.W)
@@ -103,6 +104,10 @@ class CoreAxi(p: Parameters, coreModuleName: String) extends RawModule {
     // ITCM, DTCM, CSR
     val axi_slave  = Flipped(new AxiMasterIO(p.axi2AddrBits, p.axi2DataBits, p.axi2IdBits))
     val axi_master = new AxiMasterIO(p.axi2AddrBits, p.axi2DataBits, p.axi2IdBits)
+    // One AXI master per Hive memory stream, each with the 40-bit Hive address range.
+    val axi_hive_master = Option.when(p.hive.enable)(
+      Vec(HiveBusTop.ports, new AxiMasterIO(p.hive.addrBits, p.axi2DataBits, p.hiveTlParams.o))
+    )
     // Core status interrupts
     val halted = Output(Bool())
     val fault  = Output(Bool())
@@ -116,6 +121,8 @@ class CoreAxi(p: Parameters, coreModuleName: String) extends RawModule {
     val debug = Option.when(p.shouldExposeDebugPorts)(new DebugIO(p))
     val dm    = new DebugModuleIO(p)
     val te    = Input(Bool())
+    // High while Hive still has work in the core clock domain.
+    val hive_busy = Option.when(p.hive.enable)(Output(Bool()))
   })
   dontTouch(io)
 
@@ -187,8 +194,14 @@ class CoreAxi(p: Parameters, coreModuleName: String) extends RawModule {
     val timer_irq_reg    = RegNext(io.timer_irq, false.B)
     val software_irq_reg = RegNext(io.software_irq, false.B)
 
-    cg.io.enable := irq_reg || timer_irq_reg || software_irq_reg || (!csr.io.cg && !core.io.wfi) || dm.io
-      .haltreq(0)
+    def coreNeedsClock: Bool =
+      irq_reg || timer_irq_reg || software_irq_reg || (!csr.io.cg && !core.io.wfi) || dm.io
+        .haltreq(0)
+    // Hive shares the gated core clock, so gating it while Hive runs would freeze Hive for good.
+    cg.io.enable := {
+      val base = coreNeedsClock
+      if (p.hive.enable) base || core.io.hive_busy.get else base
+    }
     io.halted               := core.io.halted
     io.fault                := core.io.fault
     io.wfi                  := core.io.wfi
@@ -474,6 +487,39 @@ class CoreAxi(p: Parameters, coreModuleName: String) extends RawModule {
         maxWriteTx = p.tlul2AxiMaxWriteTx
       )
     )
+
+    // Hive goes to external memory only. Its streams run on the gated core clock, so each
+    // port crosses into the ungated fabric through the same bridge the LSU uses, and then
+    // gets an AXI master of its own: no arbiter, no source ID shared with any other host.
+    io.axi_hive_master.foreach { masters =>
+      val hiveTlP = p.hiveTlParams
+      for (i <- 0 until HiveBusTop.ports) {
+        val domain = Module(new CoreDomainTlulBridge(hiveTlP, maxOutstanding = p.tlul2AxiMaxReadTx))
+        domain.io.coreClkEn := coreClkEn
+        domain.io.coreReset := coreSoftReset
+        domain.io.tl_h <> core.io.tlul_hive.get(i)
+
+        val hiveTlul2Axi = Module(
+          new TLUL2Axi(
+            hiveTlP,
+            p.axi2DataBits,
+            p.hive.addrBits,
+            hiveTlP.o,
+            () => new NoUser,
+            () => new NoUser
+          )
+        )
+        hiveTlul2Axi.io.tl_a <> domain.io.tl_d.a
+        domain.io.tl_d.d <> hiveTlul2Axi.io.tl_d
+
+        masters(i).write.addr <> GateDecoupled(hiveTlul2Axi.io.axi.write.addr, axiEnable)
+        masters(i).write.data <> GateDecoupled(hiveTlul2Axi.io.axi.write.data, axiEnable)
+        hiveTlul2Axi.io.axi.write.resp <> GateDecoupled(masters(i).write.resp, axiEnable)
+        masters(i).read.addr <> GateDecoupled(hiveTlul2Axi.io.axi.read.addr, axiEnable)
+        hiveTlul2Axi.io.axi.read.data <> GateDecoupled(masters(i).read.data, axiEnable)
+      }
+    }
+    io.hive_busy.foreach(_ := core.io.hive_busy.get)
 
     if (p.enableAxiInstructionFetch) {
       val extArbiter = Module(

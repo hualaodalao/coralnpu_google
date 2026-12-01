@@ -28,6 +28,11 @@ VME_CORE_MINI_AXI_COMMON_GEN_FLAGS = RVV_CORE_MINI_AXI_COMMON_GEN_FLAGS + [
     "--enableVme=True",
 ]
 
+# Hive is an additional DSA next to RVV, so it keeps every RVV flag.
+HIVE_CORE_MINI_AXI_COMMON_GEN_FLAGS = RVV_CORE_MINI_AXI_COMMON_GEN_FLAGS + [
+    "--enableHive=True",
+]
+
 CORE_MINI_AXI_VOPTS = [
     "-DUSE_GENERIC",
     # Warnings that we disable for fpnew
@@ -66,6 +71,8 @@ VME_CORE_MINI_AXI_VOPTS = RVV_CORE_MINI_AXI_VOPTS + [
     "-DZVTBF16FMM_ON",
     "-DZVTI16I32MM_ON",
 ]
+
+HIVE_CORE_MINI_AXI_VOPTS = RVV_CORE_MINI_AXI_VOPTS
 
 # Ultra-high-frequency (1.0 GHz) generator flags with 5-stage FPU pipeline
 RVV_CORE_MINI_AXI_1GHZ_GEN_FLAGS = RVV_CORE_MINI_AXI_COMMON_GEN_FLAGS + [

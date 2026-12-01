@@ -20,6 +20,7 @@ import chisel3.util._
 import bus._
 import common._
 import coralnpu.float.FloatCore
+import coralnpu.hive.{HiveCmdQueue, HiveCpuIO, HiveQrdWriteback}
 import coralnpu.rvv.{Rob2Rt, RvvCoreIO}
 
 object SCore {
@@ -43,6 +44,7 @@ class SCore(p: Parameters) extends Module {
     val tlul_lsu   = new TLULHost2Device[NoUser, NoUser](p.tlParams)
 
     val rvvcore = Option.when(p.enableRvv)(Flipped(new RvvCoreIO(p)))
+    val hive    = Option.when(p.hive.enable)(Flipped(new HiveCpuIO(p)))
 
     val debug = Option.when(p.shouldExposeDebugPorts)(new DebugIO(p))
   })
@@ -58,6 +60,13 @@ class SCore(p: Parameters) extends Module {
   val fault_manager     = Module(new FaultManager(p))
   val retirement_buffer = Module(new RetirementBuffer(p, mini = !p.useRetirementBuffer))
   val rob_io            = retirement_buffer.io
+  val hiveCmdQueue      = Option.when(p.hive.enable)(Module(new HiveCmdQueue(p)))
+
+  if (p.hive.enable) {
+    rob_io.hiveDone.get             := hiveCmdQueue.get.io.done
+    hiveCmdQueue.get.io.deqPtr      := rob_io.deqPtr.get
+    hiveCmdQueue.get.io.trapRetired := rob_io.trapRetired
+  }
 
   rob_io.inst            := dispatch.io.inst
   rob_io.jump            := dispatch.io.jump
@@ -168,9 +177,26 @@ class SCore(p: Parameters) extends Module {
     if (p.enableRvv) {
       fault_manager.io.in.fault(i).rvv.get := dispatch.io.rvvFault.get(i)
     }
-    fault_manager.io.in.pc(i).pc       := fetch.io.inst.lanes(i).bits.addr
+    if (p.hive.enable) {
+      fault_manager.io.in.fault(i).hive.get :=
+        (hiveCmdQueue.get.io.fault.valid || dispatch.io.hiveFault.get(i)) && (i == 0).B
+    }
+    // A fault Queen reports belongs to an instruction that left the fetch lanes already, so it
+    // carries its own pc and encoding. One the dispatcher raises is still in the fetch lanes.
+    val hiveFaultHere = if (p.hive.enable && i == 0) hiveCmdQueue.get.io.fault.valid else false.B
+    val hiveFaultPc   = if (p.hive.enable && i == 0) hiveCmdQueue.get.io.fault.bits.pc else 0.U
+    val hiveFaultInst = if (p.hive.enable && i == 0) hiveCmdQueue.get.io.fault.bits.inst else 0.U
+    fault_manager.io.in.pc(i).pc := Mux(
+      hiveFaultHere,
+      hiveFaultPc,
+      fetch.io.inst.lanes(i).bits.addr
+    )
     fault_manager.io.in.jalr(i).target := regfile.io.target(i).data
-    fault_manager.io.in.undef(i).inst  := fetch.io.inst.lanes(i).bits.inst
+    fault_manager.io.in.undef(i).inst := Mux(
+      hiveFaultHere,
+      hiveFaultInst,
+      fetch.io.inst.lanes(i).bits.inst
+    )
     fault_manager.io.in.jal(i).target  := dispatch.io.bruTarget(i)
   }
   fault_manager.io.in.memory_fault := lsu.io.fault
@@ -208,6 +234,11 @@ class SCore(p: Parameters) extends Module {
   }
 
   bru(0).io.csr.get <> csr.io.bru
+  // Queen cannot cancel a Hive instruction it has taken, and the retirement buffer drops
+  // nothing on an interrupt, so an interrupt waits until no Hive instruction is left in it.
+  if (p.hive.enable) {
+    bru(0).io.csr.get.out.interrupt := csr.io.bru.out.interrupt && !rob_io.hiveActive.get
+  }
 
   // Instruction counters
   csr.io.counters.nRetired := rob_io.nRetired
@@ -456,10 +487,12 @@ class SCore(p: Parameters) extends Module {
   }
 
   val mluDvuOffset = p.instructionLanes
+  val hiveQrd = Option.when(p.hive.enable)(Module(new HiveQrdWriteback(p)))
   val mluDvuInputs = Seq(mlu.io.rd, dvu.io.rd) ++
     io.rvvcore.map(x => Seq(x.async_rd)).getOrElse(Seq()) ++
     floatCore.map(x => Seq(x.io.scalar_rd)).getOrElse(Seq()) ++
-    Seq(io.dm.scalar_rd)
+    Seq(io.dm.scalar_rd) ++
+    hiveQrd.map(x => Seq(x.io.rd)).getOrElse(Seq())
 
   val arb = Module(new Arbiter(new RegfileWriteDataIO(p), mluDvuInputs.length))
   arb.io.in <> mluDvuInputs
@@ -554,6 +587,32 @@ class SCore(p: Parameters) extends Module {
     }
     csr.io.rvv_dirty.get := io.rvvcore.get.rd_rob2rt_o.map(_.valid).reduce(_ || _) ||
       io.rvvcore.get.rd.map(_.valid).reduce(_ || _)
+  }
+  // ---------------------------------------------------------------------------
+  // Hive Extension
+  if (p.hive.enable) {
+    val queue = hiveCmdQueue.get
+    dispatch.io.hiveStale.get := hiveQrd.get.io.stale
+    dispatch.io.hiveRunActive.get := rob_io.hiveRunActive.get
+    io.hive.get.asyncRd <> hiveQrd.get.io.resp
+    hiveQrd.get.io.flush := rob_io.trapRetired
+    hiveQrd.get.io.idle := io.hive.get.idle
+    queue.io.trap := io.hive.get.trap
+    queue.io.qrdRoom := hiveQrd.get.io.room
+    hiveQrd.get.io.issue <> queue.io.deqQrd
+    val tagWidth = log2Ceil(p.retirementBufferSize)
+    for (i <- 0 until p.instructionLanes) {
+      val prevFires = PopCount((0 until i).map(j => dispatch.io.inst(j).fire))
+      queue.io.enq(i) <> dispatch.io.hive.get(i)
+      queue.io.enqQrd(i) := dispatch.io.hiveQrd.get(i)
+      queue.io.enqTag(i) := (rob_io.enqPtr + prevFires)(tagWidth - 1, 0)
+      io.hive.get.inst(i) <> queue.io.deq(i)
+      for (j <- Seq(2 * i, 2 * i + 1)) {
+        queue.io.regReadIn(j).valid := regfile.io.readData(j).valid
+        queue.io.regReadIn(j).bits := regfile.io.readData(j).data
+        io.hive.get.regRead(j) <> queue.io.regReadOut(j)
+      }
+    }
   }
   val hasFetchedInstructions = fetch.io.inst.lanes.map(_.valid).reduce(_ || _)
   val floatIdle              = fRegfile.map(_.io.scoreboard === 0.U).getOrElse(true.B)

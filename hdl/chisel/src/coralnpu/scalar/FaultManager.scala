@@ -31,6 +31,7 @@ class FaultManager(p: Parameters) extends Module {
             val bxx   = Bool()
             val undef = Bool()
             val rvv   = if (p.enableRvv) Some(Bool()) else None
+            val hive  = if (p.hive.enable) Some(Bool()) else None
           }
         )
       )
@@ -80,7 +81,8 @@ class FaultManager(p: Parameters) extends Module {
         io.in.fault(x).jalr |
         io.in.fault(x).bxx |
         io.in.fault(x).undef |
-        io.in.fault(x).rvv.getOrElse(false.B))
+        io.in.fault(x).rvv.getOrElse(false.B) |
+        io.in.fault(x).hive.getOrElse(false.B))
     )
   )
   val fault                  = faults.reduce(_ | _)
@@ -97,6 +99,8 @@ class FaultManager(p: Parameters) extends Module {
   val bxx_fault_idx          = PriorityEncoder(io.in.fault.map(_.bxx))
   val rvv_dispatch_fault     = io.in.fault.map(_.rvv.getOrElse(false.B)).reduce(_ | _)
   val rvv_dispatch_fault_idx = PriorityEncoder(io.in.fault.map(_.rvv.getOrElse(false.B)))
+  val hive_dispatch_fault     = io.in.fault.map(_.hive.getOrElse(false.B)).reduce(_ | _)
+  val hive_dispatch_fault_idx = PriorityEncoder(io.in.fault.map(_.hive.getOrElse(false.B)))
   val instr_access_fault     = io.in.fetchFault.valid
   val load_fault             = io.in.memory_fault.valid && !io.in.memory_fault.bits.write
   val store_fault            = io.in.memory_fault.valid && io.in.memory_fault.bits.write
@@ -120,6 +124,7 @@ class FaultManager(p: Parameters) extends Module {
   val first_fault_is_bxx          = (bxx_fault && (bxx_fault_idx === first_fault))
   val first_fault_is_undef        = (undef_fault && (undef_fault_idx === first_fault))
   val first_fault_is_rvv_dispatch = (rvv_dispatch_fault && (rvv_dispatch_fault_idx === first_fault))
+  val first_fault_is_hive_dispatch = (hive_dispatch_fault && (hive_dispatch_fault_idx === first_fault))
   io.out.bits.mcause := MuxCase(
     0.U(p.xlen.W),
     Seq(
@@ -132,6 +137,7 @@ class FaultManager(p: Parameters) extends Module {
       first_fault_is_bxx          -> 0.U(p.xlen.W),
       first_fault_is_undef        -> 2.U(p.xlen.W),
       first_fault_is_rvv_dispatch -> 2.U(p.xlen.W),
+      first_fault_is_hive_dispatch -> 2.U(p.xlen.W),
       instr_access_fault          -> 1.U(p.xlen.W)
     )
   )
@@ -147,6 +153,7 @@ class FaultManager(p: Parameters) extends Module {
       first_fault_is_bxx   -> 0.U(p.xlen.W),
       first_fault_is_undef -> io.in.undef(undef_fault_idx).inst,
       first_fault_is_rvv_dispatch -> io.in.undef(rvv_dispatch_fault_idx).inst,
+      first_fault_is_hive_dispatch -> io.in.undef(hive_dispatch_fault_idx).inst,
       instr_access_fault          -> 0.U(p.xlen.W)
     )
   )
@@ -158,7 +165,8 @@ class FaultManager(p: Parameters) extends Module {
       first_fault_is_jalr         -> true.B,
       first_fault_is_bxx          -> true.B,
       first_fault_is_undef        -> true.B,
-      first_fault_is_rvv_dispatch -> true.B
+      first_fault_is_rvv_dispatch -> true.B,
+      first_fault_is_hive_dispatch -> true.B
     )
   )
   if (p.enableRvv) {

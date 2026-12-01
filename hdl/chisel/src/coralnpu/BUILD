@@ -26,6 +26,8 @@ load("@coralnpu_hw//rules:verilog.bzl", "verilog_zip_bundle")
 load(
     "//hdl/chisel/src/coralnpu:flags.bzl",
     "CORE_MINI_AXI_VOPTS",
+    "HIVE_CORE_MINI_AXI_COMMON_GEN_FLAGS",
+    "HIVE_CORE_MINI_AXI_VOPTS",
     "RVV_CORE_MINI_AXI_COMMON_GEN_FLAGS",
     "RVV_CORE_MINI_AXI_VOPTS",
     "VME_CORE_MINI_AXI_COMMON_GEN_FLAGS",
@@ -103,6 +105,7 @@ chisel_library(
     ],
     deps = [
         ":coralnpu_base",
+        ":coralnpu_hive",
         ":coralnpu_rvv",
         "//hdl/chisel/src/common:aligner",
         "//hdl/chisel/src/common:circular_buffer_multi",
@@ -270,12 +273,128 @@ chisel_test(
     ],
 )
 
+chisel_library(
+    name = "coralnpu_hive",
+    srcs = [
+        "hive/HiveInterface.scala",
+        "hive/HiveEncoding.scala",
+        "hive/HiveCore.scala",
+        "hive/HiveTlulStreamBridge.scala",
+        "hive/FbBurstSplitter.scala",
+        "hive/HiveBusTop.scala",
+        "hive/HiveSchedTlulBridge.scala",
+        "hive/HiveQrdWriteback.scala",
+        "hive/HiveCmdQueue.scala",
+    ],
+    resources = [
+        # Queen
+        "//hdl/verilog/hive:queen/Queen_ring_64x388.sv",
+        "//hdl/verilog/hive:queen/Queen_QueenDsaDecoder.sv",
+        "//hdl/verilog/hive:queen/Queen_QueenEndpointCtrl.sv",
+        "//hdl/verilog/hive:queen/Queen_QueenDsaAdapter.sv",
+        "//hdl/verilog/hive:queen/Queen_QueenSchedCtrl.sv",
+        "//hdl/verilog/hive:queen/Queen_QueenSyncState.sv",
+        "//hdl/verilog/hive:queen/Queen_ram_16x33.sv",
+        "//hdl/verilog/hive:queen/Queen_Queue16_QueenDsaRegResp.sv",
+        "//hdl/verilog/hive:queen/Queen_QueenQrdTracker.sv",
+        "//hdl/verilog/hive:queen/Queen_ram_8x1.sv",
+        "//hdl/verilog/hive:queen/Queen_Queue8_Bool.sv",
+        "//hdl/verilog/hive:queen/Queen_QueenMemMaster.sv",
+        "//hdl/verilog/hive:queen/Queen_QueenFlushCtrl.sv",
+        "//hdl/verilog/hive:queen/Queen_QueenTop.sv",
+        # WorkerBee
+        "//hdl/verilog/hive:workerbee/Wb_QueenDsaRegIf.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WorkerBeeCalcConfig.sv",
+        "//hdl/verilog/hive:workerbee/Wb_ram_64x256.sv",
+        "//hdl/verilog/hive:workerbee/Wb_Queue64_UInt256.sv",
+        "//hdl/verilog/hive:workerbee/Wb_StreamFifo.sv",
+        "//hdl/verilog/hive:workerbee/Wb_ram_64x640.sv",
+        "//hdl/verilog/hive:workerbee/Wb_Queue64_UInt640.sv",
+        "//hdl/verilog/hive:workerbee/Wb_StreamFifo_2.sv",
+        "//hdl/verilog/hive:workerbee/Wb_ram_64x32.sv",
+        "//hdl/verilog/hive:workerbee/Wb_Queue64_UInt32.sv",
+        "//hdl/verilog/hive:workerbee/Wb_StreamFifo_3.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WorkerBeeScratchpad.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WorkerBeeDmaRdOnly.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WorkerBeeDmaRdOnly_1.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WorkerBeeDmaWrOnly.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WorkerBeeExecutor2.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WbRequant.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WbOutCvt.sv",
+        "//hdl/verilog/hive:workerbee/Wb_FpMulMx8.sv",
+        "//hdl/verilog/hive:workerbee/Wb_FpCvtMx8ToMid.sv",
+        "//hdl/verilog/hive:workerbee/Wb_FpCvtMx4ToMx8Mid.sv",
+        "//hdl/verilog/hive:workerbee/Wb_FpMulBf16Mx.sv",
+        "//hdl/verilog/hive:workerbee/Wb_FpAddLazy3.sv",
+        "//hdl/verilog/hive:workerbee/Wb_Mx4BlockInt.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WbFusionMacFp.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WbFusionMacInt.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WbWorkUnit.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WbWorkerOsM1.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WbWorker.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WbComb.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WbOsM1Feeder.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WbOsM1Sequencer.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WorkerBeeDmaRdOnly_2.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WorkerBeeDmaRdOnly_3.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WorkerBeeDmaScaleWr.sv",
+        "//hdl/verilog/hive:workerbee/Wb_ram_2x8.sv",
+        "//hdl/verilog/hive:workerbee/Wb_Queue2_UInt8.sv",
+        "//hdl/verilog/hive:workerbee/Wb_StreamFifo_5.sv",
+        "//hdl/verilog/hive:workerbee/Wb_WorkerBee.sv",
+        # ForagerBee
+        "//hdl/verilog/hive:foragerbee/Fb_ram_64x256.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_Queue64_UInt256.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_FbByteReader.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_FbByteWriter.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_FbFormatConverter.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_FbMxQuantizer.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_FbTransposeBuffer.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_FbScatterGatherCtrl.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_FbEngine.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_FbIm2colAddrGen.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_FbEngine_1.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_ram_4x983.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_Queue4_FbCmd.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_StreamFifo.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_FbDispatcher.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_FbTile2LinearExpander.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_StreamArbiter.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_FbCore.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_QueenDsaRegIf.sv",
+        "//hdl/verilog/hive:foragerbee/Fb_ForagerBee.sv",
+    ],
+    deps = [
+        ":coralnpu_base",
+        "//hdl/chisel/src/common:library",
+    ],
+)
+
+chisel_test(
+    name = "coralnpu_hive_tests",
+    size = "large",
+    srcs = [
+        "hive/HiveCoreSpec.scala",
+        "hive/HiveTlulStreamBridgeSpec.scala",
+        "hive/HiveTlulDeviceModel.scala",
+        "hive/HiveBusTopSpec.scala",
+        "hive/HiveSchedTlulBridgeSpec.scala",
+        "hive/HiveQrdWritebackSpec.scala",
+    ],
+    deps = [
+        ":coralnpu_base",
+        ":coralnpu_hive",
+        "//hdl/chisel/src/common:testing",
+    ],
+)
+
 chisel_test(
     name = "coralnpu_decode_tests",
     size = "medium",
     srcs = [
         "scalar/DecodeTest.scala",
         "scalar/DispatchBranchAlignTest.scala",
+        "scalar/DispatchHiveInterlockTest.scala",
         "scalar/DispatchLsuInterlockTest.scala",
         "scalar/DispatchRvvInterlockTest.scala",
         "scalar/DispatchScoreboardTest.scala",
@@ -284,6 +403,7 @@ chisel_test(
     deps = [
         ":coralnpu_base",
         ":coralnpu_float",
+        ":coralnpu_hive",
         ":coralnpu_rvv",
         ":coralnpu_scalar",
         "//hdl/chisel/src/common:testing",
@@ -471,6 +591,7 @@ chisel_library(
         ":CoralNPUScmInfo",
         ":coralnpu_base",
         ":coralnpu_float",
+        ":coralnpu_hive",
         ":coralnpu_rvv",
         ":retirement_buffer",
         ":rvvi_trace",
@@ -517,6 +638,7 @@ chisel_library(
         ":clock_gate",
         ":coralnpu_base",
         ":coralnpu_float",
+        ":coralnpu_hive",
         ":coralnpu_rvv",
         ":coralnpu_scalar",
         ":srams",
@@ -860,6 +982,62 @@ vcstatic_lint(
     lint_tags = CORE_MINI_AXI_LINT_TAGS,
     module = "VmeCoreMiniAxi",
     package = "vme_core_mini_axi_cc_library_verilog",
+    waive_tags = ["UndrivenInTerm-ML"],
+)
+
+# Hive (Queen + WorkerBee + ForagerBee) next to RVV. Its own template_rule call so the RVV
+# and VME targets above stay byte-identical.
+template_rule(
+    chisel_cc_library,
+    {
+        "hive_core_mini_tlul_cc_library": {
+            "verilog_file_path": "HiveCoreMiniTlul.sv",
+            "extra_outs": [
+                "VHiveCoreMiniTlul_parameters.h",
+                "HiveCoreMiniTlul.zip",
+            ],
+            "gen_flags": [
+                "--moduleName=HiveCoreMini",
+                "--fetchDataBits=128",
+                "--lsuDataBits=128",
+                "--enableRvv=True",
+                "--enableFloat=True",
+                "--enableHive=True",
+                "--useTlul=True",
+            ],
+            "module_name": "HiveCoreMiniTlul",
+        },
+        "hive_core_mini_axi_cc_library": {
+            "verilog_file_path": "HiveCoreMiniAxi.sv",
+            "extra_outs": [
+                "VHiveCoreMiniAxi_parameters.h",
+                "HiveCoreMiniAxi.zip",
+            ],
+            "gen_flags": [
+                "--moduleName=HiveCoreMini",
+                "--itcmSizeKBytes=8",
+                "--dtcmSizeKBytes=32",
+            ] + HIVE_CORE_MINI_AXI_COMMON_GEN_FLAGS,
+            "module_name": "HiveCoreMiniAxi",
+        },
+    },
+    chisel_lib = ":coralnpu",
+    emit_class = "coralnpu.EmitCore",
+    vopts = HIVE_CORE_MINI_AXI_VOPTS,
+)
+
+filegroup(
+    name = "hive_core_mini_tlul_verilog",
+    srcs = [":hive_core_mini_tlul_cc_library_verilog"],
+)
+
+vcstatic_lint(
+    name = "hive_core_mini_axi_cc_library_lint",
+    blackbox_designs = CORE_MINI_AXI_BLACKBOX_DESIGNS,
+    goal = "lint_rtl",
+    lint_tags = CORE_MINI_AXI_LINT_TAGS,
+    module = "HiveCoreMiniAxi",
+    package = "hive_core_mini_axi_cc_library_verilog",
     waive_tags = ["UndrivenInTerm-ML"],
 )
 

@@ -16,6 +16,7 @@ package coralnpu
 
 import chisel3._
 import bus._
+import coralnpu.hive.HiveBusTop
 
 class CoreTlul(
   p: Parameters,
@@ -32,6 +33,11 @@ class CoreTlul(
 
     val tl_host   = new OpenTitanTileLink.Host2Device(tlul_p)
     val tl_device = new OpenTitanTileLink.Device2Host(device_tlul_p)
+
+    // The Hive memory streams, each on a host port of its own with the 40-bit Hive address range.
+    val tl_host_hive = Option.when(p.hive.enable)(
+      Vec(HiveBusTop.ports, new OpenTitanTileLink.Host2Device(p.hiveTlParams))
+    )
 
     // Core status interrupts
     val halted       = Output(Bool())
@@ -86,6 +92,21 @@ class CoreTlul(
   io.dm <> coreAxi.io.dm
   hostBridge.io.axi <> coreAxi.io.axi_master
   deviceBridge.io.axi <> coreAxi.io.axi_slave
+
+  coreAxi.io.axi_hive_master.get.zip(io.tl_host_hive.get).foreach { case (axi, tl) =>
+    val hiveBridge = withClockAndReset(io.clk, (!io.rst_ni.asBool).asAsyncReset) {
+      Module(
+        new Axi2TLUL(
+          p.hiveTlParams,
+          () => new OpenTitanTileLink_A_User,
+          () => new OpenTitanTileLink_D_User
+        )
+      )
+    }
+    hiveBridge.io.axi <> axi
+    hiveBridge.io.tl_a <> tl.a
+    tl.d <> hiveBridge.io.tl_d
+  }
 
   // Host bridge (shared between ibus and dbus)
   io.tl_host.a <> hostBridge.io.tl_a

@@ -17,6 +17,7 @@ package coralnpu
 import chisel3._
 import bus._
 
+import coralnpu.hive.{HiveBusTop, HiveCore}
 import coralnpu.rvv.RvvCore
 
 object Core {
@@ -45,13 +46,45 @@ class Core(p: Parameters, moduleName: String) extends Module with RequireAsyncRe
     // Bus between core and data memories, external memories, or peripherals.
     val tlul_lsu = new TLULHost2Device[NoUser, NoUser](p.tlParams)
 
+    // One port per Hive memory stream, none of them shared with tlul_lsu.
+    val tlul_hive = Option.when(p.hive.enable)(
+      Vec(HiveBusTop.ports, new TLULHost2Device[NoUser, NoUser](p.hiveTlParams))
+    )
+    val hive_irq  = Option.when(p.hive.enable)(Output(Bool()))
+    // High while Hive still has work, so the core clock that Hive runs on stays on.
+    val hive_busy = Option.when(p.hive.enable)(Output(Bool()))
+
     val debug = Option.when(p.shouldExposeDebugPorts)(new DebugIO(p))
   })
 
-  val score   = SCore(p)
-  val rvvCore = Option.when(p.enableRvv)(RvvCore(p))
+  val score    = SCore(p)
+  val rvvCore  = Option.when(p.enableRvv)(RvvCore(p))
+  val hiveCore = Option.when(p.hive.enable)(Module(new HiveCore(p)))
+  val hiveBus  = Option.when(p.hive.enable)(Module(new HiveBusTop(p)))
   if (p.enableRvv) {
     rvvCore.get.io <> score.io.rvvcore.get
+  }
+  for (hive <- hiveCore; bus <- hiveBus) {
+    val cpu = score.io.hive.get
+    hive.io.inst <> cpu.inst
+    hive.io.regRead := cpu.regRead
+    cpu.trap := hive.io.trap
+    hive.io.asyncRd <> cpu.asyncRd
+    cpu.idle := hive.io.idle
+    hive.io.flushReq := false.B
+    io.hive_irq.get := hive.io.irq
+    io.hive_busy.get := !hive.io.idle
+
+    bus.io.gemmA <> hive.io.gemmA
+    bus.io.gemmB <> hive.io.gemmB
+    bus.io.gemmScaleA <> hive.io.gemmScaleA
+    bus.io.gemmScaleB <> hive.io.gemmScaleB
+    bus.io.gemmC <> hive.io.gemmC
+    bus.io.gemmCScale <> hive.io.gemmCScale
+    bus.io.dmaRd <> hive.io.dmaRd
+    bus.io.dmaWr <> hive.io.dmaWr
+    bus.io.sched <> hive.io.sched
+    bus.io.tlul <> io.tlul_hive.get
   }
 
   // ---------------------------------------------------------------------------
@@ -94,6 +127,8 @@ object EmitCore extends App {
       p.enableRvv = arg.split("=")(1).toBoolean
     } else if (arg.startsWith("--enableDma")) {
       p.enableDma = arg.split("=")(1).toBoolean
+    } else if (arg.startsWith("--enableHive")) {
+      p.hive.enable = arg.split("=")(1).toBoolean
     } else if (arg.startsWith("--enableVme")) {
       p.enableVme = arg.split("=")(1).toBoolean
     } else if (arg.startsWith("--enableFloat")) {
