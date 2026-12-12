@@ -20,10 +20,9 @@ import coralnpu.{Parameters, RegfileWriteDataIO}
 
 /** The QRDs Queen has taken and not answered yet, each turned into one register write.
   *
-  * Queen answers a QRD with one `asyncRd` naming the register it writes, except a read that
-  * errors: that one is dropped without any answer, and Queen's fault flag cannot tell how many
-  * were dropped. So a read that is still open once Queen is idle is the dropped one, and it
-  * writes zero.
+  * Queen answers every QRD, a read that faults included (0xdeadbeef). A read that is still open
+  * once Queen is idle has lost its answer, and the register file would wait on it forever, so it
+  * is closed with zero.
   */class HiveQrdWriteback(p: Parameters) extends Module {
   val io = IO(new Bundle {
     val issue = Input(Vec(p.instructionLanes, Valid(UInt(HiveDsa.cpuRegAddrBits.W))))

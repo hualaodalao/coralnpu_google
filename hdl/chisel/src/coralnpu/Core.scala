@@ -83,7 +83,7 @@ class Core(p: Parameters, moduleName: String) extends Module with RequireAsyncRe
     bus.io.gemmCScale <> hive.io.gemmCScale
     bus.io.dmaRd <> hive.io.dmaRd
     bus.io.dmaWr <> hive.io.dmaWr
-    bus.io.sched <> hive.io.sched
+    bus.io.memAxi <> hive.io.memAxi
     bus.io.tlul <> io.tlul_hive.get
   }
 

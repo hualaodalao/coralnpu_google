@@ -43,349 +43,366 @@
     `define INIT_RANDOM_PROLOG_
   `endif // RANDOMIZE
 `endif // not def INIT_RANDOM_PROLOG_
-module Fb_ForagerBee(	// src/foragerbee/scala/main/ForagerBee.scala:20:7
-  input          clock,	// src/foragerbee/scala/main/ForagerBee.scala:20:7
-                 reset,	// src/foragerbee/scala/main/ForagerBee.scala:20:7
-  output         io_cmd_ready,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_cmd_valid,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_cmd_bits_0_valid,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input  [1:0]   io_cmd_bits_0_bits_op,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input  [9:0]   io_cmd_bits_0_bits_reg0Addr,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_cmd_bits_0_bits_reg1Addr,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input  [31:0]  io_cmd_bits_0_bits_data0,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_cmd_bits_0_bits_data1,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_cmd_bits_0_bits_swTag,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_cmd_bits_1_valid,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input  [1:0]   io_cmd_bits_1_bits_op,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input  [9:0]   io_cmd_bits_1_bits_reg0Addr,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_cmd_bits_1_bits_reg1Addr,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input  [31:0]  io_cmd_bits_1_bits_data0,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_cmd_bits_1_bits_data1,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_cmd_bits_1_bits_swTag,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_cmd_bits_2_valid,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input  [1:0]   io_cmd_bits_2_bits_op,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input  [9:0]   io_cmd_bits_2_bits_reg0Addr,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_cmd_bits_2_bits_reg1Addr,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input  [31:0]  io_cmd_bits_2_bits_data0,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_cmd_bits_2_bits_data1,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_cmd_bits_2_bits_swTag,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_cmd_bits_3_valid,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input  [1:0]   io_cmd_bits_3_bits_op,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input  [9:0]   io_cmd_bits_3_bits_reg0Addr,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_cmd_bits_3_bits_reg1Addr,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input  [31:0]  io_cmd_bits_3_bits_data0,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_cmd_bits_3_bits_data1,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_cmd_bits_3_bits_swTag,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_resp_ready,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output         io_resp_valid,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [31:0]  io_resp_bits_data,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output         io_resp_bits_err,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_wrErr_0,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_wrErr_1,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_wrErr_2,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_wrErr_3,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_completion_valid,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [31:0]  io_completion_bits_swTag,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_completion_bits_hwTag,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output         io_completion_bits_error,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [7:0]   io_completion_bits_code,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output         io_completion_bits_hwSignal_enable,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_completion_bits_hwSignal_isTimeline,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [4:0]   io_completion_bits_hwSignal_group,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [31:0]  io_completion_bits_hwSignal_mask,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [2:0]   io_completion_bits_hwSignal_timeline,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output         io_deviceIdle,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_flushReq,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output         io_flushAck,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_irq,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_bus_0_wr_valid,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_bus_0_wr_ready,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [39:0]  io_bus_0_wr_payload_addr,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [7:0]   io_bus_0_wr_payload_len,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [255:0] io_bus_0_wr_payload_data,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [31:0]  io_bus_0_wr_payload_strb,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output         io_bus_0_wr_payload_sof,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_bus_0_wr_payload_eof,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_bus_0_wrResp_valid,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output         io_bus_0_wrResp_ready,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_bus_0_wrResp_payload_err,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output         io_bus_0_rd_valid,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_bus_0_rd_ready,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [39:0]  io_bus_0_rd_payload_addr,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [7:0]   io_bus_0_rd_payload_len,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_bus_0_rdData_valid,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output         io_bus_0_rdData_ready,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input  [255:0] io_bus_0_rdData_payload_data,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_bus_0_rdData_payload_sof,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_bus_0_rdData_payload_eof,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_bus_0_rdData_payload_err,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output         io_bus_1_wr_valid,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_bus_1_wr_ready,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [39:0]  io_bus_1_wr_payload_addr,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [7:0]   io_bus_1_wr_payload_len,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [255:0] io_bus_1_wr_payload_data,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [31:0]  io_bus_1_wr_payload_strb,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output         io_bus_1_wr_payload_sof,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_bus_1_wr_payload_eof,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_bus_1_wrResp_valid,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output         io_bus_1_wrResp_ready,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_bus_1_wrResp_payload_err,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output         io_bus_1_rd_valid,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_bus_1_rd_ready,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [39:0]  io_bus_1_rd_payload_addr,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output [7:0]   io_bus_1_rd_payload_len,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_bus_1_rdData_valid,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  output         io_bus_1_rdData_ready,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input  [255:0] io_bus_1_rdData_payload_data,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-  input          io_bus_1_rdData_payload_sof,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_bus_1_rdData_payload_eof,	// src/foragerbee/scala/main/ForagerBee.scala:37:14
-                 io_bus_1_rdData_payload_err	// src/foragerbee/scala/main/ForagerBee.scala:37:14
+module Fb_ForagerBee(	// src/foragerbee/scala/main/ForagerBee.scala:22:7
+  input          clock,	// src/foragerbee/scala/main/ForagerBee.scala:22:7
+                 reset,	// src/foragerbee/scala/main/ForagerBee.scala:22:7
+  output         io_cmd_ready,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_cmd_valid,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_cmd_bits_0_valid,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [1:0]   io_cmd_bits_0_bits_op,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [9:0]   io_cmd_bits_0_bits_reg0Addr,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_cmd_bits_0_bits_reg1Addr,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [31:0]  io_cmd_bits_0_bits_data0,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_cmd_bits_0_bits_data1,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_cmd_bits_0_bits_swTag,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_cmd_bits_1_valid,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [1:0]   io_cmd_bits_1_bits_op,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [9:0]   io_cmd_bits_1_bits_reg0Addr,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_cmd_bits_1_bits_reg1Addr,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [31:0]  io_cmd_bits_1_bits_data0,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_cmd_bits_1_bits_data1,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_cmd_bits_1_bits_swTag,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_cmd_bits_2_valid,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [1:0]   io_cmd_bits_2_bits_op,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [9:0]   io_cmd_bits_2_bits_reg0Addr,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_cmd_bits_2_bits_reg1Addr,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [31:0]  io_cmd_bits_2_bits_data0,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_cmd_bits_2_bits_data1,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_cmd_bits_2_bits_swTag,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_cmd_bits_3_valid,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [1:0]   io_cmd_bits_3_bits_op,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [9:0]   io_cmd_bits_3_bits_reg0Addr,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_cmd_bits_3_bits_reg1Addr,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [31:0]  io_cmd_bits_3_bits_data0,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_cmd_bits_3_bits_data1,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_cmd_bits_3_bits_swTag,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_resp_ready,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_resp_valid,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [31:0]  io_resp_bits_data,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_resp_bits_err,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_wrErr_0,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_wrErr_1,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_wrErr_2,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_wrErr_3,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_completion_valid,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [31:0]  io_completion_bits_swTag,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_completion_bits_hwTag,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_completion_bits_error,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [7:0]   io_completion_bits_code,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_completion_bits_hwSignal_enable,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_completion_bits_hwSignal_isTimeline,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [4:0]   io_completion_bits_hwSignal_group,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [31:0]  io_completion_bits_hwSignal_mask,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [2:0]   io_completion_bits_hwSignal_timeline,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_deviceIdle,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_flushReq,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_flushAck,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_irq,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [11:0]  io_apb_PADDR,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_apb_PSEL,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_apb_PENABLE,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_apb_PWRITE,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [31:0]  io_apb_PWDATA,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [31:0]  io_apb_PRDATA,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_apb_PREADY,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_apb_PSLVERR,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_bus_0_wr_valid,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_bus_0_wr_ready,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [39:0]  io_bus_0_wr_payload_addr,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [7:0]   io_bus_0_wr_payload_len,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [255:0] io_bus_0_wr_payload_data,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [31:0]  io_bus_0_wr_payload_strb,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_bus_0_wr_payload_sof,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_bus_0_wr_payload_eof,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_bus_0_wrResp_valid,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_bus_0_wrResp_ready,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_bus_0_wrResp_payload_err,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_bus_0_rd_valid,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_bus_0_rd_ready,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [39:0]  io_bus_0_rd_payload_addr,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [7:0]   io_bus_0_rd_payload_len,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_bus_0_rdData_valid,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_bus_0_rdData_ready,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [255:0] io_bus_0_rdData_payload_data,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_bus_0_rdData_payload_sof,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_bus_0_rdData_payload_eof,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_bus_0_rdData_payload_err,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_bus_1_wr_valid,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_bus_1_wr_ready,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [39:0]  io_bus_1_wr_payload_addr,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [7:0]   io_bus_1_wr_payload_len,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [255:0] io_bus_1_wr_payload_data,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [31:0]  io_bus_1_wr_payload_strb,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_bus_1_wr_payload_sof,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_bus_1_wr_payload_eof,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_bus_1_wrResp_valid,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_bus_1_wrResp_ready,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_bus_1_wrResp_payload_err,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_bus_1_rd_valid,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_bus_1_rd_ready,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [39:0]  io_bus_1_rd_payload_addr,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output [7:0]   io_bus_1_rd_payload_len,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_bus_1_rdData_valid,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  output         io_bus_1_rdData_ready,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input  [255:0] io_bus_1_rdData_payload_data,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+  input          io_bus_1_rdData_payload_sof,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_bus_1_rdData_payload_eof,	// src/foragerbee/scala/main/ForagerBee.scala:40:14
+                 io_bus_1_rdData_payload_err	// src/foragerbee/scala/main/ForagerBee.scala:40:14
 );
 
-  wire [31:0] _regIf_io_cfgRegs_0;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_1;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_2;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_3;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_4;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_5;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_6;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_7;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_8;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_9;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_10;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_11;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_12;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_13;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_14;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_15;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_16;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_17;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_18;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_19;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_20;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_21;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_22;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_23;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_24;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_25;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_26;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_27;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_28;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_29;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_30;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_31;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_32;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_33;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_cfgRegs_34;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire        _regIf_io_start;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_startSwTag;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire        _regIf_io_hwSignal_enable;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire        _regIf_io_hwSignal_isTimeline;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [4:0]  _regIf_io_hwSignal_group;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [31:0] _regIf_io_hwSignal_mask;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire [2:0]  _regIf_io_hwSignal_timeline;	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  wire        _fb_io_cmd_ready;	// src/foragerbee/scala/main/ForagerBee.scala:49:26
-  wire [2:0]  _fb_io_occupancy;	// src/foragerbee/scala/main/ForagerBee.scala:49:26
-  wire        _fb_io_done_valid;	// src/foragerbee/scala/main/ForagerBee.scala:49:26
-  wire [7:0]  _fb_io_done_payload_tag;	// src/foragerbee/scala/main/ForagerBee.scala:49:26
-  wire        _fb_io_done_payload_err;	// src/foragerbee/scala/main/ForagerBee.scala:49:26
-  wire        _fb_io_busy;	// src/foragerbee/scala/main/ForagerBee.scala:49:26
-  wire        _fb_io_idle;	// src/foragerbee/scala/main/ForagerBee.scala:49:26
-  wire        _fb_io_errPulse_0;	// src/foragerbee/scala/main/ForagerBee.scala:49:26
-  wire        _fb_io_errPulse_1;	// src/foragerbee/scala/main/ForagerBee.scala:49:26
-  reg         slots_0_valid;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  reg  [31:0] slots_0_swTag;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  reg  [31:0] slots_0_hwTag;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  reg         slots_0_hw_enable;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  reg         slots_0_hw_isTimeline;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  reg  [4:0]  slots_0_hw_group;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  reg  [31:0] slots_0_hw_mask;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  reg  [2:0]  slots_0_hw_timeline;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  reg         slots_1_valid;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  reg  [31:0] slots_1_swTag;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  reg  [31:0] slots_1_hwTag;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  reg         slots_1_hw_enable;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  reg         slots_1_hw_isTimeline;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  reg  [4:0]  slots_1_hw_group;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  reg  [31:0] slots_1_hw_mask;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  reg  [2:0]  slots_1_hw_timeline;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-  wire [1:0]  _io_deviceIdle_T = {slots_1_valid, slots_0_valid};	// src/foragerbee/scala/main/ForagerBee.scala:69:30, :71:33
-  reg         pendingValid;	// src/foragerbee/scala/main/ForagerBee.scala:76:37
-  reg         pendingSlot;	// src/foragerbee/scala/main/ForagerBee.scala:77:36
-  reg         flushing;	// src/foragerbee/scala/main/ForagerBee.scala:80:33
-  always @(posedge clock) begin	// src/foragerbee/scala/main/ForagerBee.scala:20:7
-    if (reset) begin	// src/foragerbee/scala/main/ForagerBee.scala:20:7
-      slots_0_valid <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-      slots_0_swTag <= 32'h0;	// src/foragerbee/scala/main/ForagerBee.scala:69:{30,38}
-      slots_0_hwTag <= 32'h0;	// src/foragerbee/scala/main/ForagerBee.scala:69:{30,38}
-      slots_0_hw_enable <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-      slots_0_hw_isTimeline <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-      slots_0_hw_group <= 5'h0;	// src/foragerbee/scala/main/ForagerBee.scala:69:{30,38}
-      slots_0_hw_mask <= 32'h0;	// src/foragerbee/scala/main/ForagerBee.scala:69:{30,38}
-      slots_0_hw_timeline <= 3'h0;	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-      slots_1_valid <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-      slots_1_swTag <= 32'h0;	// src/foragerbee/scala/main/ForagerBee.scala:69:{30,38}
-      slots_1_hwTag <= 32'h0;	// src/foragerbee/scala/main/ForagerBee.scala:69:{30,38}
-      slots_1_hw_enable <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-      slots_1_hw_isTimeline <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:69:30
-      slots_1_hw_group <= 5'h0;	// src/foragerbee/scala/main/ForagerBee.scala:69:{30,38}
-      slots_1_hw_mask <= 32'h0;	// src/foragerbee/scala/main/ForagerBee.scala:69:{30,38}
-      slots_1_hw_timeline <= 3'h0;	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-      pendingValid <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:76:37
-      pendingSlot <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:77:36
-      flushing <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:80:33
+  wire        _regIf_io_cmd_ready;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_resp_bits_data;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire        _regIf_io_resp_bits_err;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire        _regIf_io_wrErr_0;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_0;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_1;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_2;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_3;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_4;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_5;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_6;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_7;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_8;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_9;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_10;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_11;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_12;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_13;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_14;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_15;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_16;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_17;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_18;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_19;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_20;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_21;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_22;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_23;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_24;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_25;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_26;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_27;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_28;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_29;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_30;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_31;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_32;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_33;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_cfgRegs_34;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire        _regIf_io_start;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_startSwTag;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire        _regIf_io_hwSignal_enable;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire        _regIf_io_hwSignal_isTimeline;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [4:0]  _regIf_io_hwSignal_group;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [31:0] _regIf_io_hwSignal_mask;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire [2:0]  _regIf_io_hwSignal_timeline;	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  wire        _fb_io_cmd_ready;	// src/foragerbee/scala/main/ForagerBee.scala:53:26
+  wire [2:0]  _fb_io_occupancy;	// src/foragerbee/scala/main/ForagerBee.scala:53:26
+  wire        _fb_io_done_valid;	// src/foragerbee/scala/main/ForagerBee.scala:53:26
+  wire [7:0]  _fb_io_done_payload_tag;	// src/foragerbee/scala/main/ForagerBee.scala:53:26
+  wire        _fb_io_done_payload_err;	// src/foragerbee/scala/main/ForagerBee.scala:53:26
+  wire        _fb_io_busy;	// src/foragerbee/scala/main/ForagerBee.scala:53:26
+  wire        _fb_io_idle;	// src/foragerbee/scala/main/ForagerBee.scala:53:26
+  wire        _fb_io_errPulse_0;	// src/foragerbee/scala/main/ForagerBee.scala:53:26
+  wire        _fb_io_errPulse_1;	// src/foragerbee/scala/main/ForagerBee.scala:53:26
+  wire        apbAccess = io_apb_PSEL & io_apb_PENABLE;	// src/foragerbee/scala/main/ForagerBee.scala:61:34
+  wire        apbIsDbgRun = io_apb_PWRITE & io_apb_PADDR[11:2] == 10'h23;	// src/foragerbee/scala/main/ForagerBee.scala:62:34, :64:{40,51}
+  wire [1:0]  apbCmd_op = apbIsDbgRun ? 2'h3 : {~io_apb_PWRITE, 1'h0};	// src/foragerbee/scala/main/ForagerBee.scala:64:40, :66:19, :67:8
+  wire [9:0]  apbCmd_reg0Addr = apbIsDbgRun ? 10'h0 : io_apb_PADDR[11:2];	// src/foragerbee/scala/main/ForagerBee.scala:62:34, :64:40, :68:25
+  wire [31:0] apbCmd_swTag = apbIsDbgRun ? io_apb_PWDATA : 32'h0;	// src/foragerbee/scala/main/ForagerBee.scala:64:40, :71:16, :72:22
+  reg         slots_0_valid;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  reg  [31:0] slots_0_swTag;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  reg  [31:0] slots_0_hwTag;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  reg         slots_0_hw_enable;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  reg         slots_0_hw_isTimeline;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  reg  [4:0]  slots_0_hw_group;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  reg  [31:0] slots_0_hw_mask;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  reg  [2:0]  slots_0_hw_timeline;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  reg         slots_1_valid;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  reg  [31:0] slots_1_swTag;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  reg  [31:0] slots_1_hwTag;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  reg         slots_1_hw_enable;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  reg         slots_1_hw_isTimeline;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  reg  [4:0]  slots_1_hw_group;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  reg  [31:0] slots_1_hw_mask;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  reg  [2:0]  slots_1_hw_timeline;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+  wire [1:0]  _io_deviceIdle_T = {slots_1_valid, slots_0_valid};	// src/foragerbee/scala/main/ForagerBee.scala:112:30, :114:33
+  reg         pendingValid;	// src/foragerbee/scala/main/ForagerBee.scala:119:37
+  reg         pendingSlot;	// src/foragerbee/scala/main/ForagerBee.scala:120:36
+  reg         flushing;	// src/foragerbee/scala/main/ForagerBee.scala:123:33
+  always @(posedge clock) begin	// src/foragerbee/scala/main/ForagerBee.scala:22:7
+    if (reset) begin	// src/foragerbee/scala/main/ForagerBee.scala:22:7
+      slots_0_valid <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+      slots_0_swTag <= 32'h0;	// src/foragerbee/scala/main/ForagerBee.scala:71:16, :112:30
+      slots_0_hwTag <= 32'h0;	// src/foragerbee/scala/main/ForagerBee.scala:71:16, :112:30
+      slots_0_hw_enable <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+      slots_0_hw_isTimeline <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+      slots_0_hw_group <= 5'h0;	// src/foragerbee/scala/main/ForagerBee.scala:112:{30,38}
+      slots_0_hw_mask <= 32'h0;	// src/foragerbee/scala/main/ForagerBee.scala:71:16, :112:30
+      slots_0_hw_timeline <= 3'h0;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+      slots_1_valid <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+      slots_1_swTag <= 32'h0;	// src/foragerbee/scala/main/ForagerBee.scala:71:16, :112:30
+      slots_1_hwTag <= 32'h0;	// src/foragerbee/scala/main/ForagerBee.scala:71:16, :112:30
+      slots_1_hw_enable <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+      slots_1_hw_isTimeline <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:112:30
+      slots_1_hw_group <= 5'h0;	// src/foragerbee/scala/main/ForagerBee.scala:112:{30,38}
+      slots_1_hw_mask <= 32'h0;	// src/foragerbee/scala/main/ForagerBee.scala:71:16, :112:30
+      slots_1_hw_timeline <= 3'h0;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+      pendingValid <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:119:37
+      pendingSlot <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:120:36
+      flushing <= 1'h0;	// src/foragerbee/scala/main/ForagerBee.scala:123:33
     end
-    else begin	// src/foragerbee/scala/main/ForagerBee.scala:20:7
-      automatic logic        _GEN;	// src/foragerbee/scala/main/ForagerBee.scala:81:20
-      automatic logic        _GEN_0;	// src/foragerbee/scala/main/ForagerBee.scala:81:34, :149:15, :150:26
-      automatic logic        _GEN_1;	// src/foragerbee/scala/main/ForagerBee.scala:81:34, :149:15, :150:26
-      automatic logic [31:0] _GEN_2;	// src/foragerbee/scala/main/ForagerBee.scala:152:40
-      _GEN = io_flushReq & ~flushing;	// src/foragerbee/scala/main/ForagerBee.scala:80:33, :81:{20,23}
-      _GEN_0 = _regIf_io_start & ~slots_0_valid;	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :69:30, :72:41, :81:34, :149:15, :150:26
-      _GEN_1 = _regIf_io_start & slots_0_valid;	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :69:30, :81:34, :149:15, :150:26
-      _GEN_2 = {31'h0, slots_0_valid};	// src/foragerbee/scala/main/ForagerBee.scala:69:30, :152:40
+    else begin	// src/foragerbee/scala/main/ForagerBee.scala:22:7
+      automatic logic        _GEN;	// src/foragerbee/scala/main/ForagerBee.scala:124:20
+      automatic logic        _GEN_0;	// src/foragerbee/scala/main/ForagerBee.scala:124:34, :192:15, :193:26
+      automatic logic        _GEN_1;	// src/foragerbee/scala/main/ForagerBee.scala:124:34, :192:15, :193:26
+      automatic logic [31:0] _GEN_2;	// src/foragerbee/scala/main/ForagerBee.scala:195:40
+      _GEN = io_flushReq & ~flushing;	// src/foragerbee/scala/main/ForagerBee.scala:123:33, :124:{20,23}
+      _GEN_0 = _regIf_io_start & ~slots_0_valid;	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :112:30, :115:41, :124:34, :192:15, :193:26
+      _GEN_1 = _regIf_io_start & slots_0_valid;	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :112:30, :124:34, :192:15, :193:26
+      _GEN_2 = {31'h0, slots_0_valid};	// src/foragerbee/scala/main/ForagerBee.scala:112:30, :195:40
       slots_0_valid <=
         ~(_fb_io_done_valid & ~(_fb_io_done_payload_tag[0]))
-        & (_GEN_0 | ~_GEN & slots_0_valid);	// src/foragerbee/scala/main/ForagerBee.scala:49:26, :69:30, :81:{20,34}, :83:27, :149:15, :150:26, :165:48, :173:{18,42}
-      if (_GEN_0) begin	// src/foragerbee/scala/main/ForagerBee.scala:81:34, :149:15, :150:26
-        slots_0_swTag <= _regIf_io_startSwTag;	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :69:30
-        slots_0_hwTag <= _GEN_2;	// src/foragerbee/scala/main/ForagerBee.scala:69:30, :152:40
-        slots_0_hw_enable <= _regIf_io_hwSignal_enable;	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :69:30
-        slots_0_hw_isTimeline <= _regIf_io_hwSignal_isTimeline;	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :69:30
-        slots_0_hw_group <= _regIf_io_hwSignal_group;	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :69:30
-        slots_0_hw_mask <= _regIf_io_hwSignal_mask;	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :69:30
-        slots_0_hw_timeline <= _regIf_io_hwSignal_timeline;	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :69:30
+        & (_GEN_0 | ~_GEN & slots_0_valid);	// src/foragerbee/scala/main/ForagerBee.scala:53:26, :112:30, :124:{20,34}, :126:27, :192:15, :193:26, :208:48, :216:{18,42}
+      if (_GEN_0) begin	// src/foragerbee/scala/main/ForagerBee.scala:124:34, :192:15, :193:26
+        slots_0_swTag <= _regIf_io_startSwTag;	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :112:30
+        slots_0_hwTag <= _GEN_2;	// src/foragerbee/scala/main/ForagerBee.scala:112:30, :195:40
+        slots_0_hw_enable <= _regIf_io_hwSignal_enable;	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :112:30
+        slots_0_hw_isTimeline <= _regIf_io_hwSignal_isTimeline;	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :112:30
+        slots_0_hw_group <= _regIf_io_hwSignal_group;	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :112:30
+        slots_0_hw_mask <= _regIf_io_hwSignal_mask;	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :112:30
+        slots_0_hw_timeline <= _regIf_io_hwSignal_timeline;	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :112:30
       end
       slots_1_valid <=
         ~(_fb_io_done_valid & _fb_io_done_payload_tag[0])
-        & (_GEN_1 | ~_GEN & slots_1_valid);	// src/foragerbee/scala/main/ForagerBee.scala:49:26, :69:30, :81:{20,34}, :83:27, :149:15, :150:26, :165:48, :173:{18,42}
-      if (_GEN_1) begin	// src/foragerbee/scala/main/ForagerBee.scala:81:34, :149:15, :150:26
-        slots_1_swTag <= _regIf_io_startSwTag;	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :69:30
-        slots_1_hwTag <= _GEN_2;	// src/foragerbee/scala/main/ForagerBee.scala:69:30, :152:40
-        slots_1_hw_enable <= _regIf_io_hwSignal_enable;	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :69:30
-        slots_1_hw_isTimeline <= _regIf_io_hwSignal_isTimeline;	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :69:30
-        slots_1_hw_group <= _regIf_io_hwSignal_group;	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :69:30
-        slots_1_hw_mask <= _regIf_io_hwSignal_mask;	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :69:30
-        slots_1_hw_timeline <= _regIf_io_hwSignal_timeline;	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :69:30
+        & (_GEN_1 | ~_GEN & slots_1_valid);	// src/foragerbee/scala/main/ForagerBee.scala:53:26, :112:30, :124:{20,34}, :126:27, :192:15, :193:26, :208:48, :216:{18,42}
+      if (_GEN_1) begin	// src/foragerbee/scala/main/ForagerBee.scala:124:34, :192:15, :193:26
+        slots_1_swTag <= _regIf_io_startSwTag;	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :112:30
+        slots_1_hwTag <= _GEN_2;	// src/foragerbee/scala/main/ForagerBee.scala:112:30, :195:40
+        slots_1_hw_enable <= _regIf_io_hwSignal_enable;	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :112:30
+        slots_1_hw_isTimeline <= _regIf_io_hwSignal_isTimeline;	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :112:30
+        slots_1_hw_group <= _regIf_io_hwSignal_group;	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :112:30
+        slots_1_hw_mask <= _regIf_io_hwSignal_mask;	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :112:30
+        slots_1_hw_timeline <= _regIf_io_hwSignal_timeline;	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :112:30
       end
       pendingValid <=
-        ~(pendingValid & _fb_io_cmd_ready) & (_regIf_io_start | ~_GEN & pendingValid);	// src/foragerbee/scala/main/ForagerBee.scala:49:26, :51:70, :69:30, :76:37, :81:{20,34}, :83:27, :84:18, :149:15, :154:18, :160:{24,39}, src/utils/Stream/Stream.scala:43:26
-      if (_regIf_io_start)	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-        pendingSlot <= slots_0_valid;	// src/foragerbee/scala/main/ForagerBee.scala:69:30, :77:36
-      flushing <= ~(flushing & ~io_flushReq) & (_GEN | flushing);	// src/foragerbee/scala/main/ForagerBee.scala:80:33, :81:{20,34}, :82:14, :86:{17,20,34,45}
+        ~(pendingValid & _fb_io_cmd_ready) & (_regIf_io_start | ~_GEN & pendingValid);	// src/foragerbee/scala/main/ForagerBee.scala:53:26, :55:29, :112:30, :119:37, :124:{20,34}, :126:27, :127:18, :192:15, :197:18, :203:{24,39}, src/utils/Stream/Stream.scala:43:26
+      if (_regIf_io_start)	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+        pendingSlot <= slots_0_valid;	// src/foragerbee/scala/main/ForagerBee.scala:112:30, :120:36
+      flushing <= ~(flushing & ~io_flushReq) & (_GEN | flushing);	// src/foragerbee/scala/main/ForagerBee.scala:123:33, :124:{20,34}, :125:14, :129:{17,20,34,45}
     end
   end // always @(posedge)
-  `ifdef ENABLE_INITIAL_REG_	// src/foragerbee/scala/main/ForagerBee.scala:20:7
-    `ifdef FIRRTL_BEFORE_INITIAL	// src/foragerbee/scala/main/ForagerBee.scala:20:7
-      `FIRRTL_BEFORE_INITIAL	// src/foragerbee/scala/main/ForagerBee.scala:20:7
+  `ifdef ENABLE_INITIAL_REG_	// src/foragerbee/scala/main/ForagerBee.scala:22:7
+    `ifdef FIRRTL_BEFORE_INITIAL	// src/foragerbee/scala/main/ForagerBee.scala:22:7
+      `FIRRTL_BEFORE_INITIAL	// src/foragerbee/scala/main/ForagerBee.scala:22:7
     `endif // FIRRTL_BEFORE_INITIAL
-    initial begin	// src/foragerbee/scala/main/ForagerBee.scala:20:7
-      automatic logic [31:0] _RANDOM[0:6];	// src/foragerbee/scala/main/ForagerBee.scala:20:7
-      `ifdef INIT_RANDOM_PROLOG_	// src/foragerbee/scala/main/ForagerBee.scala:20:7
-        `INIT_RANDOM_PROLOG_	// src/foragerbee/scala/main/ForagerBee.scala:20:7
+    initial begin	// src/foragerbee/scala/main/ForagerBee.scala:22:7
+      automatic logic [31:0] _RANDOM[0:6];	// src/foragerbee/scala/main/ForagerBee.scala:22:7
+      `ifdef INIT_RANDOM_PROLOG_	// src/foragerbee/scala/main/ForagerBee.scala:22:7
+        `INIT_RANDOM_PROLOG_	// src/foragerbee/scala/main/ForagerBee.scala:22:7
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// src/foragerbee/scala/main/ForagerBee.scala:20:7
+      `ifdef RANDOMIZE_REG_INIT	// src/foragerbee/scala/main/ForagerBee.scala:22:7
         for (logic [2:0] i = 3'h0; i < 3'h7; i += 3'h1) begin
-          _RANDOM[i] = `RANDOM;	// src/foragerbee/scala/main/ForagerBee.scala:20:7
-        end	// src/foragerbee/scala/main/ForagerBee.scala:20:7
-        slots_0_valid = _RANDOM[3'h0][0];	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        slots_0_swTag = {_RANDOM[3'h0][31:1], _RANDOM[3'h1][0]};	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        slots_0_hwTag = {_RANDOM[3'h1][31:1], _RANDOM[3'h2][0]};	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        slots_0_hw_enable = _RANDOM[3'h2][1];	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        slots_0_hw_isTimeline = _RANDOM[3'h2][2];	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        slots_0_hw_group = _RANDOM[3'h2][7:3];	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        slots_0_hw_mask = {_RANDOM[3'h2][31:8], _RANDOM[3'h3][7:0]};	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        slots_0_hw_timeline = _RANDOM[3'h3][10:8];	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        slots_1_valid = _RANDOM[3'h3][11];	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        slots_1_swTag = {_RANDOM[3'h3][31:12], _RANDOM[3'h4][11:0]};	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        slots_1_hwTag = {_RANDOM[3'h4][31:12], _RANDOM[3'h5][11:0]};	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        slots_1_hw_enable = _RANDOM[3'h5][12];	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        slots_1_hw_isTimeline = _RANDOM[3'h5][13];	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        slots_1_hw_group = _RANDOM[3'h5][18:14];	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        slots_1_hw_mask = {_RANDOM[3'h5][31:19], _RANDOM[3'h6][18:0]};	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        slots_1_hw_timeline = _RANDOM[3'h6][21:19];	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30
-        pendingValid = _RANDOM[3'h6][22];	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30, :76:37
-        pendingSlot = _RANDOM[3'h6][23];	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30, :77:36
-        flushing = _RANDOM[3'h6][24];	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :69:30, :80:33
+          _RANDOM[i] = `RANDOM;	// src/foragerbee/scala/main/ForagerBee.scala:22:7
+        end	// src/foragerbee/scala/main/ForagerBee.scala:22:7
+        slots_0_valid = _RANDOM[3'h0][0];	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        slots_0_swTag = {_RANDOM[3'h0][31:1], _RANDOM[3'h1][0]};	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        slots_0_hwTag = {_RANDOM[3'h1][31:1], _RANDOM[3'h2][0]};	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        slots_0_hw_enable = _RANDOM[3'h2][1];	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        slots_0_hw_isTimeline = _RANDOM[3'h2][2];	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        slots_0_hw_group = _RANDOM[3'h2][7:3];	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        slots_0_hw_mask = {_RANDOM[3'h2][31:8], _RANDOM[3'h3][7:0]};	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        slots_0_hw_timeline = _RANDOM[3'h3][10:8];	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        slots_1_valid = _RANDOM[3'h3][11];	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        slots_1_swTag = {_RANDOM[3'h3][31:12], _RANDOM[3'h4][11:0]};	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        slots_1_hwTag = {_RANDOM[3'h4][31:12], _RANDOM[3'h5][11:0]};	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        slots_1_hw_enable = _RANDOM[3'h5][12];	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        slots_1_hw_isTimeline = _RANDOM[3'h5][13];	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        slots_1_hw_group = _RANDOM[3'h5][18:14];	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        slots_1_hw_mask = {_RANDOM[3'h5][31:19], _RANDOM[3'h6][18:0]};	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        slots_1_hw_timeline = _RANDOM[3'h6][21:19];	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30
+        pendingValid = _RANDOM[3'h6][22];	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30, :119:37
+        pendingSlot = _RANDOM[3'h6][23];	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30, :120:36
+        flushing = _RANDOM[3'h6][24];	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :112:30, :123:33
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// src/foragerbee/scala/main/ForagerBee.scala:20:7
-      `FIRRTL_AFTER_INITIAL	// src/foragerbee/scala/main/ForagerBee.scala:20:7
+    `ifdef FIRRTL_AFTER_INITIAL	// src/foragerbee/scala/main/ForagerBee.scala:22:7
+      `FIRRTL_AFTER_INITIAL	// src/foragerbee/scala/main/ForagerBee.scala:22:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  Fb_FbCore fb (	// src/foragerbee/scala/main/ForagerBee.scala:49:26
+  Fb_FbCore fb (	// src/foragerbee/scala/main/ForagerBee.scala:53:26
     .clock                           (clock),
     .reset                           (reset),
-    .io_cmd_valid                    (pendingValid),	// src/foragerbee/scala/main/ForagerBee.scala:76:37
+    .io_cmd_valid                    (pendingValid),	// src/foragerbee/scala/main/ForagerBee.scala:119:37
     .io_cmd_ready                    (_fb_io_cmd_ready),
-    .io_cmd_payload_op               (_regIf_io_cfgRegs_0[2:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :98:29
-    .io_cmd_payload_tag              ({7'h0, pendingSlot}),	// src/foragerbee/scala/main/ForagerBee.scala:77:36, :99:32
-    .io_cmd_payload_dimCount         (_regIf_io_cfgRegs_0[5:3]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :100:29
-    .io_cmd_payload_shape_0          (_regIf_io_cfgRegs_8[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :130:29
-    .io_cmd_payload_shape_1          (_regIf_io_cfgRegs_8[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :130:45
-    .io_cmd_payload_shape_2          (_regIf_io_cfgRegs_9[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :130:62
-    .io_cmd_payload_shape_3          (_regIf_io_cfgRegs_9[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :130:78
-    .io_cmd_payload_shape_4          (_regIf_io_cfgRegs_10[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :130:95
-    .io_cmd_payload_srcStride_0      ({_regIf_io_cfgRegs_2[23:16], _regIf_io_cfgRegs_23}),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :93:57, :134:24
-    .io_cmd_payload_srcStride_1      ({_regIf_io_cfgRegs_21[7:0], _regIf_io_cfgRegs_13}),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :93:57, :134:38
-    .io_cmd_payload_srcStride_2      ({_regIf_io_cfgRegs_21[15:8], _regIf_io_cfgRegs_14}),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :93:57, :134:50
-    .io_cmd_payload_srcStride_3      ({_regIf_io_cfgRegs_22[7:0], _regIf_io_cfgRegs_15}),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :93:57, :134:63
-    .io_cmd_payload_srcStride_4      ({_regIf_io_cfgRegs_22[15:8], _regIf_io_cfgRegs_16}),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :93:57, :134:75
-    .io_cmd_payload_dstStride_0      ({_regIf_io_cfgRegs_2[31:24], _regIf_io_cfgRegs_24}),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :93:57, :135:24
+    .io_cmd_payload_op               (_regIf_io_cfgRegs_0[2:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :141:29
+    .io_cmd_payload_tag              ({7'h0, pendingSlot}),	// src/foragerbee/scala/main/ForagerBee.scala:120:36, :142:32
+    .io_cmd_payload_dimCount         (_regIf_io_cfgRegs_0[5:3]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :143:29
+    .io_cmd_payload_shape_0          (_regIf_io_cfgRegs_8[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :173:29
+    .io_cmd_payload_shape_1          (_regIf_io_cfgRegs_8[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :173:45
+    .io_cmd_payload_shape_2          (_regIf_io_cfgRegs_9[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :173:62
+    .io_cmd_payload_shape_3          (_regIf_io_cfgRegs_9[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :173:78
+    .io_cmd_payload_shape_4          (_regIf_io_cfgRegs_10[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :173:95
+    .io_cmd_payload_srcStride_0      ({_regIf_io_cfgRegs_2[23:16], _regIf_io_cfgRegs_23}),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :136:57, :177:24
+    .io_cmd_payload_srcStride_1      ({_regIf_io_cfgRegs_21[7:0], _regIf_io_cfgRegs_13}),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :136:57, :177:38
+    .io_cmd_payload_srcStride_2      ({_regIf_io_cfgRegs_21[15:8], _regIf_io_cfgRegs_14}),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :136:57, :177:50
+    .io_cmd_payload_srcStride_3      ({_regIf_io_cfgRegs_22[7:0], _regIf_io_cfgRegs_15}),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :136:57, :177:63
+    .io_cmd_payload_srcStride_4      ({_regIf_io_cfgRegs_22[15:8], _regIf_io_cfgRegs_16}),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :136:57, :177:75
+    .io_cmd_payload_dstStride_0      ({_regIf_io_cfgRegs_2[31:24], _regIf_io_cfgRegs_24}),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :136:57, :178:24
     .io_cmd_payload_dstStride_1
-      ({_regIf_io_cfgRegs_21[23:16], _regIf_io_cfgRegs_17}),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :93:57, :135:38
+      ({_regIf_io_cfgRegs_21[23:16], _regIf_io_cfgRegs_17}),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :136:57, :178:38
     .io_cmd_payload_dstStride_2
-      ({_regIf_io_cfgRegs_21[31:24], _regIf_io_cfgRegs_18}),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :93:57, :135:52
+      ({_regIf_io_cfgRegs_21[31:24], _regIf_io_cfgRegs_18}),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :136:57, :178:52
     .io_cmd_payload_dstStride_3
-      ({_regIf_io_cfgRegs_22[23:16], _regIf_io_cfgRegs_19}),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :93:57, :135:66
+      ({_regIf_io_cfgRegs_22[23:16], _regIf_io_cfgRegs_19}),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :136:57, :178:66
     .io_cmd_payload_dstStride_4
-      ({_regIf_io_cfgRegs_22[31:24], _regIf_io_cfgRegs_20}),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :93:57, :135:80
-    .io_cmd_payload_srcStartIdx_0    (_regIf_io_cfgRegs_10[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :131:29
-    .io_cmd_payload_srcStartIdx_1    (_regIf_io_cfgRegs_11[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :131:46
-    .io_cmd_payload_srcStartIdx_2    (_regIf_io_cfgRegs_11[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :131:62
-    .io_cmd_payload_srcStartIdx_3    (_regIf_io_cfgRegs_12[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :131:79
-    .io_cmd_payload_srcStartIdx_4    (_regIf_io_cfgRegs_12[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :131:95
-    .io_cmd_payload_t2lMatCols       (_regIf_io_cfgRegs_32[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :125:32
-    .io_cmd_payload_t2lTileRows      (_regIf_io_cfgRegs_32[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :126:32
-    .io_cmd_payload_t2lTileCols      (_regIf_io_cfgRegs_33[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :127:32
-    .io_cmd_payload_t2lNumTileRows   (_regIf_io_cfgRegs_33[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :128:32
-    .io_cmd_payload_t2lNumTileCols   (_regIf_io_cfgRegs_34[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :129:32
-    .io_cmd_payload_srcAddr          ({_regIf_io_cfgRegs_5[7:0], _regIf_io_cfgRegs_3}),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :93:57, :104:43
-    .io_cmd_payload_dstAddr          ({_regIf_io_cfgRegs_5[15:8], _regIf_io_cfgRegs_4}),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :93:57, :105:43
-    .io_cmd_payload_permVec_0        (_regIf_io_cfgRegs_1[2:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :142:29
-    .io_cmd_payload_permVec_1        (_regIf_io_cfgRegs_1[5:3]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :142:29
-    .io_cmd_payload_permVec_2        (_regIf_io_cfgRegs_1[8:6]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :142:29
-    .io_cmd_payload_permVec_3        (_regIf_io_cfgRegs_1[11:9]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :142:29
-    .io_cmd_payload_permVec_4        (_regIf_io_cfgRegs_1[14:12]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :142:29
-    .io_cmd_payload_padBefore_0      (_regIf_io_cfgRegs_26[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :110:32
-    .io_cmd_payload_padBefore_1      (_regIf_io_cfgRegs_26[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :111:32
-    .io_cmd_payload_padAfter_0       (_regIf_io_cfgRegs_27[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :112:32
-    .io_cmd_payload_padAfter_1       (_regIf_io_cfgRegs_27[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :113:32
-    .io_cmd_payload_padValue         (_regIf_io_cfgRegs_25),	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-    .io_cmd_payload_srcFmt           (_regIf_io_cfgRegs_0[9:6]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :101:29
-    .io_cmd_payload_dstFmt           (_regIf_io_cfgRegs_0[13:10]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :102:29
-    .io_cmd_payload_im2colKernel_0   (_regIf_io_cfgRegs_29[23:16]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :117:34
-    .io_cmd_payload_im2colKernel_1   (_regIf_io_cfgRegs_29[31:24]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :118:34
-    .io_cmd_payload_im2colStride_0   (_regIf_io_cfgRegs_30[7:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :119:34
-    .io_cmd_payload_im2colStride_1   (_regIf_io_cfgRegs_30[15:8]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :120:34
-    .io_cmd_payload_im2colPad_0      (_regIf_io_cfgRegs_30[23:16]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :121:34
-    .io_cmd_payload_im2colPad_1      (_regIf_io_cfgRegs_30[31:24]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :122:34
-    .io_cmd_payload_im2colDilation_0 (_regIf_io_cfgRegs_31[7:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :123:35
-    .io_cmd_payload_im2colDilation_1 (_regIf_io_cfgRegs_31[15:8]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :124:35
-    .io_cmd_payload_im2colInShape_0  (_regIf_io_cfgRegs_28[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :114:34
-    .io_cmd_payload_im2colInShape_1  (_regIf_io_cfgRegs_28[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :115:34
-    .io_cmd_payload_im2colInShape_2  (_regIf_io_cfgRegs_29[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :116:34
-    .io_cmd_payload_sgListAddr       ({_regIf_io_cfgRegs_5[23:16], _regIf_io_cfgRegs_6}),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :93:57, :106:43
-    .io_cmd_payload_sgEntryCount     (_regIf_io_cfgRegs_2[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :108:28
-    .io_cmd_payload_scaleAddr        ({_regIf_io_cfgRegs_5[31:24], _regIf_io_cfgRegs_7}),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :93:57, :107:43
-    .io_cmd_payload_scaleBlockSize   (_regIf_io_cfgRegs_0[15:14]),	// src/foragerbee/scala/main/ForagerBee.scala:51:70, :103:29
+      ({_regIf_io_cfgRegs_22[31:24], _regIf_io_cfgRegs_20}),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :136:57, :178:80
+    .io_cmd_payload_srcStartIdx_0    (_regIf_io_cfgRegs_10[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :174:29
+    .io_cmd_payload_srcStartIdx_1    (_regIf_io_cfgRegs_11[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :174:46
+    .io_cmd_payload_srcStartIdx_2    (_regIf_io_cfgRegs_11[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :174:62
+    .io_cmd_payload_srcStartIdx_3    (_regIf_io_cfgRegs_12[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :174:79
+    .io_cmd_payload_srcStartIdx_4    (_regIf_io_cfgRegs_12[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :174:95
+    .io_cmd_payload_t2lMatCols       (_regIf_io_cfgRegs_32[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :168:32
+    .io_cmd_payload_t2lTileRows      (_regIf_io_cfgRegs_32[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :169:32
+    .io_cmd_payload_t2lTileCols      (_regIf_io_cfgRegs_33[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :170:32
+    .io_cmd_payload_t2lNumTileRows   (_regIf_io_cfgRegs_33[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :171:32
+    .io_cmd_payload_t2lNumTileCols   (_regIf_io_cfgRegs_34[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :172:32
+    .io_cmd_payload_srcAddr          ({_regIf_io_cfgRegs_5[7:0], _regIf_io_cfgRegs_3}),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :136:57, :147:43
+    .io_cmd_payload_dstAddr          ({_regIf_io_cfgRegs_5[15:8], _regIf_io_cfgRegs_4}),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :136:57, :148:43
+    .io_cmd_payload_permVec_0        (_regIf_io_cfgRegs_1[2:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :185:29
+    .io_cmd_payload_permVec_1        (_regIf_io_cfgRegs_1[5:3]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :185:29
+    .io_cmd_payload_permVec_2        (_regIf_io_cfgRegs_1[8:6]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :185:29
+    .io_cmd_payload_permVec_3        (_regIf_io_cfgRegs_1[11:9]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :185:29
+    .io_cmd_payload_permVec_4        (_regIf_io_cfgRegs_1[14:12]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :185:29
+    .io_cmd_payload_padBefore_0      (_regIf_io_cfgRegs_26[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :153:32
+    .io_cmd_payload_padBefore_1      (_regIf_io_cfgRegs_26[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :154:32
+    .io_cmd_payload_padAfter_0       (_regIf_io_cfgRegs_27[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :155:32
+    .io_cmd_payload_padAfter_1       (_regIf_io_cfgRegs_27[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :156:32
+    .io_cmd_payload_padValue         (_regIf_io_cfgRegs_25),	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+    .io_cmd_payload_srcFmt           (_regIf_io_cfgRegs_0[9:6]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :144:29
+    .io_cmd_payload_dstFmt           (_regIf_io_cfgRegs_0[13:10]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :145:29
+    .io_cmd_payload_im2colKernel_0   (_regIf_io_cfgRegs_29[23:16]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :160:34
+    .io_cmd_payload_im2colKernel_1   (_regIf_io_cfgRegs_29[31:24]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :161:34
+    .io_cmd_payload_im2colStride_0   (_regIf_io_cfgRegs_30[7:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :162:34
+    .io_cmd_payload_im2colStride_1   (_regIf_io_cfgRegs_30[15:8]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :163:34
+    .io_cmd_payload_im2colPad_0      (_regIf_io_cfgRegs_30[23:16]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :164:34
+    .io_cmd_payload_im2colPad_1      (_regIf_io_cfgRegs_30[31:24]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :165:34
+    .io_cmd_payload_im2colDilation_0 (_regIf_io_cfgRegs_31[7:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :166:35
+    .io_cmd_payload_im2colDilation_1 (_regIf_io_cfgRegs_31[15:8]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :167:35
+    .io_cmd_payload_im2colInShape_0  (_regIf_io_cfgRegs_28[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :157:34
+    .io_cmd_payload_im2colInShape_1  (_regIf_io_cfgRegs_28[31:16]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :158:34
+    .io_cmd_payload_im2colInShape_2  (_regIf_io_cfgRegs_29[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :159:34
+    .io_cmd_payload_sgListAddr       ({_regIf_io_cfgRegs_5[23:16], _regIf_io_cfgRegs_6}),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :136:57, :149:43
+    .io_cmd_payload_sgEntryCount     (_regIf_io_cfgRegs_2[15:0]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :151:28
+    .io_cmd_payload_scaleAddr        ({_regIf_io_cfgRegs_5[31:24], _regIf_io_cfgRegs_7}),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :136:57, :150:43
+    .io_cmd_payload_scaleBlockSize   (_regIf_io_cfgRegs_0[15:14]),	// src/foragerbee/scala/main/ForagerBee.scala:55:29, :146:29
     .io_occupancy                    (_fb_io_occupancy),
     .io_done_valid                   (_fb_io_done_valid),
     .io_done_payload_tag             (_fb_io_done_payload_tag),
     .io_done_payload_err             (_fb_io_done_payload_err),
     .io_busy                         (_fb_io_busy),
     .io_idle                         (_fb_io_idle),
-    .io_flush                        (flushing),	// src/foragerbee/scala/main/ForagerBee.scala:80:33
+    .io_flush                        (flushing),	// src/foragerbee/scala/main/ForagerBee.scala:123:33
     .io_bus_0_wr_valid               (io_bus_0_wr_valid),
     .io_bus_0_wr_ready               (io_bus_0_wr_ready),
     .io_bus_0_wr_payload_addr        (io_bus_0_wr_payload_addr),
@@ -426,45 +443,52 @@ module Fb_ForagerBee(	// src/foragerbee/scala/main/ForagerBee.scala:20:7
     .io_bus_1_rdData_payload_err     (io_bus_1_rdData_payload_err),
     .io_errPulse_0                   (_fb_io_errPulse_0),
     .io_errPulse_1                   (_fb_io_errPulse_1)
-  );	// src/foragerbee/scala/main/ForagerBee.scala:49:26
-  Fb_QueenDsaRegIf regIf (	// src/foragerbee/scala/main/ForagerBee.scala:51:70
+  );	// src/foragerbee/scala/main/ForagerBee.scala:53:26
+  Fb_QueenDsaRegIf regIf (	// src/foragerbee/scala/main/ForagerBee.scala:55:29
     .clock                       (clock),
-    .reset                       (reset | io_flushReq),	// src/foragerbee/scala/main/ForagerBee.scala:51:46
-    .io_cmd_ready                (io_cmd_ready),
-    .io_cmd_valid                (io_cmd_valid),
-    .io_cmd_bits_0_valid         (io_cmd_bits_0_valid),
-    .io_cmd_bits_0_bits_op       (io_cmd_bits_0_bits_op),
-    .io_cmd_bits_0_bits_reg0Addr (io_cmd_bits_0_bits_reg0Addr),
-    .io_cmd_bits_0_bits_reg1Addr (io_cmd_bits_0_bits_reg1Addr),
-    .io_cmd_bits_0_bits_data0    (io_cmd_bits_0_bits_data0),
-    .io_cmd_bits_0_bits_data1    (io_cmd_bits_0_bits_data1),
-    .io_cmd_bits_0_bits_swTag    (io_cmd_bits_0_bits_swTag),
-    .io_cmd_bits_1_valid         (io_cmd_bits_1_valid),
-    .io_cmd_bits_1_bits_op       (io_cmd_bits_1_bits_op),
-    .io_cmd_bits_1_bits_reg0Addr (io_cmd_bits_1_bits_reg0Addr),
-    .io_cmd_bits_1_bits_reg1Addr (io_cmd_bits_1_bits_reg1Addr),
-    .io_cmd_bits_1_bits_data0    (io_cmd_bits_1_bits_data0),
-    .io_cmd_bits_1_bits_data1    (io_cmd_bits_1_bits_data1),
-    .io_cmd_bits_1_bits_swTag    (io_cmd_bits_1_bits_swTag),
-    .io_cmd_bits_2_valid         (io_cmd_bits_2_valid),
-    .io_cmd_bits_2_bits_op       (io_cmd_bits_2_bits_op),
-    .io_cmd_bits_2_bits_reg0Addr (io_cmd_bits_2_bits_reg0Addr),
-    .io_cmd_bits_2_bits_reg1Addr (io_cmd_bits_2_bits_reg1Addr),
-    .io_cmd_bits_2_bits_data0    (io_cmd_bits_2_bits_data0),
-    .io_cmd_bits_2_bits_data1    (io_cmd_bits_2_bits_data1),
-    .io_cmd_bits_2_bits_swTag    (io_cmd_bits_2_bits_swTag),
-    .io_cmd_bits_3_valid         (io_cmd_bits_3_valid),
-    .io_cmd_bits_3_bits_op       (io_cmd_bits_3_bits_op),
-    .io_cmd_bits_3_bits_reg0Addr (io_cmd_bits_3_bits_reg0Addr),
-    .io_cmd_bits_3_bits_reg1Addr (io_cmd_bits_3_bits_reg1Addr),
-    .io_cmd_bits_3_bits_data0    (io_cmd_bits_3_bits_data0),
-    .io_cmd_bits_3_bits_data1    (io_cmd_bits_3_bits_data1),
-    .io_cmd_bits_3_bits_swTag    (io_cmd_bits_3_bits_swTag),
-    .io_resp_ready               (io_resp_ready),
+    .reset                       (reset),
+    .io_cmd_ready                (_regIf_io_cmd_ready),
+    .io_cmd_valid                (io_cmd_valid | apbAccess),	// src/foragerbee/scala/main/ForagerBee.scala:61:34, :81:18, :82:24, :85:24
+    .io_cmd_bits_0_valid         (io_cmd_valid ? io_cmd_bits_0_valid : apbAccess),	// src/foragerbee/scala/main/ForagerBee.scala:61:34, :81:18, :83:23, :86:23
+    .io_cmd_bits_0_bits_op       (io_cmd_valid ? io_cmd_bits_0_bits_op : apbCmd_op),	// src/foragerbee/scala/main/ForagerBee.scala:66:19, :81:18, :83:23, :86:23
+    .io_cmd_bits_0_bits_reg0Addr
+      (io_cmd_valid ? io_cmd_bits_0_bits_reg0Addr : apbCmd_reg0Addr),	// src/foragerbee/scala/main/ForagerBee.scala:68:25, :81:18, :83:23, :86:23
+    .io_cmd_bits_0_bits_reg1Addr (io_cmd_valid ? io_cmd_bits_0_bits_reg1Addr : 10'h0),	// src/foragerbee/scala/main/ForagerBee.scala:68:25, :81:18, :83:23, :86:23
+    .io_cmd_bits_0_bits_data0
+      (io_cmd_valid ? io_cmd_bits_0_bits_data0 : io_apb_PWDATA),	// src/foragerbee/scala/main/ForagerBee.scala:81:18, :83:23, :86:23
+    .io_cmd_bits_0_bits_data1    (io_cmd_valid ? io_cmd_bits_0_bits_data1 : 32'h0),	// src/foragerbee/scala/main/ForagerBee.scala:71:16, :81:18, :83:23, :86:23
+    .io_cmd_bits_0_bits_swTag    (io_cmd_valid ? io_cmd_bits_0_bits_swTag : apbCmd_swTag),	// src/foragerbee/scala/main/ForagerBee.scala:72:22, :81:18, :83:23, :86:23
+    .io_cmd_bits_1_valid         (io_cmd_valid & io_cmd_bits_1_valid),	// src/foragerbee/scala/main/ForagerBee.scala:81:18, :83:23, :86:23
+    .io_cmd_bits_1_bits_op       (io_cmd_valid ? io_cmd_bits_1_bits_op : apbCmd_op),	// src/foragerbee/scala/main/ForagerBee.scala:66:19, :81:18, :83:23, :86:23
+    .io_cmd_bits_1_bits_reg0Addr
+      (io_cmd_valid ? io_cmd_bits_1_bits_reg0Addr : apbCmd_reg0Addr),	// src/foragerbee/scala/main/ForagerBee.scala:68:25, :81:18, :83:23, :86:23
+    .io_cmd_bits_1_bits_reg1Addr (io_cmd_valid ? io_cmd_bits_1_bits_reg1Addr : 10'h0),	// src/foragerbee/scala/main/ForagerBee.scala:68:25, :81:18, :83:23, :86:23
+    .io_cmd_bits_1_bits_data0
+      (io_cmd_valid ? io_cmd_bits_1_bits_data0 : io_apb_PWDATA),	// src/foragerbee/scala/main/ForagerBee.scala:81:18, :83:23, :86:23
+    .io_cmd_bits_1_bits_data1    (io_cmd_valid ? io_cmd_bits_1_bits_data1 : 32'h0),	// src/foragerbee/scala/main/ForagerBee.scala:71:16, :81:18, :83:23, :86:23
+    .io_cmd_bits_1_bits_swTag    (io_cmd_valid ? io_cmd_bits_1_bits_swTag : apbCmd_swTag),	// src/foragerbee/scala/main/ForagerBee.scala:72:22, :81:18, :83:23, :86:23
+    .io_cmd_bits_2_valid         (io_cmd_valid & io_cmd_bits_2_valid),	// src/foragerbee/scala/main/ForagerBee.scala:81:18, :83:23, :86:23
+    .io_cmd_bits_2_bits_op       (io_cmd_valid ? io_cmd_bits_2_bits_op : apbCmd_op),	// src/foragerbee/scala/main/ForagerBee.scala:66:19, :81:18, :83:23, :86:23
+    .io_cmd_bits_2_bits_reg0Addr
+      (io_cmd_valid ? io_cmd_bits_2_bits_reg0Addr : apbCmd_reg0Addr),	// src/foragerbee/scala/main/ForagerBee.scala:68:25, :81:18, :83:23, :86:23
+    .io_cmd_bits_2_bits_reg1Addr (io_cmd_valid ? io_cmd_bits_2_bits_reg1Addr : 10'h0),	// src/foragerbee/scala/main/ForagerBee.scala:68:25, :81:18, :83:23, :86:23
+    .io_cmd_bits_2_bits_data0
+      (io_cmd_valid ? io_cmd_bits_2_bits_data0 : io_apb_PWDATA),	// src/foragerbee/scala/main/ForagerBee.scala:81:18, :83:23, :86:23
+    .io_cmd_bits_2_bits_data1    (io_cmd_valid ? io_cmd_bits_2_bits_data1 : 32'h0),	// src/foragerbee/scala/main/ForagerBee.scala:71:16, :81:18, :83:23, :86:23
+    .io_cmd_bits_2_bits_swTag    (io_cmd_valid ? io_cmd_bits_2_bits_swTag : apbCmd_swTag),	// src/foragerbee/scala/main/ForagerBee.scala:72:22, :81:18, :83:23, :86:23
+    .io_cmd_bits_3_valid         (io_cmd_valid & io_cmd_bits_3_valid),	// src/foragerbee/scala/main/ForagerBee.scala:81:18, :83:23, :86:23
+    .io_cmd_bits_3_bits_op       (io_cmd_valid ? io_cmd_bits_3_bits_op : apbCmd_op),	// src/foragerbee/scala/main/ForagerBee.scala:66:19, :81:18, :83:23, :86:23
+    .io_cmd_bits_3_bits_reg0Addr
+      (io_cmd_valid ? io_cmd_bits_3_bits_reg0Addr : apbCmd_reg0Addr),	// src/foragerbee/scala/main/ForagerBee.scala:68:25, :81:18, :83:23, :86:23
+    .io_cmd_bits_3_bits_reg1Addr (io_cmd_valid ? io_cmd_bits_3_bits_reg1Addr : 10'h0),	// src/foragerbee/scala/main/ForagerBee.scala:68:25, :81:18, :83:23, :86:23
+    .io_cmd_bits_3_bits_data0
+      (io_cmd_valid ? io_cmd_bits_3_bits_data0 : io_apb_PWDATA),	// src/foragerbee/scala/main/ForagerBee.scala:81:18, :83:23, :86:23
+    .io_cmd_bits_3_bits_data1    (io_cmd_valid ? io_cmd_bits_3_bits_data1 : 32'h0),	// src/foragerbee/scala/main/ForagerBee.scala:71:16, :81:18, :83:23, :86:23
+    .io_cmd_bits_3_bits_swTag    (io_cmd_valid ? io_cmd_bits_3_bits_swTag : apbCmd_swTag),	// src/foragerbee/scala/main/ForagerBee.scala:72:22, :81:18, :83:23, :86:23
     .io_resp_valid               (io_resp_valid),
-    .io_resp_bits_data           (io_resp_bits_data),
-    .io_resp_bits_err            (io_resp_bits_err),
-    .io_wrErr_0                  (io_wrErr_0),
+    .io_resp_bits_data           (_regIf_io_resp_bits_data),
+    .io_resp_bits_err            (_regIf_io_resp_bits_err),
+    .io_wrErr_0                  (_regIf_io_wrErr_0),
     .io_wrErr_1                  (io_wrErr_1),
     .io_wrErr_2                  (io_wrErr_2),
     .io_wrErr_3                  (io_wrErr_3),
@@ -503,38 +527,45 @@ module Fb_ForagerBee(	// src/foragerbee/scala/main/ForagerBee.scala:20:7
     .io_cfgRegs_32               (_regIf_io_cfgRegs_32),
     .io_cfgRegs_33               (_regIf_io_cfgRegs_33),
     .io_cfgRegs_34               (_regIf_io_cfgRegs_34),
-    .io_statusRegs_0             ({27'h0, _fb_io_occupancy, _fb_io_idle, _fb_io_busy}),	// src/foragerbee/scala/main/ForagerBee.scala:49:26, :57:32
-    .io_intrSrc                  ({_fb_io_errPulse_1, _fb_io_errPulse_0}),	// src/foragerbee/scala/main/ForagerBee.scala:49:26, :59:38
+    .io_statusRegs_0             ({27'h0, _fb_io_occupancy, _fb_io_idle, _fb_io_busy}),	// src/foragerbee/scala/main/ForagerBee.scala:53:26, :100:32
+    .io_intrSrc                  ({_fb_io_errPulse_1, _fb_io_errPulse_0}),	// src/foragerbee/scala/main/ForagerBee.scala:53:26, :102:38
     .io_irq                      (io_irq),
     .io_start                    (_regIf_io_start),
     .io_startReady
-      (_io_deviceIdle_T != 2'h3 & ~pendingValid & _fb_io_cmd_ready & ~flushing),	// src/foragerbee/scala/main/ForagerBee.scala:49:26, :71:{33,40}, :76:37, :80:33, :81:23, :90:{34,37,51,70}
+      (_io_deviceIdle_T != 2'h3 & ~pendingValid & _fb_io_cmd_ready & ~flushing),	// src/foragerbee/scala/main/ForagerBee.scala:53:26, :66:19, :114:{33,40}, :119:37, :123:33, :124:23, :133:{34,37,51,70}
     .io_startSwTag               (_regIf_io_startSwTag),
     .io_hwSignal_enable          (_regIf_io_hwSignal_enable),
     .io_hwSignal_isTimeline      (_regIf_io_hwSignal_isTimeline),
     .io_hwSignal_group           (_regIf_io_hwSignal_group),
     .io_hwSignal_mask            (_regIf_io_hwSignal_mask),
     .io_hwSignal_timeline        (_regIf_io_hwSignal_timeline)
-  );	// src/foragerbee/scala/main/ForagerBee.scala:51:70
-  assign io_completion_valid = _fb_io_done_valid;	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :49:26
+  );	// src/foragerbee/scala/main/ForagerBee.scala:55:29
+  assign io_cmd_ready = io_cmd_valid & _regIf_io_cmd_ready;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :55:29, :88:28
+  assign io_resp_bits_data = _regIf_io_resp_bits_data;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :55:29
+  assign io_resp_bits_err = _regIf_io_resp_bits_err;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :55:29
+  assign io_wrErr_0 = _regIf_io_wrErr_0;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :55:29
+  assign io_completion_valid = _fb_io_done_valid;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :53:26
   assign io_completion_bits_swTag =
-    _fb_io_done_payload_tag[0] ? slots_1_swTag : slots_0_swTag;	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :49:26, :69:30, :165:48, :167:28
+    _fb_io_done_payload_tag[0] ? slots_1_swTag : slots_0_swTag;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :53:26, :112:30, :208:48, :210:28
   assign io_completion_bits_hwTag =
-    _fb_io_done_payload_tag[0] ? slots_1_hwTag : slots_0_hwTag;	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :49:26, :69:30, :165:48, :167:28
-  assign io_completion_bits_error = _fb_io_done_payload_err;	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :49:26
-  assign io_completion_bits_code = {7'h0, _fb_io_done_payload_err};	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :49:26, :170:33
+    _fb_io_done_payload_tag[0] ? slots_1_hwTag : slots_0_hwTag;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :53:26, :112:30, :208:48, :210:28
+  assign io_completion_bits_error = _fb_io_done_payload_err;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :53:26
+  assign io_completion_bits_code = {7'h0, _fb_io_done_payload_err};	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :53:26, :213:33
   assign io_completion_bits_hwSignal_enable =
     (_fb_io_done_payload_tag[0] ? slots_1_hw_enable : slots_0_hw_enable)
-    & ~_fb_io_done_payload_err;	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :49:26, :69:30, :165:48, :167:28, :172:{67,70}
+    & ~_fb_io_done_payload_err;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :53:26, :112:30, :208:48, :210:28, :215:{67,70}
   assign io_completion_bits_hwSignal_isTimeline =
-    _fb_io_done_payload_tag[0] ? slots_1_hw_isTimeline : slots_0_hw_isTimeline;	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :49:26, :69:30, :165:48, :167:28
+    _fb_io_done_payload_tag[0] ? slots_1_hw_isTimeline : slots_0_hw_isTimeline;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :53:26, :112:30, :208:48, :210:28
   assign io_completion_bits_hwSignal_group =
-    _fb_io_done_payload_tag[0] ? slots_1_hw_group : slots_0_hw_group;	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :49:26, :69:30, :165:48, :167:28
+    _fb_io_done_payload_tag[0] ? slots_1_hw_group : slots_0_hw_group;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :53:26, :112:30, :208:48, :210:28
   assign io_completion_bits_hwSignal_mask =
-    _fb_io_done_payload_tag[0] ? slots_1_hw_mask : slots_0_hw_mask;	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :49:26, :69:30, :165:48, :167:28
+    _fb_io_done_payload_tag[0] ? slots_1_hw_mask : slots_0_hw_mask;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :53:26, :112:30, :208:48, :210:28
   assign io_completion_bits_hwSignal_timeline =
-    _fb_io_done_payload_tag[0] ? slots_1_hw_timeline : slots_0_hw_timeline;	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :49:26, :69:30, :165:48, :167:28
-  assign io_deviceIdle = _fb_io_idle & _io_deviceIdle_T == 2'h0;	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :49:26, :71:33, :175:{31,49}
-  assign io_flushAck = flushing & _fb_io_idle;	// src/foragerbee/scala/main/ForagerBee.scala:20:7, :49:26, :80:33, :88:27
+    _fb_io_done_payload_tag[0] ? slots_1_hw_timeline : slots_0_hw_timeline;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :53:26, :112:30, :208:48, :210:28
+  assign io_deviceIdle = _fb_io_idle & _io_deviceIdle_T == 2'h0;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :53:26, :67:8, :114:33, :218:{31,49}
+  assign io_flushAck = flushing & _fb_io_idle;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :53:26, :123:33, :131:27
+  assign io_apb_PRDATA = _regIf_io_resp_bits_data;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :55:29
+  assign io_apb_PREADY = apbAccess & ~io_cmd_valid & _regIf_io_cmd_ready;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :55:29, :61:34, :90:{27,30,40}
+  assign io_apb_PSLVERR = io_apb_PWRITE ? _regIf_io_wrErr_0 : _regIf_io_resp_bits_err;	// src/foragerbee/scala/main/ForagerBee.scala:22:7, :55:29, :92:21
 endmodule
 

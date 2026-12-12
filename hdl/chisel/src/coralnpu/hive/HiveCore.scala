@@ -49,8 +49,9 @@ class QueenTopBox extends BlackBox with HasBlackBoxResource {
     val io_gemmDeviceIdle = Input(Bool())
     val io_dmaDeviceIdle  = Input(Bool())
 
-    val io_memReq  = Decoupled(new HiveSchedMemReq)
-    val io_memResp = Flipped(Decoupled(new HiveSchedMemResp))
+    val io_memAxi = new HiveMemAxi
+
+    val io_eventApb = new HiveApbTieOff
 
     val io_flushReq = Input(Bool())
     val io_flushAck = Output(Bool())
@@ -77,19 +78,40 @@ class QueenTopBox extends BlackBox with HasBlackBoxResource {
   })
 
   // Resources must be sorted topologically by dependency DAG.
-  addResource("hdl/verilog/hive/queen/Queen_ring_64x388.sv")
+  addResource("hdl/verilog/hive/queen/Queen_ram_2x262.sv")
+  addResource("hdl/verilog/hive/queen/Queen_Queue2_PktEntry.sv")
+  addResource("hdl/verilog/hive/queen/Queen_ram_2x6.sv")
+  addResource("hdl/verilog/hive/queen/Queen_Queue2_RespEntry.sv")
+  addResource("hdl/verilog/hive/queen/Queen_ram_8x256.sv")
+  addResource("hdl/verilog/hive/queen/Queen_Queue8_UInt256.sv")
+  addResource("hdl/verilog/hive/queen/Queen_QueenCmdQueueMem.sv")
+  addResource("hdl/verilog/hive/queen/Queen_QueenCmdQueueMem_1.sv")
   addResource("hdl/verilog/hive/queen/Queen_QueenDsaDecoder.sv")
+  addResource("hdl/verilog/hive/queen/Queen_QueenLoopReplay.sv")
+  addResource("hdl/verilog/hive/queen/Queen_QueenLoopReplay_1.sv")
+  addResource("hdl/verilog/hive/queen/Queen_QueenEndpointSync.sv")
   addResource("hdl/verilog/hive/queen/Queen_QueenEndpointCtrl.sv")
   addResource("hdl/verilog/hive/queen/Queen_QueenDsaAdapter.sv")
   addResource("hdl/verilog/hive/queen/Queen_QueenSchedCtrl.sv")
   addResource("hdl/verilog/hive/queen/Queen_QueenSyncState.sv")
+  addResource("hdl/verilog/hive/queen/Queen_QueenEventSlave.sv")
   addResource("hdl/verilog/hive/queen/Queen_ram_16x33.sv")
   addResource("hdl/verilog/hive/queen/Queen_Queue16_QueenDsaRegResp.sv")
   addResource("hdl/verilog/hive/queen/Queen_QueenQrdTracker.sv")
-  addResource("hdl/verilog/hive/queen/Queen_ram_8x1.sv")
-  addResource("hdl/verilog/hive/queen/Queen_Queue8_Bool.sv")
+  addResource("hdl/verilog/hive/queen/Queen_ram_8x3.sv")
+  addResource("hdl/verilog/hive/queen/Queen_Queue8_UInt3.sv")
   addResource("hdl/verilog/hive/queen/Queen_QueenMemMaster.sv")
+  addResource("hdl/verilog/hive/queen/Queen_ram_4x2.sv")
+  addResource("hdl/verilog/hive/queen/Queen_Queue4_UInt2.sv")
+  addResource("hdl/verilog/hive/queen/Queen_ram_16x2.sv")
+  addResource("hdl/verilog/hive/queen/Queen_Queue16_UInt2.sv")
+  addResource("hdl/verilog/hive/queen/Queen_ram_12x2.sv")
+  addResource("hdl/verilog/hive/queen/Queen_Queue12_UInt2.sv")
+  addResource("hdl/verilog/hive/queen/Queen_QueenMemArbiter.sv")
   addResource("hdl/verilog/hive/queen/Queen_QueenFlushCtrl.sv")
+  addResource("hdl/verilog/hive/queen/Queen_RRArbiter2_QueenMemReq.sv")
+  addResource("hdl/verilog/hive/queen/Queen_ram_8x1.sv")
+  addResource("hdl/verilog/hive/queen/Queen_Queue8_UInt1.sv")
   addResource("hdl/verilog/hive/queen/Queen_QueenTop.sv")
 }
 
@@ -117,6 +139,8 @@ class WorkerBeeBox extends BlackBox with HasBlackBoxResource {
     val io_flushAck  = Output(Bool())
     val io_deviceIdle = Output(Bool())
     val io_irq        = Output(Bool())
+
+    val io_apb = new HiveDevApb
 
     val io_respForTracing_valid   = Output(Bool())
     val io_respForTracing_payload = Output(new HiveRespTrace)
@@ -199,6 +223,8 @@ class ForagerBeeBox(addrBits: Int) extends BlackBox with HasBlackBoxResource {
     val io_flushReq  = Input(Bool())
     val io_flushAck  = Output(Bool())
     val io_irq       = Output(Bool())
+
+    val io_apb = new HiveDevApb
   })
 
   // Resources must be sorted topologically by dependency DAG.
@@ -235,9 +261,9 @@ class HiveCore(p: Parameters) extends Module {
 
   val io = IO(new HiveCoreIO(p))
 
-  val queen = Module(new QueenTopBox)
-  val gemm  = Module(new WorkerBeeBox)
-  val dma   = Module(new ForagerBeeBox(p.hive.addrBits))
+  private val queen = Module(new QueenTopBox)
+  private val gemm  = Module(new WorkerBeeBox)
+  private val dma   = Module(new ForagerBeeBox(p.hive.addrBits))
 
   queen.io.clock := clock
   queen.io.reset := reset.asBool
@@ -246,12 +272,29 @@ class HiveCore(p: Parameters) extends Module {
   dma.io.clock := clock
   dma.io.reset := reset.asBool
 
+  def tieOffApb(apb: HiveApbTieOff): Unit = {
+    apb.PADDR   := 0.U
+    apb.PSEL    := false.B
+    apb.PENABLE := false.B
+    apb.PWRITE  := false.B
+    apb.PWDATA  := 0.U
+    apb.PPROT   := 0.U
+    apb.PSTRB   := 0.U
+  }
+  tieOffApb(queen.io.io_eventApb)
+  for (apb <- Seq(gemm.io.io_apb, dma.io.io_apb)) {
+    apb.PADDR   := 0.U
+    apb.PSEL    := false.B
+    apb.PENABLE := false.B
+    apb.PWRITE  := false.B
+    apb.PWDATA  := 0.U
+  }
+
   io.inst <> queen.io.io_inst
   queen.io.io_regRead := io.regRead
   io.trap := queen.io.io_trap
   io.asyncRd <> queen.io.io_asyncRd
-  io.sched.req <> queen.io.io_memReq
-  io.sched.rsp <> queen.io.io_memResp
+  HiveChan.connectMemAxi(io.memAxi, queen.io.io_memAxi)
   io.idle := queen.io.io_idle
   io.irq := queen.io.io_irq
   io.flushAck := queen.io.io_flushAck

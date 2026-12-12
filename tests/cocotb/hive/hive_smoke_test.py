@@ -228,16 +228,14 @@ async def hive_smoke_test(fixture):
   cocotb.log.info(f'Cycle count: {cycles}')
 
   names = (
-      'sched_idle_reset', 'fault_valid_reset', 'rb_shape', 'rb_src', 'rb_dst',
-      'rb_ctrl', 'dma1_poll_iters', 'dma1_status', 'dma1_int_raw',
-      'sched_idle_after_dma1', 'fault_valid_after_dma1',
-      'trap_mcause_funct3', 'trap_mcause_run_sched', 'trap_mcause_qwr2_63',
-      'fault_valid_after_bad_qrd', 'fault_kind_after_bad_qrd',
-      'fault_endpoint_after_bad_qrd', 'fault_valid_after_clear',
-      'sched_idle_after_clear', 'dma2_poll_iters', 'dma2_status',
+      'fault_valid_reset', 'q_cap_gemm', 'q_base_dma', 'rb_shape', 'rb_src',
+      'rb_dst', 'rb_ctrl', 'dma1_poll_iters', 'dma1_status', 'dma1_int_raw',
+      'fault_valid_after_dma1', 'trap_mcause_funct3', 'trap_mcause_run_sched',
+      'trap_mcause_qwr2_63', 'bad_qrd_data', 'fault_valid_after_bad_qrd',
+      'fault_kind_after_bad_qrd', 'fault_endpoint_after_bad_qrd',
+      'fault_valid_after_clear', 'dma2_poll_iters', 'dma2_status',
       'dma2_rb_shape', 'dma2_rb_src', 'dma2_rb_dst', 'dma2_rb_hi',
-      'sched_idle_after_dma2', 'fault_valid_after_dma2', 'gemm_status',
-      'gemm_err', 'gemm_int_raw', 'sched_idle_after_gemm',
+      'fault_valid_after_dma2', 'gemm_status', 'gemm_err', 'gemm_int_raw',
       'fault_valid_after_gemm', 'rvv_sum', 'ret')
   vals = dict(zip(names, _u32s(await fixture.read('hive_results', len(names) * 4))))
   for k, v in vals.items():
@@ -254,10 +252,9 @@ async def hive_smoke_test(fixture):
     return bytes(core.memory[addr - base:addr - base + size])
 
   # Register access.
-  # SCHED IDLE (0x6C) is read with a QRD that itself keeps QueenSchedCtrl active, so the
-  # readback is always 0; the reads above only check that the SCHED port answers without a
-  # fault, and idleness is sampled from the HiveCore output below.
   assert vals['fault_valid_reset'] == 0
+  assert vals['q_cap_gemm'] == 32, 'queue capacity readback'
+  assert vals['q_base_dma'] == 0x2000B000, 'queue base readback'
   assert vals['rb_shape'] == 512
   assert vals['rb_src'] == 0x20001000, 'QWR2 reg0 readback'
   assert vals['rb_dst'] == 0x20002000, 'QWR2 reg1 readback'
@@ -284,7 +281,8 @@ async def hive_smoke_test(fixture):
             'trap_mcause_qwr2_63'):
     assert vals[k] == 2, f'{k}: expected illegal instruction (2)'
 
-  # QRD read error: no writeback, async fault kind=4 on the DMA endpoint.
+  # QRD read error: the sentinel is written back, async fault kind=4 on the DMA endpoint.
+  assert vals['bad_qrd_data'] == 0xDEADBEEF, 'read-error sentinel'
   assert vals['fault_valid_after_bad_qrd'] == 1
   assert vals['fault_kind_after_bad_qrd'] == 4
   assert vals['fault_endpoint_after_bad_qrd'] == 1

@@ -51,7 +51,10 @@
 #define HIVS_FAULT_KIND 0x069
 #define HIVS_FAULT_ENDPOINT 0x06A
 #define HIVS_FAULT_CODE 0x06B
-#define HIVS_IDLE 0x06C
+#define HIVS_Q_BASE_GEMM 0x070
+#define HIVS_Q_BASE_DMA 0x071
+#define HIVS_Q_CAP_GEMM 0x072
+#define HIVS_Q_CAP_DMA 0x073
 
 // Device common register slots.
 #define HIVD_STATUS_BASE 0x040
@@ -104,6 +107,16 @@
 
 #define hive_run(ep, tag) hive_qctrl(ep, HIVCMD_RUN, 0, tag, 0)
 #define hive_fence(ep) hive_qctrl(ep, HIVCMD_FENCE, 0, 0, 0)
+
+// Queen holds every GEMM and DMA instruction until both queues are open: each
+// needs its ring base in memory and a capacity of 32-byte packets (6..32).
+#define hive_open_queues(gemm_base, dma_base, cap)                          \
+  do {                                                                      \
+    hive_qwr1(HIVEP_SCHED, HIVS_Q_BASE_GEMM, (gemm_base));                  \
+    hive_qwr1(HIVEP_SCHED, HIVS_Q_BASE_DMA, (dma_base));                    \
+    hive_qwr1(HIVEP_SCHED, HIVS_Q_CAP_GEMM, (cap));                         \
+    hive_qwr1(HIVEP_SCHED, HIVS_Q_CAP_DMA, (cap));                          \
+  } while (0)
 
 // Records mcause/mepc of every synchronous trap and resumes after the
 // faulting instruction, so a trap never hides behind a test loop.

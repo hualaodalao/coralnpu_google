@@ -19,7 +19,7 @@ import chisel3._
 import chisel3.util._
 import coralnpu.Parameters
 
-/** Memory side of Hive. Every stream of HiveCore and its SCHED memory port get a bridge and a
+/** Memory side of Hive. Every stream of HiveCore and Queen's memory port get a bridge and a
   * TL-UL host port of their own; nothing is arbitrated, so the ports differ only in the device
   * that drives them.
   */
@@ -37,7 +37,7 @@ class HiveBusTop(p: Parameters) extends Module {
     val dmaRd = Vec(HiveDsa.dmaPorts, Flipped(new HiveBurstRdStream(p.hive.addrBits, HiveDsa.dmaDataBits)))
     val dmaWr = Vec(HiveDsa.dmaPorts, Flipped(new HiveBurstWrStream(p.hive.addrBits, HiveDsa.dmaDataBits)))
 
-    val sched = Flipped(new HiveSchedMem)
+    val memAxi = Flipped(new HiveMemAxi)
 
     val tlul = Vec(ports, new TLULHost2Device[NoUser, NoUser](p.hiveTlParams))
   })
@@ -97,9 +97,9 @@ class HiveBusTop(p: Parameters) extends Module {
     s.io.tlWr <> io.tlul(dmaWrPort(i))
   }
 
-  val schedBridge = Module(new HiveSchedTlulBridge(p.hiveTlParams))
-  schedBridge.io.sched <> io.sched
-  schedBridge.io.tl <> io.tlul(schedPort)
+  val memBridge = Module(new HiveAxiTlulBridge(p.hiveTlParams))
+  HiveChan.connectMemAxi(memBridge.io.axi, io.memAxi)
+  memBridge.io.tl <> io.tlul(memPort)
 }
 
 object HiveBusTop {
@@ -113,5 +113,5 @@ object HiveBusTop {
   val gemmCScalePort = 5
   def dmaRdPort(i: Int) = 6 + 2 * i
   def dmaWrPort(i: Int) = 7 + 2 * i
-  val schedPort         = 10
+  val memPort          = 10
 }

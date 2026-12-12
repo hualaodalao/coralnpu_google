@@ -69,31 +69,69 @@ class HiveBusTopSpec extends AnyFreeSpec with ChiselSim with Matchers {
       idle(dut.io.dmaRd(i).req, dut.io.dmaRd(i).rsp)
       idle(dut.io.dmaWr(i).req, dut.io.dmaWr(i).rsp)
     }
-    dut.io.sched.req.valid.poke(false.B)
-    dut.io.sched.rsp.ready.poke(true.B)
+    dut.io.memAxi.ar.valid.poke(false.B)
+    dut.io.memAxi.aw.valid.poke(false.B)
+    dut.io.memAxi.w.valid.poke(false.B)
+    dut.io.memAxi.r.ready.poke(true.B)
+    dut.io.memAxi.b.ready.poke(true.B)
   }
 
-  /** One request at a time on the SCHED port, the way a poll is followed by an atomic. */
-  private def driveSched(
-      s: HiveSchedMem,
-      ops: Seq[(HiveMemOp.Type, Long, BigInt)],
+  /** One poll read and one atomic write on Queen's memory port, the way Queen issues them. */
+  private def driveMem(
+      m: HiveMemAxi,
+      addr: Long,
+      dev: HiveTlulDeviceModel,
       done: () => Unit
   ): () => Unit = {
-    var todo = ops
-    var fin  = false
+    var arSent = false
+    var gotR  = false
+    var awSent  = false
+    var wSent   = false
+    var gotB    = false
     () => {
-      s.req.valid.poke(todo.nonEmpty.B)
-      todo.headOption.foreach { case (op, addr, operand) =>
-        s.req.bits.op.poke(op)
-        s.req.bits.address.poke(addr.U)
-        s.req.bits.operand.poke(operand.U)
+      // The write response needs a bus answer after the data beat, so it cannot come before it.
+      val bDue = wSent
+      m.ar.payload.addr.poke(addr.U)
+      m.ar.payload.id.poke(0.U)
+      m.ar.payload.len.poke(0.U)
+      m.ar.payload.size.poke(2.U)
+      m.ar.payload.burst.poke(1.U)
+      m.aw.payload.addr.poke(addr.U)
+      m.aw.payload.id.poke(1.U)
+      m.aw.payload.len.poke(0.U)
+      m.aw.payload.size.poke(2.U)
+      m.aw.payload.burst.poke(1.U)
+      m.w.payload.data.poke(0x1234567L.U)
+      m.w.payload.strb.poke(0xfL.U)
+      m.w.payload.last.poke(true.B)
+      m.ar.valid.poke(!arSent)
+      m.aw.valid.poke(gotR && !awSent)
+      m.w.valid.poke(awSent && !wSent)
+      if (m.ar.valid.peek().litToBoolean) withClue("read address: ") {
+        m.ar.ready.peek().litToBoolean shouldBe true
+        arSent = true
       }
-      if (todo.nonEmpty && s.req.ready.peek().litToBoolean) todo = todo.tail
-      s.rsp.ready.poke((rnd.nextInt(4) != 0).B)
-      val taken = s.rsp.valid.peek().litToBoolean && s.rsp.ready.peek().litToBoolean
-      if (taken) s.rsp.bits.error.peek().litToBoolean shouldBe false
-      fin ||= taken && todo.isEmpty
-      if (fin) done()
+      if (m.r.valid.peek().litToBoolean) {
+        withClue("poll read: ") {
+          m.r.payload.data.peek().litValue shouldBe dev.block(addr, 4)
+          m.r.payload.resp.peek().litValue shouldBe 0
+        }
+        gotR = true
+      }
+      if (m.aw.valid.peek().litToBoolean) withClue("write address: ") {
+        m.aw.ready.peek().litToBoolean shouldBe true
+        awSent = true
+      }
+      if (m.w.valid.peek().litToBoolean) withClue("write data: ") {
+        m.w.ready.peek().litToBoolean shouldBe true
+        wSent = true
+      }
+      if (m.b.valid.peek().litToBoolean) {
+        m.b.payload.resp.peek().litValue shouldBe 0
+        gotB = true
+        done()
+      }
+      withClue("write response before the data beat: ") { (!gotB || bDue) shouldBe true }
     }
   }
 
@@ -283,7 +321,7 @@ class HiveBusTopSpec extends AnyFreeSpec with ChiselSim with Matchers {
         run(dut, devs, masters.map(m => () => m.step()), () => masters.forall(_.idle))
         withClue(s"($busBits) accesses on port: ") {
           (0 until dmaRdPort(0)).foreach(i => devs(i).aCount shouldBe 0)
-          devs(schedPort).aCount shouldBe 0
+          devs(memPort).aCount shouldBe 0
           masters.zipWithIndex.foreach { case (m, i) =>
             devs(dmaRdPort(i)).aCount shouldBe m.rdAccesses
             devs(dmaWrPort(i)).aCount shouldBe m.wrAccesses
@@ -374,16 +412,9 @@ class HiveBusTopSpec extends AnyFreeSpec with ChiselSim with Matchers {
         case i if i == dmaRdPort(1) =>
           val m = masters(1)
           () => { m.step(); if (m.idle) { done(dmaRdPort(1)) = true; done(dmaWrPort(1)) = true } }
-        case `schedPort` =>
-          driveSched(
-            dut.io.sched,
-            Seq(
-              (HiveMemOp.Read, a(schedPort), BigInt(0)),
-              (HiveMemOp.AtomicAdd, a(schedPort), BigInt(0x1234567)),
-              (HiveMemOp.AtomicClr, a(schedPort), BigInt(0xff))
-            ),
-            () => done(schedPort) = true
-          )
+        case `memPort` =>
+          devs(memPort).store(a(memPort), 4)
+          driveMem(dut.io.memAxi, a(memPort), devs(memPort), () => done(memPort) = true)
         case _ => () => ()
       }
       run(dut, devs, hooks, () => done.forall(identity))
@@ -391,7 +422,7 @@ class HiveBusTopSpec extends AnyFreeSpec with ChiselSim with Matchers {
         val expected = Map(
           gemmAPort -> 2, gemmBPort -> 2, gemmScaleAPort -> 1, gemmScaleBPort -> 1,
           gemmCPort -> 2, gemmCScalePort -> 1, dmaRdPort(0) -> 2, dmaWrPort(0) -> 2,
-          dmaRdPort(1) -> 2, dmaWrPort(1) -> 2, schedPort -> 3
+          dmaRdPort(1) -> 2, dmaWrPort(1) -> 2, memPort -> 2
         )
         devs.zipWithIndex.foreach { case (d, i) => d.aCount shouldBe expected(i) }
       }

@@ -100,10 +100,14 @@ static void set_mtvec(void *handler) {
   asm volatile("csrw mtvec, %0" ::"r"(handler));
 }
 
-// The four writes must sit in one 128-bit fetch line for the lanes to take
-// them in one cycle, so each group is 16-byte aligned; gas pads with nops.
+// A CSR only leaves dispatch once the retirement buffer is empty, so the
+// retirement buffer has room for the four lanes of the group after it and
+// every operand register is already written back. The jump makes fetch start
+// again at the group, so the lanes take all four writes as one window.
+#define HIVE_QUIET "csrr x0, mscratch\n\tj 99f\n\t.balign 16\n99:\n\t"
+
 #define HIVE_GROUP4(w0, w1, w2, w3, r0, r1, r2, r3)                         \
-  asm volatile(".balign 16\n\t.word %0\n\t.word %1\n\t.word %2\n\t.word %3\n\t" \
+  asm volatile(HIVE_QUIET ".word %0\n\t.word %1\n\t.word %2\n\t.word %3\n\t" \
                ::"i"(w0), "i"(w1), "i"(w2), "i"(w3),                         \
                  "r"(r0), "r"(r1), "r"(r2), "r"(r3)                          \
                : "memory")
@@ -125,7 +129,7 @@ static void group2(void) {
   register uint32_t r7_ asm("a7") = 0x11110005u;
   register uint32_t r0_ asm("s0") = 0x11110002u;
   register uint32_t r1_ asm("s1") = 0x11110003u;
-  asm volatile(".balign 16\n\t.word %0\n\t.word %1\n\t.word %2\n\t.word %3\n\t"
+  asm volatile(HIVE_QUIET ".word %0\n\t.word %1\n\t.word %2\n\t.word %3\n\t"
                ::"i"(GROUP2_W0), "i"(GROUP2_W1), "i"(GROUP2_W2),
                  "i"(GROUP2_W3), "r"(r4_), "r"(r5_), "r"(r6_), "r"(r7_),
                  "r"(r0_), "r"(r1_)
@@ -142,7 +146,7 @@ static void group3(void) {
   register uint32_t r5_ asm("s7") = 0x22220005u;
   register uint32_t r6_ asm("s8") = 0x22220006u;
   register uint32_t r7_ asm("s9") = 0x22220007u;
-  asm volatile(".balign 16\n\t.word %0\n\t.word %1\n\t.word %2\n\t.word %3\n\t"
+  asm volatile(HIVE_QUIET ".word %0\n\t.word %1\n\t.word %2\n\t.word %3\n\t"
                ::"i"(GROUP3_W0), "i"(GROUP3_W1), "i"(GROUP3_W2),
                  "i"(GROUP3_W3), "r"(r0_), "r"(r1_), "r"(r2_), "r"(r3_),
                  "r"(r4_), "r"(r5_), "r"(r6_), "r"(r7_)
@@ -151,6 +155,8 @@ static void group3(void) {
 
 int main(void) {
   set_mtvec((void *)hive_trap_handler);
+
+  hive_open_queues(0x2000A000u, 0x2000B000u, 32u);
 
   // 1. Four QWR1 from four lanes set up a copy; read back, then run it.
   group1();

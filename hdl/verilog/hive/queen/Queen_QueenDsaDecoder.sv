@@ -43,223 +43,237 @@
     `define INIT_RANDOM_PROLOG_
   `endif // RANDOMIZE
 `endif // not def INIT_RANDOM_PROLOG_
-module Queen_QueenDsaDecoder(	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-  input         clock,	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-                reset,	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-  output        io_inst_0_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_inst_0_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input  [31:0] io_inst_0_bits_pc,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_inst_0_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_inst_1_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_inst_1_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input  [31:0] io_inst_1_bits_pc,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_inst_1_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_inst_2_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_inst_2_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input  [31:0] io_inst_2_bits_pc,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_inst_2_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_inst_3_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_inst_3_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input  [31:0] io_inst_3_bits_pc,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_inst_3_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_regRead_0_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input  [31:0] io_regRead_0_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_regRead_1_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input  [31:0] io_regRead_1_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_regRead_2_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input  [31:0] io_regRead_2_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_regRead_3_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input  [31:0] io_regRead_3_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_regRead_4_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input  [31:0] io_regRead_4_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_regRead_5_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input  [31:0] io_regRead_5_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_regRead_6_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input  [31:0] io_regRead_6_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_regRead_7_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input  [31:0] io_regRead_7_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_gemm_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_gemm_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_gemm_bits_0_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [31:0] io_gemm_bits_0_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_gemm_bits_0_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_gemm_bits_0_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_gemm_bits_1_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [31:0] io_gemm_bits_1_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_gemm_bits_1_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_gemm_bits_1_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_gemm_bits_2_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [31:0] io_gemm_bits_2_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_gemm_bits_2_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_gemm_bits_2_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_gemm_bits_3_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [31:0] io_gemm_bits_3_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_gemm_bits_3_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_gemm_bits_3_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_dma_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_dma_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_dma_bits_0_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [31:0] io_dma_bits_0_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_dma_bits_0_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_dma_bits_0_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_dma_bits_1_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [31:0] io_dma_bits_1_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_dma_bits_1_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_dma_bits_1_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_dma_bits_2_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [31:0] io_dma_bits_2_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_dma_bits_2_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_dma_bits_2_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_dma_bits_3_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [31:0] io_dma_bits_3_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_dma_bits_3_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_dma_bits_3_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_scheduler_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_scheduler_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_scheduler_bits_0_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [31:0] io_scheduler_bits_0_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_scheduler_bits_0_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_scheduler_bits_0_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_scheduler_bits_1_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [31:0] io_scheduler_bits_1_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_scheduler_bits_1_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_scheduler_bits_1_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_scheduler_bits_2_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [31:0] io_scheduler_bits_2_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_scheduler_bits_2_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_scheduler_bits_2_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_scheduler_bits_3_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [31:0] io_scheduler_bits_3_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_scheduler_bits_3_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_scheduler_bits_3_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_trap_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [31:0] io_trap_bits_pc,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_trap_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [7:0]  io_trap_bits_cause,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input  [4:0]  io_qrdUsed,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_qrdAlloc_0_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [4:0]  io_qrdAlloc_0_bits_rdIndex,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [1:0]  io_qrdAlloc_0_bits_source,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_qrdAlloc_0_bits_dummy,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_qrdAlloc_1_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [4:0]  io_qrdAlloc_1_bits_rdIndex,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [1:0]  io_qrdAlloc_1_bits_source,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_qrdAlloc_1_bits_dummy,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_qrdAlloc_2_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [4:0]  io_qrdAlloc_2_bits_rdIndex,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [1:0]  io_qrdAlloc_2_bits_source,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_qrdAlloc_2_bits_dummy,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_qrdAlloc_3_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [4:0]  io_qrdAlloc_3_bits_rdIndex,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output [1:0]  io_qrdAlloc_3_bits_source,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_qrdAlloc_3_bits_dummy,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  input         io_flushing,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-                io_flushStart,	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-  output        io_idle	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
+module Queen_QueenDsaDecoder(	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+  input          clock,	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+                 reset,	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+  output         io_inst_0_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_inst_0_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [31:0]  io_inst_0_bits_pc,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_inst_0_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_inst_1_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_inst_1_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [31:0]  io_inst_1_bits_pc,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_inst_1_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_inst_2_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_inst_2_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [31:0]  io_inst_2_bits_pc,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_inst_2_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_inst_3_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_inst_3_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [31:0]  io_inst_3_bits_pc,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_inst_3_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_regRead_0_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [31:0]  io_regRead_0_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_regRead_1_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [31:0]  io_regRead_1_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_regRead_2_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [31:0]  io_regRead_2_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_regRead_3_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [31:0]  io_regRead_3_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_regRead_4_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [31:0]  io_regRead_4_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_regRead_5_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [31:0]  io_regRead_5_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_regRead_6_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [31:0]  io_regRead_6_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_regRead_7_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [31:0]  io_regRead_7_bits,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_gemm_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_gemm_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_gemm_bits_0_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_gemm_bits_0_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_gemm_bits_0_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_gemm_bits_0_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_gemm_bits_1_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_gemm_bits_1_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_gemm_bits_1_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_gemm_bits_1_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_gemm_bits_2_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_gemm_bits_2_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_gemm_bits_2_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_gemm_bits_2_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_gemm_bits_3_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_gemm_bits_3_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_gemm_bits_3_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_gemm_bits_3_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_dma_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_dma_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_dma_bits_0_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_dma_bits_0_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_dma_bits_0_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_dma_bits_0_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_dma_bits_1_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_dma_bits_1_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_dma_bits_1_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_dma_bits_1_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_dma_bits_2_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_dma_bits_2_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_dma_bits_2_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_dma_bits_2_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_dma_bits_3_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_dma_bits_3_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_dma_bits_3_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_dma_bits_3_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_scheduler_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_scheduler_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_scheduler_bits_0_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_scheduler_bits_0_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_scheduler_bits_0_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_scheduler_bits_0_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_scheduler_bits_1_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_scheduler_bits_1_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_scheduler_bits_1_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_scheduler_bits_1_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_scheduler_bits_2_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_scheduler_bits_2_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_scheduler_bits_2_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_scheduler_bits_2_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_scheduler_bits_3_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_scheduler_bits_3_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_scheduler_bits_3_bits_rs1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_scheduler_bits_3_bits_rs2,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_trap_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_trap_bits_pc,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_trap_bits_inst,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [7:0]   io_trap_bits_cause,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [4:0]   io_qrdUsed,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_qrdAlloc_0_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [4:0]   io_qrdAlloc_0_bits_rdIndex,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [1:0]   io_qrdAlloc_0_bits_source,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_qrdAlloc_0_bits_dummy,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_qrdAlloc_1_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [4:0]   io_qrdAlloc_1_bits_rdIndex,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [1:0]   io_qrdAlloc_1_bits_source,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_qrdAlloc_1_bits_dummy,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_qrdAlloc_2_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [4:0]   io_qrdAlloc_2_bits_rdIndex,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [1:0]   io_qrdAlloc_2_bits_source,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_qrdAlloc_2_bits_dummy,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_qrdAlloc_3_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [4:0]   io_qrdAlloc_3_bits_rdIndex,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [1:0]   io_qrdAlloc_3_bits_source,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_qrdAlloc_3_bits_dummy,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_flushing,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [31:0]  io_qBase_0,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_qBase_1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [5:0]   io_qCap_0,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_qCap_1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [4:0]   io_qWptr_0,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_qWptr_1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_qRptr_0,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_qRptr_1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [6:0]   io_qState_0,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_qState_1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [7:0]   io_qPackTimeout,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_qBusErr_0,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_qBusErr_1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_qCfgErr_0,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_qCfgErr_1,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+                 io_gemmAxi_aw_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_gemmAxi_aw_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_gemmAxi_aw_payload_addr,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_gemmAxi_w_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_gemmAxi_w_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [255:0] io_gemmAxi_w_payload_data,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_gemmAxi_w_payload_last,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_gemmAxi_b_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [1:0]   io_gemmAxi_b_payload_resp,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_gemmAxi_ar_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_gemmAxi_ar_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_gemmAxi_ar_payload_addr,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_gemmAxi_r_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [255:0] io_gemmAxi_r_payload_data,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [1:0]   io_gemmAxi_r_payload_resp,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_gemmAxi_r_payload_last,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_dmaAxi_aw_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_dmaAxi_aw_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_dmaAxi_aw_payload_addr,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_dmaAxi_w_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_dmaAxi_w_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [255:0] io_dmaAxi_w_payload_data,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_dmaAxi_w_payload_last,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_dmaAxi_b_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [1:0]   io_dmaAxi_b_payload_resp,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_dmaAxi_ar_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_dmaAxi_ar_ready,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output [31:0]  io_dmaAxi_ar_payload_addr,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_dmaAxi_r_valid,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [255:0] io_dmaAxi_r_payload_data,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input  [1:0]   io_dmaAxi_r_payload_resp,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  input          io_dmaAxi_r_payload_last,	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
+  output         io_idle	// src/queen/scala/main/QueenDsaDecoder.scala:11:16
 );
 
-  wire [387:0]     _ring_ext_R0_data;	// src/queen/scala/main/QueenDsaDecoder.scala:68:27
-  wire [387:0]     _ring_ext_R1_data;	// src/queen/scala/main/QueenDsaDecoder.scala:68:27
-  reg              pending_0;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34
-  reg              pending_1;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34
-  reg              pending_2;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34
-  reg              pending_3;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34
-  reg  [31:0]      pendingInst_0;	// src/queen/scala/main/QueenDsaDecoder.scala:44:34
-  reg  [31:0]      pendingInst_1;	// src/queen/scala/main/QueenDsaDecoder.scala:44:34
-  reg  [31:0]      pendingInst_2;	// src/queen/scala/main/QueenDsaDecoder.scala:44:34
-  reg  [31:0]      pendingInst_3;	// src/queen/scala/main/QueenDsaDecoder.scala:44:34
-  reg  [31:0]      pendingPc_0;	// src/queen/scala/main/QueenDsaDecoder.scala:45:32
-  reg  [31:0]      pendingPc_1;	// src/queen/scala/main/QueenDsaDecoder.scala:45:32
-  reg  [31:0]      pendingPc_2;	// src/queen/scala/main/QueenDsaDecoder.scala:45:32
-  reg  [31:0]      pendingPc_3;	// src/queen/scala/main/QueenDsaDecoder.scala:45:32
-  wire [31:0]      batch_0_bits_inst = pending_0 ? pendingInst_0 : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34, :44:34, :55:34
-  wire             _batch_0_bits_rs1_T = pending_0 & io_regRead_0_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34, :59:45
-  wire             _batch_0_bits_rs2_T = pending_0 & io_regRead_1_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34, :60:45
-  wire [31:0]      batch_1_bits_inst = pending_1 ? pendingInst_1 : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34, :44:34, :55:34
-  wire             _batch_1_bits_rs1_T = pending_1 & io_regRead_2_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34, :59:45
-  wire             _batch_1_bits_rs2_T = pending_1 & io_regRead_3_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34, :60:45
-  wire [31:0]      batch_2_bits_inst = pending_2 ? pendingInst_2 : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34, :44:34, :55:34
-  wire             _batch_2_bits_rs1_T = pending_2 & io_regRead_4_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34, :59:45
-  wire             _batch_2_bits_rs2_T = pending_2 & io_regRead_5_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34, :60:45
-  wire [31:0]      batch_3_bits_inst = pending_3 ? pendingInst_3 : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34, :44:34, :55:34
-  wire             _batch_3_bits_rs1_T = pending_3 & io_regRead_6_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34, :59:45
-  wire             _batch_3_bits_rs2_T = pending_3 & io_regRead_7_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34, :60:45
-  reg  [7:0]       writePtr;	// src/queen/scala/main/QueenDsaDecoder.scala:69:35
-  reg  [7:0]       gemmCursor;	// src/queen/scala/main/QueenDsaDecoder.scala:70:37
-  reg  [7:0]       dmaCursor;	// src/queen/scala/main/QueenDsaDecoder.scala:71:36
-  wire             gemmPresent = gemmCursor != writePtr;	// src/queen/scala/main/QueenDsaDecoder.scala:69:35, :70:37, :73:42
-  wire             dmaPresent = dmaCursor != writePtr;	// src/queen/scala/main/QueenDsaDecoder.scala:69:35, :71:36, :74:40
-  wire             gemmHas =
-    _ring_ext_R0_data[96] & ~(|(_ring_ext_R0_data[95:94])) | _ring_ext_R0_data[193]
-    & ~(|(_ring_ext_R0_data[192:191])) | _ring_ext_R0_data[290]
-    & ~(|(_ring_ext_R0_data[289:288])) | _ring_ext_R0_data[387]
-    & ~(|(_ring_ext_R0_data[386:385]));	// src/queen/scala/main/QueenDsaDecoder.scala:32:{39,56,65,90}, :68:27
-  wire             dmaHas =
-    _ring_ext_R1_data[96] & _ring_ext_R1_data[95:94] == 2'h1 | _ring_ext_R1_data[193]
-    & _ring_ext_R1_data[192:191] == 2'h1 | _ring_ext_R1_data[290]
-    & _ring_ext_R1_data[289:288] == 2'h1 | _ring_ext_R1_data[387]
-    & _ring_ext_R1_data[386:385] == 2'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:32:{39,56,65,90}, :68:27
-  wire             io_gemm_valid_0 = gemmPresent & gemmHas;	// src/queen/scala/main/QueenDsaDecoder.scala:32:90, :73:42, :80:34
-  wire             hit = _ring_ext_R0_data[96] & ~(|(_ring_ext_R0_data[95:94]));	// src/queen/scala/main/QueenDsaDecoder.scala:32:{56,65}, :37:{30,56}, :68:27
-  wire             hit_1 = _ring_ext_R0_data[193] & ~(|(_ring_ext_R0_data[192:191]));	// src/queen/scala/main/QueenDsaDecoder.scala:32:{56,65}, :37:{30,56}, :68:27
-  wire             hit_2 = _ring_ext_R0_data[290] & ~(|(_ring_ext_R0_data[289:288]));	// src/queen/scala/main/QueenDsaDecoder.scala:32:{56,65}, :37:{30,56}, :68:27
-  wire             hit_3 = _ring_ext_R0_data[387] & ~(|(_ring_ext_R0_data[386:385]));	// src/queen/scala/main/QueenDsaDecoder.scala:32:{56,65}, :37:{30,56}, :68:27
-  wire             io_dma_valid_0 = dmaPresent & dmaHas;	// src/queen/scala/main/QueenDsaDecoder.scala:32:90, :74:40, :82:32
-  wire             hit_4 = _ring_ext_R1_data[96] & _ring_ext_R1_data[95:94] == 2'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:32:56, :37:{30,56}, :68:27
-  wire             hit_5 = _ring_ext_R1_data[193] & _ring_ext_R1_data[192:191] == 2'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:32:56, :37:{30,56}, :68:27
-  wire             hit_6 = _ring_ext_R1_data[290] & _ring_ext_R1_data[289:288] == 2'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:32:56, :37:{30,56}, :68:27
-  wire             hit_7 = _ring_ext_R1_data[387] & _ring_ext_R1_data[386:385] == 2'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:32:56, :37:{30,56}, :68:27
-  wire             gemmAdvance =
-    gemmPresent & (~gemmHas | io_gemm_ready & io_gemm_valid_0);	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:32:90, :73:42, :80:34, :85:{43,47,56}
-  wire             dmaAdvance = dmaPresent & (~dmaHas | io_dma_ready & io_dma_valid_0);	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:32:90, :74:40, :82:32, :86:{41,45,53}
-  wire             ringEnqValid_layerCapture =
-    (pending_0 & batch_0_bits_inst[31:30] == 2'h0 | pending_1
-     & batch_1_bits_inst[31:30] == 2'h0 | pending_2 & batch_2_bits_inst[31:30] == 2'h0
-     | pending_3 & batch_3_bits_inst[31:30] == 2'h0 | pending_0
-     & batch_0_bits_inst[31:30] == 2'h1 | pending_1 & batch_1_bits_inst[31:30] == 2'h1
-     | pending_2 & batch_2_bits_inst[31:30] == 2'h1 | pending_3
-     & batch_3_bits_inst[31:30] == 2'h1) & ~io_flushing;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:32:{39,56,65,90}, :43:34, :49:42, :55:34, :90:{54,78}
-  wire [7:0]       _gemmNext_T = gemmCursor + {7'h0, gemmAdvance};	// src/queen/scala/main/QueenDsaDecoder.scala:70:37, :85:43, :92:39
-  wire [7:0]       _dmaNext_T = dmaCursor + {7'h0, dmaAdvance};	// src/queen/scala/main/QueenDsaDecoder.scala:71:36, :86:41, :93:37
-  wire [7:0]       _nextCommit_T = _gemmNext_T - _dmaNext_T;	// src/queen/scala/main/QueenDsaDecoder.scala:92:39, :93:37, :95:44
-  wire [7:0]       ringUsed_layerCapture =
-    writePtr - (_nextCommit_T[7] ? _gemmNext_T : _dmaNext_T);	// src/queen/scala/main/QueenDsaDecoder.scala:69:35, :92:39, :93:37, :95:{33,44,55}, :98:38
-  wire             ringReady =
-    {1'h0, ringUsed_layerCapture} + {8'h0, ringEnqValid_layerCapture} < 9'h40;	// src/queen/scala/main/QueenDsaDecoder.scala:90:78, :98:38, :100:{39,63}
-  reg              schedValid;	// src/queen/scala/main/QueenDsaDecoder.scala:114:37
-  reg              schedBits_0_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
-  reg  [31:0]      schedBits_0_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
-  reg  [31:0]      schedBits_0_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
-  reg  [31:0]      schedBits_0_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
-  reg              schedBits_1_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
-  reg  [31:0]      schedBits_1_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
-  reg  [31:0]      schedBits_1_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
-  reg  [31:0]      schedBits_1_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
-  reg              schedBits_2_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
-  reg  [31:0]      schedBits_2_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
-  reg  [31:0]      schedBits_2_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
-  reg  [31:0]      schedBits_2_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
-  reg              schedBits_3_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
-  reg  [31:0]      schedBits_3_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
-  reg  [31:0]      schedBits_3_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
-  reg  [31:0]      schedBits_3_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:115:32
+  wire             _dmaQueue_io_admit;	// src/queen/scala/main/QueenDsaDecoder.scala:73:34
+  wire [1:0]       _dmaQueue_io_wrOutstanding;	// src/queen/scala/main/QueenDsaDecoder.scala:73:34
+  wire [3:0]       _dmaQueue_io_rdOutstanding;	// src/queen/scala/main/QueenDsaDecoder.scala:73:34
+  wire             _dmaQueue_io_empty;	// src/queen/scala/main/QueenDsaDecoder.scala:73:34
+  wire             _dmaQueue_io_idle;	// src/queen/scala/main/QueenDsaDecoder.scala:73:34
+  wire             _gemmQueue_io_admit;	// src/queen/scala/main/QueenDsaDecoder.scala:72:35
+  wire [1:0]       _gemmQueue_io_wrOutstanding;	// src/queen/scala/main/QueenDsaDecoder.scala:72:35
+  wire [3:0]       _gemmQueue_io_rdOutstanding;	// src/queen/scala/main/QueenDsaDecoder.scala:72:35
+  wire             _gemmQueue_io_empty;	// src/queen/scala/main/QueenDsaDecoder.scala:72:35
+  wire             _gemmQueue_io_idle;	// src/queen/scala/main/QueenDsaDecoder.scala:72:35
+  reg              pending_0;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34
+  reg              pending_1;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34
+  reg              pending_2;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34
+  reg              pending_3;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34
+  reg  [31:0]      pendingInst_0;	// src/queen/scala/main/QueenDsaDecoder.scala:54:34
+  reg  [31:0]      pendingInst_1;	// src/queen/scala/main/QueenDsaDecoder.scala:54:34
+  reg  [31:0]      pendingInst_2;	// src/queen/scala/main/QueenDsaDecoder.scala:54:34
+  reg  [31:0]      pendingInst_3;	// src/queen/scala/main/QueenDsaDecoder.scala:54:34
+  wire [1:0]       batch_0_bits_inst = pending_0 ? pendingInst_0[31:30] : 2'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34, :54:34, :63:34
+  wire             _batch_0_bits_rs1_T = pending_0 & io_regRead_0_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34, :66:45
+  wire             _batch_0_bits_rs2_T = pending_0 & io_regRead_1_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34, :67:45
+  wire [1:0]       batch_1_bits_inst = pending_1 ? pendingInst_1[31:30] : 2'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34, :54:34, :63:34
+  wire             _batch_1_bits_rs1_T = pending_1 & io_regRead_2_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34, :66:45
+  wire             _batch_1_bits_rs2_T = pending_1 & io_regRead_3_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34, :67:45
+  wire [1:0]       batch_2_bits_inst = pending_2 ? pendingInst_2[31:30] : 2'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34, :54:34, :63:34
+  wire             _batch_2_bits_rs1_T = pending_2 & io_regRead_4_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34, :66:45
+  wire             _batch_2_bits_rs2_T = pending_2 & io_regRead_5_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34, :67:45
+  wire [1:0]       batch_3_bits_inst = pending_3 ? pendingInst_3[31:30] : 2'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34, :54:34, :63:34
+  wire             _batch_3_bits_rs1_T = pending_3 & io_regRead_6_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34, :66:45
+  wire             _batch_3_bits_rs2_T = pending_3 & io_regRead_7_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34, :67:45
+  wire             hit = pending_0 & ~(|batch_0_bits_inst);	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :47:{30,56}, :53:34, :63:34
+  wire             hit_1 = pending_1 & ~(|batch_1_bits_inst);	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :47:{30,56}, :53:34, :63:34
+  wire             hit_2 = pending_2 & ~(|batch_2_bits_inst);	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :47:{30,56}, :53:34, :63:34
+  wire             hit_3 = pending_3 & ~(|batch_3_bits_inst);	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :47:{30,56}, :53:34, :63:34
+  wire             hit_4 = pending_0 & batch_0_bits_inst == 2'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :47:{30,56}, :53:34, :63:34
+  wire             hit_5 = pending_1 & batch_1_bits_inst == 2'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :47:{30,56}, :53:34, :63:34
+  wire             hit_6 = pending_2 & batch_2_bits_inst == 2'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :47:{30,56}, :53:34, :63:34
+  wire             hit_7 = pending_3 & batch_3_bits_inst == 2'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :47:{30,56}, :53:34, :63:34
+  reg              schedValid;	// src/queen/scala/main/QueenDsaDecoder.scala:102:37
+  reg              schedBits_0_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
+  reg  [31:0]      schedBits_0_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
+  reg  [31:0]      schedBits_0_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
+  reg  [31:0]      schedBits_0_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
+  reg              schedBits_1_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
+  reg  [31:0]      schedBits_1_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
+  reg  [31:0]      schedBits_1_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
+  reg  [31:0]      schedBits_1_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
+  reg              schedBits_2_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
+  reg  [31:0]      schedBits_2_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
+  reg  [31:0]      schedBits_2_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
+  reg  [31:0]      schedBits_2_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
+  reg              schedBits_3_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
+  reg  [31:0]      schedBits_3_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
+  reg  [31:0]      schedBits_3_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
+  reg  [31:0]      schedBits_3_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:103:32
   wire             schedEnq =
-    (pending_0 & (&(batch_0_bits_inst[31:30])) | pending_1 & (&(batch_1_bits_inst[31:30]))
-     | pending_2 & (&(batch_2_bits_inst[31:30])) | pending_3
-     & (&(batch_3_bits_inst[31:30]))) & ~io_flushing;	// src/queen/scala/main/QueenDsaDecoder.scala:32:{39,56,65,90}, :43:34, :49:42, :55:34, :118:50
-  wire             _schedUsed_T_1 = io_scheduler_ready & schedValid;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:114:37
+    (pending_0 & (&batch_0_bits_inst) | pending_1 & (&batch_1_bits_inst) | pending_2
+     & (&batch_2_bits_inst) | pending_3 & (&batch_3_bits_inst)) & ~io_flushing;	// src/queen/scala/main/QueenDsaDecoder.scala:42:{39,65,90}, :53:34, :58:42, :63:34, :106:50
+  wire             _schedUsed_T_1 = io_scheduler_ready & schedValid;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:102:37
   wire             schedReady =
-    {1'h0, schedValid} + {1'h0, schedEnq} - {1'h0, _schedUsed_T_1} == 2'h0;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:114:37, :118:50, :125:{47,66}, :126:40
-  reg              gemmOpen;	// src/queen/scala/main/QueenDsaDecoder.scala:131:35
-  reg              dmaOpen;	// src/queen/scala/main/QueenDsaDecoder.scala:132:34
-  wire             illegal_0_isCtrl = io_inst_0_bits_inst[14:12] == 3'h3;	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :139:29
-  wire             _illegal_0_auxHiZero_T_1 = io_inst_0_bits_inst[29:26] == 4'h3;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:29
-  wire             _illegal_0_auxZero_T_3 = io_inst_0_bits_inst[29:26] == 4'h6;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:59
-  wire             _illegal_0_T_39 = io_inst_0_bits_inst[29:26] == 4'h8;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:74
-  wire             _illegal_0_auxZero_T_7 = io_inst_0_bits_inst[29:26] == 4'hA;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:89
-  wire             _illegal_0_auxZero_T = io_inst_0_bits_inst[29:26] == 4'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :141:31
-  wire             _illegal_0_T_55 = io_inst_0_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :141:46
-  wire             _illegal_0_auxHiZero_T = io_inst_0_bits_inst[29:26] == 4'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :142:42
+    {1'h0, schedValid} + {1'h0, schedEnq} - {1'h0, _schedUsed_T_1} == 2'h0;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:102:37, :106:50, :113:{47,66}, :114:40
+  reg              gemmOpen;	// src/queen/scala/main/QueenDsaDecoder.scala:119:35
+  reg              dmaOpen;	// src/queen/scala/main/QueenDsaDecoder.scala:120:34
+  wire             illegal_0_isCtrl = io_inst_0_bits_inst[14:12] == 3'h3;	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :127:29
+  wire             illegal_0_schedOnly = io_inst_0_bits_inst[29:26] == 4'hA;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :128:29
+  wire             _illegal_0_auxZero_T = io_inst_0_bits_inst[29:26] == 4'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:31
+  wire             _illegal_0_auxZero_T_3 = io_inst_0_bits_inst[29:26] == 4'h6;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:46
+  wire             _illegal_0_T_39 = io_inst_0_bits_inst[29:26] == 4'h8;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:61
+  wire             _illegal_0_T_55 = io_inst_0_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:76
+  wire             _illegal_0_auxHiZero_T = io_inst_0_bits_inst[29:26] == 4'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :131:42
   wire [7:0]       illegal_0 =
     io_inst_0_bits_inst[6:0] == 7'hB
       ? (io_inst_0_bits_inst[14]
@@ -268,11 +282,10 @@ module Queen_QueenDsaDecoder(	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
              & (io_inst_0_bits_inst[29:26] == 4'h7 | io_inst_0_bits_inst[29:26] > 4'hA)
                ? 8'h3
                : io_inst_0_bits_inst[31:30] == 2'h2 | illegal_0_isCtrl
-                 & ((_illegal_0_auxHiZero_T_1 | io_inst_0_bits_inst[29:26] == 4'h4
-                     | _illegal_0_auxZero_T_3 | _illegal_0_T_39 | _illegal_0_auxZero_T_7)
-                    & io_inst_0_bits_inst[31:30] != 2'h3
-                    | (_illegal_0_auxZero_T | _illegal_0_T_55)
-                    & (|(io_inst_0_bits_inst[31:30])) & io_inst_0_bits_inst[31:30] != 2'h1
+                 & (illegal_0_schedOnly & io_inst_0_bits_inst[31:30] != 2'h3
+                    | (_illegal_0_auxZero_T | _illegal_0_auxZero_T_3 | _illegal_0_T_39
+                       | _illegal_0_T_55) & (|(io_inst_0_bits_inst[31:30]))
+                    & io_inst_0_bits_inst[31:30] != 2'h1
                     | (io_inst_0_bits_inst[29:26] == 4'h1 | _illegal_0_auxHiZero_T)
                     & (&(io_inst_0_bits_inst[31:30])))
                    ? 8'h4
@@ -281,9 +294,9 @@ module Queen_QueenDsaDecoder(	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
                      | io_inst_0_bits_inst[14:12] == 3'h2
                      & (|(io_inst_0_bits_inst[19:15])) | illegal_0_isCtrl
                      & ((_illegal_0_auxZero_T | io_inst_0_bits_inst[29:26] == 4'h5
-                         | _illegal_0_auxZero_T_3 | _illegal_0_T_55
-                         | _illegal_0_auxZero_T_7) & (|(io_inst_0_bits_inst[11:7]))
-                        | (_illegal_0_auxHiZero_T | _illegal_0_auxHiZero_T_1)
+                         | _illegal_0_auxZero_T_3 | _illegal_0_T_55 | illegal_0_schedOnly)
+                        & (|(io_inst_0_bits_inst[11:7]))
+                        | (_illegal_0_auxHiZero_T | io_inst_0_bits_inst[29:26] == 4'h3)
                         & (|(io_inst_0_bits_inst[11:10])) | _illegal_0_T_39
                         & (|(io_inst_0_bits_inst[11:9])))
                        ? 8'h5
@@ -299,31 +312,35 @@ module Queen_QueenDsaDecoder(	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
                                           ? dmaOpen
                                           : gemmOpen),
                                   3'h0})
-      : 8'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:32:65, :131:35, :132:34, :135:26, :136:28, :137:23, :138:23, :139:29, :140:{29,37,44,52,59,67,74,82,89}, :141:{31,39,46}, :142:{27,35,42}, :143:{35,42,50,65,80}, :144:37, :145:29, :147:15, :148:{18,25,37}, :149:19, :150:{27,34}, :151:19, :152:{27,35,43,50,60}, :153:19, :154:{29,37,48,63,75,88}, :155:{26,38,49,61,72}, :156:{22,34,50}, :158:19, :159:{28,36,43,51,60}, :160:{21,29,36,45}, :161:{21,29,36,45,54}, :162:{21,34,50}, :163:{28,34,41,50}, :164:{30,36,43,55}, :165:19, :166:{35,41,46,56,66,76}, :167:19, :168:{27,40,47,53}, :169:19, :170:{27,42,45,49,59,86}, :171:19
-  wire             isQrd = io_inst_0_bits_inst[14:12] == 3'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :161:21, :190:34
-  wire             _resourceReady_T_1 = io_inst_0_bits_inst[31:30] == 2'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:136:28, :192:49
-  wire [5:0]       _GEN = {1'h0, io_qrdUsed};	// src/queen/scala/main/QueenDsaDecoder.scala:194:{35,45}
+      : 8'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :119:35, :120:34, :123:26, :124:28, :125:23, :126:23, :127:29, :128:29, :130:{31,39,46,54,61,69,76}, :131:{27,35,42}, :132:{35,42,50,65,80}, :133:{37,44}, :134:29, :136:15, :137:{18,25,37}, :138:19, :139:{27,34}, :140:19, :141:{27,35,43,50,60}, :142:19, :143:{29,37,48,63,75,88}, :144:{26,38,49,61,72}, :145:{22,34,50}, :147:19, :148:{28,36,43,51,60}, :149:{21,29,36,45}, :150:{21,29,36,45,54}, :151:{21,34,50}, :152:{28,34,41,50}, :153:{30,36,43,55}, :154:19, :155:{35,41,46,56,66,76}, :156:19, :157:{27,40,47,53}, :158:19, :159:{27,42,45,49,59,86}, :160:19
+  wire             blocked_0 = io_inst_0_valid & (|illegal_0);	// src/queen/scala/main/QueenDsaDecoder.scala:137:{25,37}, :138:19, :139:34, :177:{58,72}
+  wire             isQwr =
+    ~(|(io_inst_0_bits_inst[14:12])) | io_inst_0_bits_inst[14:12] == 3'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :148:28, :149:21, :179:{34,42,58}
+  wire             isRun =
+    io_inst_0_bits_inst[14:12] == 3'h3 & io_inst_0_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :125:23, :127:29, :180:{34,42,58}
+  wire             isQrd = io_inst_0_bits_inst[14:12] == 3'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :150:21, :181:34
+  wire             _resourceReady_T_3 = io_inst_0_bits_inst[31:30] == 2'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :124:28, :184:23
+  wire [5:0]       _GEN = {1'h0, io_qrdUsed};	// src/queen/scala/main/QueenDsaDecoder.scala:186:{35,45}
   wire             ready_0 =
-    (io_flushing | (~(|(io_inst_0_bits_inst[31:30])) | _resourceReady_T_1) & ringReady
-     | (&(io_inst_0_bits_inst[31:30])) & schedReady) & ~(io_inst_0_valid & (|illegal_0))
-    & (io_inst_0_bits_inst[14:12] != 3'h2 | {1'h0, _GEN + {5'h0, isQrd}} < 7'h11);	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :100:63, :126:40, :135:26, :136:28, :148:{25,37}, :149:19, :150:34, :161:21, :170:59, :186:{58,72}, :190:34, :191:41, :192:{24,36,49,61,74}, :193:{23,36}, :194:{35,45,62}, :195:{35,38,50,54,61}
-  wire             fire = io_inst_0_valid & ready_0;	// src/queen/scala/main/QueenDsaDecoder.scala:195:{35,50}, :196:37
-  wire             io_qrdAlloc_0_valid_0 = fire & isQrd;	// src/queen/scala/main/QueenDsaDecoder.scala:190:34, :196:37, :197:36
-  wire             _GEN_0 =
-    fire & (~(|(io_inst_0_bits_inst[14:12])) | io_inst_0_bits_inst[14:12] == 3'h1);	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :159:28, :160:21, :188:{34,42,58}, :196:37, :205:22
-  wire             _GEN_1 =
-    fire & io_inst_0_bits_inst[14:12] == 3'h3 & io_inst_0_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :137:23, :139:29, :141:46, :189:{34,42,58}, :196:37, :205:49
+    (io_flushing | ~(|(io_inst_0_bits_inst[31:30])) & _gemmQueue_io_admit
+     | _resourceReady_T_3 & _dmaQueue_io_admit | (&(io_inst_0_bits_inst[31:30]))
+     & schedReady) & ~blocked_0
+    & (io_inst_0_bits_inst[14:12] != 3'h2 | {1'h0, _GEN + {5'h0, isQrd}} < 7'h11);	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :72:35, :73:34, :114:40, :123:26, :124:28, :150:21, :159:59, :177:58, :181:34, :182:41, :183:{23,35,48}, :184:{23,34,46}, :185:{23,36}, :186:{35,45,62}, :187:{35,38,50,54,61}
+  wire             fire = io_inst_0_valid & ready_0;	// src/queen/scala/main/QueenDsaDecoder.scala:187:{35,50}, :188:37
+  wire             io_qrdAlloc_0_valid_0 = fire & isQrd;	// src/queen/scala/main/QueenDsaDecoder.scala:181:34, :188:37, :189:36
+  wire             legal = io_inst_0_valid & ~blocked_0;	// src/queen/scala/main/QueenDsaDecoder.scala:177:58, :187:38, :199:38
+  wire             _GEN_0 = legal & isQwr;	// src/queen/scala/main/QueenDsaDecoder.scala:179:42, :199:38, :201:23
+  wire             _GEN_1 = legal & isRun;	// src/queen/scala/main/QueenDsaDecoder.scala:180:42, :199:38, :201:51
   wire             _GEN_2 =
-    (|(io_inst_0_bits_inst[31:30])) ? gemmOpen : _GEN_0 | ~_GEN_1 & gemmOpen;	// src/queen/scala/main/QueenDsaDecoder.scala:131:35, :136:28, :170:59, :189:42, :204:20, :205:{16,22,43,49}
-  wire             _GEN_3 = _resourceReady_T_1 ? _GEN_0 | ~_GEN_1 & dmaOpen : dmaOpen;	// src/queen/scala/main/QueenDsaDecoder.scala:132:34, :189:42, :192:49, :205:{22,43,49}, :206:20, :207:{16,43}
-  wire             illegal_1_isCtrl = io_inst_1_bits_inst[14:12] == 3'h3;	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :139:29
-  wire             _illegal_1_auxHiZero_T_1 = io_inst_1_bits_inst[29:26] == 4'h3;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:29
-  wire             _illegal_1_auxZero_T_3 = io_inst_1_bits_inst[29:26] == 4'h6;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:59
-  wire             _illegal_1_T_39 = io_inst_1_bits_inst[29:26] == 4'h8;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:74
-  wire             _illegal_1_auxZero_T_7 = io_inst_1_bits_inst[29:26] == 4'hA;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:89
-  wire             _illegal_1_auxZero_T = io_inst_1_bits_inst[29:26] == 4'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :141:31
-  wire             _illegal_1_T_55 = io_inst_1_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :141:46
-  wire             _illegal_1_auxHiZero_T = io_inst_1_bits_inst[29:26] == 4'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :142:42
+    (|(io_inst_0_bits_inst[31:30])) ? gemmOpen : _GEN_0 | ~_GEN_1 & gemmOpen;	// src/queen/scala/main/QueenDsaDecoder.scala:119:35, :124:28, :159:59, :200:20, :201:{16,23,44,51}
+  wire             _GEN_3 = _resourceReady_T_3 ? _GEN_0 | ~_GEN_1 & dmaOpen : dmaOpen;	// src/queen/scala/main/QueenDsaDecoder.scala:120:34, :184:23, :201:{23,44,51}, :202:20, :203:{16,44}
+  wire             illegal_1_isCtrl = io_inst_1_bits_inst[14:12] == 3'h3;	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :127:29
+  wire             illegal_1_schedOnly = io_inst_1_bits_inst[29:26] == 4'hA;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :128:29
+  wire             _illegal_1_auxZero_T = io_inst_1_bits_inst[29:26] == 4'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:31
+  wire             _illegal_1_auxZero_T_3 = io_inst_1_bits_inst[29:26] == 4'h6;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:46
+  wire             _illegal_1_T_39 = io_inst_1_bits_inst[29:26] == 4'h8;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:61
+  wire             _illegal_1_T_55 = io_inst_1_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:76
+  wire             _illegal_1_auxHiZero_T = io_inst_1_bits_inst[29:26] == 4'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :131:42
   wire [7:0]       illegal_1 =
     io_inst_1_bits_inst[6:0] == 7'hB
       ? (io_inst_1_bits_inst[14]
@@ -332,11 +349,10 @@ module Queen_QueenDsaDecoder(	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
              & (io_inst_1_bits_inst[29:26] == 4'h7 | io_inst_1_bits_inst[29:26] > 4'hA)
                ? 8'h3
                : io_inst_1_bits_inst[31:30] == 2'h2 | illegal_1_isCtrl
-                 & ((_illegal_1_auxHiZero_T_1 | io_inst_1_bits_inst[29:26] == 4'h4
-                     | _illegal_1_auxZero_T_3 | _illegal_1_T_39 | _illegal_1_auxZero_T_7)
-                    & io_inst_1_bits_inst[31:30] != 2'h3
-                    | (_illegal_1_auxZero_T | _illegal_1_T_55)
-                    & (|(io_inst_1_bits_inst[31:30])) & io_inst_1_bits_inst[31:30] != 2'h1
+                 & (illegal_1_schedOnly & io_inst_1_bits_inst[31:30] != 2'h3
+                    | (_illegal_1_auxZero_T | _illegal_1_auxZero_T_3 | _illegal_1_T_39
+                       | _illegal_1_T_55) & (|(io_inst_1_bits_inst[31:30]))
+                    & io_inst_1_bits_inst[31:30] != 2'h1
                     | (io_inst_1_bits_inst[29:26] == 4'h1 | _illegal_1_auxHiZero_T)
                     & (&(io_inst_1_bits_inst[31:30])))
                    ? 8'h4
@@ -345,9 +361,9 @@ module Queen_QueenDsaDecoder(	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
                      | io_inst_1_bits_inst[14:12] == 3'h2
                      & (|(io_inst_1_bits_inst[19:15])) | illegal_1_isCtrl
                      & ((_illegal_1_auxZero_T | io_inst_1_bits_inst[29:26] == 4'h5
-                         | _illegal_1_auxZero_T_3 | _illegal_1_T_55
-                         | _illegal_1_auxZero_T_7) & (|(io_inst_1_bits_inst[11:7]))
-                        | (_illegal_1_auxHiZero_T | _illegal_1_auxHiZero_T_1)
+                         | _illegal_1_auxZero_T_3 | _illegal_1_T_55 | illegal_1_schedOnly)
+                        & (|(io_inst_1_bits_inst[11:7]))
+                        | (_illegal_1_auxHiZero_T | io_inst_1_bits_inst[29:26] == 4'h3)
                         & (|(io_inst_1_bits_inst[11:10])) | _illegal_1_T_39
                         & (|(io_inst_1_bits_inst[11:9])))
                        ? 8'h5
@@ -363,33 +379,37 @@ module Queen_QueenDsaDecoder(	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
                                           ? _GEN_3
                                           : _GEN_2),
                                   3'h0})
-      : 8'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:32:65, :135:26, :136:28, :137:23, :138:23, :139:29, :140:{29,37,44,52,59,67,74,82,89}, :141:{31,39,46}, :142:{27,35,42}, :143:{35,42,50,65,80}, :144:37, :145:29, :147:15, :148:{18,25,37}, :149:19, :150:{27,34}, :151:19, :152:{27,35,43,50,60}, :153:19, :154:{29,37,48,63,75,88}, :155:{26,38,49,61,72}, :156:{22,34,50}, :158:19, :159:{28,36,43,51,60}, :160:{21,29,36,45}, :161:{21,29,36,45,54}, :162:{21,34,50}, :163:{28,34,41,50}, :164:{30,36,43,55}, :165:19, :166:{35,41,46,56,66,76}, :167:19, :168:{27,40,47,53}, :169:19, :170:{27,42,45,49,59,86}, :171:19, :204:20, :206:20
-  wire             isQrd_1 = io_inst_1_bits_inst[14:12] == 3'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :161:21, :190:34
-  wire             _resourceReady_T_8 = io_inst_1_bits_inst[31:30] == 2'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:136:28, :192:49
+      : 8'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :123:26, :124:28, :125:23, :126:23, :127:29, :128:29, :130:{31,39,46,54,61,69,76}, :131:{27,35,42}, :132:{35,42,50,65,80}, :133:{37,44}, :134:29, :136:15, :137:{18,25,37}, :138:19, :139:{27,34}, :140:19, :141:{27,35,43,50,60}, :142:19, :143:{29,37,48,63,75,88}, :144:{26,38,49,61,72}, :145:{22,34,50}, :147:19, :148:{28,36,43,51,60}, :149:{21,29,36,45}, :150:{21,29,36,45,54}, :151:{21,34,50}, :152:{28,34,41,50}, :153:{30,36,43,55}, :154:19, :155:{35,41,46,56,66,76}, :156:19, :157:{27,40,47,53}, :158:19, :159:{27,42,45,49,59,86}, :160:19, :200:20, :202:20
+  wire             blocked_1 =
+    io_inst_0_valid & (|illegal_0) | io_inst_1_valid & (|illegal_1);	// src/queen/scala/main/QueenDsaDecoder.scala:137:{25,37}, :138:19, :139:34, :177:{58,72,90}
+  wire             isQwr_1 =
+    ~(|(io_inst_1_bits_inst[14:12])) | io_inst_1_bits_inst[14:12] == 3'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :148:28, :149:21, :179:{34,42,58}
+  wire             isRun_1 =
+    io_inst_1_bits_inst[14:12] == 3'h3 & io_inst_1_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :125:23, :127:29, :180:{34,42,58}
+  wire             isQrd_1 = io_inst_1_bits_inst[14:12] == 3'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :150:21, :181:34
+  wire             _resourceReady_T_11 = io_inst_1_bits_inst[31:30] == 2'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :124:28, :184:23
   wire             ready_1 =
-    (io_flushing | (~(|(io_inst_1_bits_inst[31:30])) | _resourceReady_T_8) & ringReady
-     | (&(io_inst_1_bits_inst[31:30])) & schedReady)
-    & ~(io_inst_0_valid & (|illegal_0) | io_inst_1_valid & (|illegal_1))
+    (io_flushing | ~(|(io_inst_1_bits_inst[31:30])) & _gemmQueue_io_admit
+     | _resourceReady_T_11 & _dmaQueue_io_admit | (&(io_inst_1_bits_inst[31:30]))
+     & schedReady) & ~blocked_1
     & (io_inst_1_bits_inst[14:12] != 3'h2 | {1'h0, _GEN + {5'h0, io_qrdAlloc_0_valid_0}}
-       + {6'h0, isQrd_1} < 7'h11);	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :100:63, :126:40, :135:26, :136:28, :148:{25,37}, :149:19, :150:34, :161:21, :170:59, :186:{58,72,90}, :190:34, :191:41, :192:{24,36,49,61,74}, :193:{23,36}, :194:{35,45,62}, :195:{35,38,50,54,61}, :197:36
-  wire             fire_1 = io_inst_1_valid & ready_1;	// src/queen/scala/main/QueenDsaDecoder.scala:195:{35,50}, :196:37
-  wire             io_qrdAlloc_1_valid_0 = fire_1 & isQrd_1;	// src/queen/scala/main/QueenDsaDecoder.scala:190:34, :196:37, :197:36
-  wire [2:0]       _GEN_4 = {2'h0, io_qrdAlloc_0_valid_0} + {2'h0, io_qrdAlloc_1_valid_0};	// src/queen/scala/main/QueenDsaDecoder.scala:197:{25,36}
-  wire             _GEN_5 =
-    fire_1 & (~(|(io_inst_1_bits_inst[14:12])) | io_inst_1_bits_inst[14:12] == 3'h1);	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :159:28, :160:21, :188:{34,42,58}, :196:37, :205:22
-  wire             _GEN_6 =
-    fire_1 & io_inst_1_bits_inst[14:12] == 3'h3 & io_inst_1_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :137:23, :139:29, :141:46, :189:{34,42,58}, :196:37, :205:49
+       + {6'h0, isQrd_1} < 7'h11);	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :72:35, :73:34, :114:40, :123:26, :124:28, :150:21, :159:59, :177:90, :181:34, :182:41, :183:{23,35,48}, :184:{23,34,46}, :185:{23,36}, :186:{35,45,62}, :187:{35,38,50,54,61}, :189:36
+  wire             fire_1 = io_inst_1_valid & ready_1;	// src/queen/scala/main/QueenDsaDecoder.scala:187:{35,50}, :188:37
+  wire             io_qrdAlloc_1_valid_0 = fire_1 & isQrd_1;	// src/queen/scala/main/QueenDsaDecoder.scala:181:34, :188:37, :189:36
+  wire [2:0]       _GEN_4 = {2'h0, io_qrdAlloc_0_valid_0} + {2'h0, io_qrdAlloc_1_valid_0};	// src/queen/scala/main/QueenDsaDecoder.scala:189:{25,36}
+  wire             legal_1 = io_inst_1_valid & ~blocked_1;	// src/queen/scala/main/QueenDsaDecoder.scala:177:90, :187:38, :199:38
+  wire             _GEN_5 = legal_1 & isQwr_1;	// src/queen/scala/main/QueenDsaDecoder.scala:179:42, :199:38, :201:23
+  wire             _GEN_6 = legal_1 & isRun_1;	// src/queen/scala/main/QueenDsaDecoder.scala:180:42, :199:38, :201:51
   wire             _GEN_7 =
-    (|(io_inst_1_bits_inst[31:30])) ? _GEN_2 : _GEN_5 | ~_GEN_6 & _GEN_2;	// src/queen/scala/main/QueenDsaDecoder.scala:136:28, :170:59, :189:42, :204:20, :205:{16,22,43,49}
-  wire             _GEN_8 = _resourceReady_T_8 ? _GEN_5 | ~_GEN_6 & _GEN_3 : _GEN_3;	// src/queen/scala/main/QueenDsaDecoder.scala:189:42, :192:49, :205:{22,43,49}, :206:20, :207:{16,43}
-  wire             illegal_2_isCtrl = io_inst_2_bits_inst[14:12] == 3'h3;	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :139:29
-  wire             _illegal_2_auxHiZero_T_1 = io_inst_2_bits_inst[29:26] == 4'h3;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:29
-  wire             _illegal_2_auxZero_T_3 = io_inst_2_bits_inst[29:26] == 4'h6;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:59
-  wire             _illegal_2_T_39 = io_inst_2_bits_inst[29:26] == 4'h8;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:74
-  wire             _illegal_2_auxZero_T_7 = io_inst_2_bits_inst[29:26] == 4'hA;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:89
-  wire             _illegal_2_auxZero_T = io_inst_2_bits_inst[29:26] == 4'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :141:31
-  wire             _illegal_2_T_55 = io_inst_2_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :141:46
-  wire             _illegal_2_auxHiZero_T = io_inst_2_bits_inst[29:26] == 4'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :142:42
+    (|(io_inst_1_bits_inst[31:30])) ? _GEN_2 : _GEN_5 | ~_GEN_6 & _GEN_2;	// src/queen/scala/main/QueenDsaDecoder.scala:124:28, :159:59, :200:20, :201:{16,23,44,51}
+  wire             _GEN_8 = _resourceReady_T_11 ? _GEN_5 | ~_GEN_6 & _GEN_3 : _GEN_3;	// src/queen/scala/main/QueenDsaDecoder.scala:184:23, :201:{23,44,51}, :202:20, :203:{16,44}
+  wire             illegal_2_isCtrl = io_inst_2_bits_inst[14:12] == 3'h3;	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :127:29
+  wire             illegal_2_schedOnly = io_inst_2_bits_inst[29:26] == 4'hA;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :128:29
+  wire             _illegal_2_auxZero_T = io_inst_2_bits_inst[29:26] == 4'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:31
+  wire             _illegal_2_auxZero_T_3 = io_inst_2_bits_inst[29:26] == 4'h6;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:46
+  wire             _illegal_2_T_39 = io_inst_2_bits_inst[29:26] == 4'h8;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:61
+  wire             _illegal_2_T_55 = io_inst_2_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:76
+  wire             _illegal_2_auxHiZero_T = io_inst_2_bits_inst[29:26] == 4'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :131:42
   wire [7:0]       illegal_2 =
     io_inst_2_bits_inst[6:0] == 7'hB
       ? (io_inst_2_bits_inst[14]
@@ -398,11 +418,10 @@ module Queen_QueenDsaDecoder(	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
              & (io_inst_2_bits_inst[29:26] == 4'h7 | io_inst_2_bits_inst[29:26] > 4'hA)
                ? 8'h3
                : io_inst_2_bits_inst[31:30] == 2'h2 | illegal_2_isCtrl
-                 & ((_illegal_2_auxHiZero_T_1 | io_inst_2_bits_inst[29:26] == 4'h4
-                     | _illegal_2_auxZero_T_3 | _illegal_2_T_39 | _illegal_2_auxZero_T_7)
-                    & io_inst_2_bits_inst[31:30] != 2'h3
-                    | (_illegal_2_auxZero_T | _illegal_2_T_55)
-                    & (|(io_inst_2_bits_inst[31:30])) & io_inst_2_bits_inst[31:30] != 2'h1
+                 & (illegal_2_schedOnly & io_inst_2_bits_inst[31:30] != 2'h3
+                    | (_illegal_2_auxZero_T | _illegal_2_auxZero_T_3 | _illegal_2_T_39
+                       | _illegal_2_T_55) & (|(io_inst_2_bits_inst[31:30]))
+                    & io_inst_2_bits_inst[31:30] != 2'h1
                     | (io_inst_2_bits_inst[29:26] == 4'h1 | _illegal_2_auxHiZero_T)
                     & (&(io_inst_2_bits_inst[31:30])))
                    ? 8'h4
@@ -411,9 +430,9 @@ module Queen_QueenDsaDecoder(	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
                      | io_inst_2_bits_inst[14:12] == 3'h2
                      & (|(io_inst_2_bits_inst[19:15])) | illegal_2_isCtrl
                      & ((_illegal_2_auxZero_T | io_inst_2_bits_inst[29:26] == 4'h5
-                         | _illegal_2_auxZero_T_3 | _illegal_2_T_55
-                         | _illegal_2_auxZero_T_7) & (|(io_inst_2_bits_inst[11:7]))
-                        | (_illegal_2_auxHiZero_T | _illegal_2_auxHiZero_T_1)
+                         | _illegal_2_auxZero_T_3 | _illegal_2_T_55 | illegal_2_schedOnly)
+                        & (|(io_inst_2_bits_inst[11:7]))
+                        | (_illegal_2_auxHiZero_T | io_inst_2_bits_inst[29:26] == 4'h3)
                         & (|(io_inst_2_bits_inst[11:10])) | _illegal_2_T_39
                         & (|(io_inst_2_bits_inst[11:9])))
                        ? 8'h5
@@ -429,33 +448,34 @@ module Queen_QueenDsaDecoder(	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
                                           ? _GEN_8
                                           : _GEN_7),
                                   3'h0})
-      : 8'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:32:65, :135:26, :136:28, :137:23, :138:23, :139:29, :140:{29,37,44,52,59,67,74,82,89}, :141:{31,39,46}, :142:{27,35,42}, :143:{35,42,50,65,80}, :144:37, :145:29, :147:15, :148:{18,25,37}, :149:19, :150:{27,34}, :151:19, :152:{27,35,43,50,60}, :153:19, :154:{29,37,48,63,75,88}, :155:{26,38,49,61,72}, :156:{22,34,50}, :158:19, :159:{28,36,43,51,60}, :160:{21,29,36,45}, :161:{21,29,36,45,54}, :162:{21,34,50}, :163:{28,34,41,50}, :164:{30,36,43,55}, :165:19, :166:{35,41,46,56,66,76}, :167:19, :168:{27,40,47,53}, :169:19, :170:{27,42,45,49,59,86}, :171:19, :204:20, :206:20
-  wire             isQrd_2 = io_inst_2_bits_inst[14:12] == 3'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :161:21, :190:34
-  wire             _resourceReady_T_15 = io_inst_2_bits_inst[31:30] == 2'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:136:28, :192:49
+      : 8'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :123:26, :124:28, :125:23, :126:23, :127:29, :128:29, :130:{31,39,46,54,61,69,76}, :131:{27,35,42}, :132:{35,42,50,65,80}, :133:{37,44}, :134:29, :136:15, :137:{18,25,37}, :138:19, :139:{27,34}, :140:19, :141:{27,35,43,50,60}, :142:19, :143:{29,37,48,63,75,88}, :144:{26,38,49,61,72}, :145:{22,34,50}, :147:19, :148:{28,36,43,51,60}, :149:{21,29,36,45}, :150:{21,29,36,45,54}, :151:{21,34,50}, :152:{28,34,41,50}, :153:{30,36,43,55}, :154:19, :155:{35,41,46,56,66,76}, :156:19, :157:{27,40,47,53}, :158:19, :159:{27,42,45,49,59,86}, :160:19, :200:20, :202:20
+  wire             blocked_2 =
+    io_inst_0_valid & (|illegal_0) | io_inst_1_valid & (|illegal_1) | io_inst_2_valid
+    & (|illegal_2);	// src/queen/scala/main/QueenDsaDecoder.scala:137:{25,37}, :138:19, :139:34, :177:{58,72,90}
+  wire             isQwr_2 =
+    ~(|(io_inst_2_bits_inst[14:12])) | io_inst_2_bits_inst[14:12] == 3'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :148:28, :149:21, :179:{34,42,58}
+  wire             isRun_2 =
+    io_inst_2_bits_inst[14:12] == 3'h3 & io_inst_2_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :125:23, :127:29, :180:{34,42,58}
+  wire             isQrd_2 = io_inst_2_bits_inst[14:12] == 3'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :150:21, :181:34
+  wire             _resourceReady_T_19 = io_inst_2_bits_inst[31:30] == 2'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :124:28, :184:23
   wire             ready_2 =
-    (io_flushing | (~(|(io_inst_2_bits_inst[31:30])) | _resourceReady_T_15) & ringReady
-     | (&(io_inst_2_bits_inst[31:30])) & schedReady)
-    & ~(io_inst_0_valid & (|illegal_0) | io_inst_1_valid & (|illegal_1) | io_inst_2_valid
-        & (|illegal_2))
+    (io_flushing | ~(|(io_inst_2_bits_inst[31:30])) & _gemmQueue_io_admit
+     | _resourceReady_T_19 & _dmaQueue_io_admit | (&(io_inst_2_bits_inst[31:30]))
+     & schedReady) & ~blocked_2
     & (io_inst_2_bits_inst[14:12] != 3'h2 | {1'h0, _GEN + {3'h0, _GEN_4}}
-       + {6'h0, isQrd_2} < 7'h11);	// src/queen/scala/main/QueenDsaDecoder.scala:100:63, :126:40, :135:26, :136:28, :148:{25,37}, :149:19, :150:34, :161:21, :170:59, :186:{58,72,90}, :190:34, :191:41, :192:{24,36,49,61,74}, :193:{23,36}, :194:{35,45,62}, :195:{35,38,50,54,61}, :197:25
-  wire             fire_2 = io_inst_2_valid & ready_2;	// src/queen/scala/main/QueenDsaDecoder.scala:195:{35,50}, :196:37
-  wire             io_qrdAlloc_2_valid_0 = fire_2 & isQrd_2;	// src/queen/scala/main/QueenDsaDecoder.scala:190:34, :196:37, :197:36
-  wire             _GEN_9 =
-    fire_2 & (~(|(io_inst_2_bits_inst[14:12])) | io_inst_2_bits_inst[14:12] == 3'h1);	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :159:28, :160:21, :188:{34,42,58}, :196:37, :205:22
-  wire             _GEN_10 =
-    fire_2 & io_inst_2_bits_inst[14:12] == 3'h3 & io_inst_2_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :137:23, :139:29, :141:46, :189:{34,42,58}, :196:37, :205:49
-  wire             _GEN_11 =
-    (|(io_inst_2_bits_inst[31:30])) ? _GEN_7 : _GEN_9 | ~_GEN_10 & _GEN_7;	// src/queen/scala/main/QueenDsaDecoder.scala:136:28, :170:59, :189:42, :204:20, :205:{16,22,43,49}
-  wire             _GEN_12 = _resourceReady_T_15 ? _GEN_9 | ~_GEN_10 & _GEN_8 : _GEN_8;	// src/queen/scala/main/QueenDsaDecoder.scala:189:42, :192:49, :205:{22,43,49}, :206:20, :207:{16,43}
-  wire             illegal_3_isCtrl = io_inst_3_bits_inst[14:12] == 3'h3;	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :139:29
-  wire             _illegal_3_auxHiZero_T_1 = io_inst_3_bits_inst[29:26] == 4'h3;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:29
-  wire             _illegal_3_auxZero_T_3 = io_inst_3_bits_inst[29:26] == 4'h6;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:59
-  wire             _illegal_3_T_39 = io_inst_3_bits_inst[29:26] == 4'h8;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:74
-  wire             _illegal_3_auxZero_T_7 = io_inst_3_bits_inst[29:26] == 4'hA;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :140:89
-  wire             _illegal_3_auxZero_T = io_inst_3_bits_inst[29:26] == 4'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :141:31
-  wire             _illegal_3_T_55 = io_inst_3_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :141:46
-  wire             _illegal_3_auxHiZero_T = io_inst_3_bits_inst[29:26] == 4'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:137:23, :142:42
+       + {6'h0, isQrd_2} < 7'h11);	// src/queen/scala/main/QueenDsaDecoder.scala:72:35, :73:34, :114:40, :123:26, :124:28, :150:21, :159:59, :177:90, :181:34, :182:41, :183:{23,35,48}, :184:{23,34,46}, :185:{23,36}, :186:{35,45,62}, :187:{35,38,50,54,61}, :189:25
+  wire             fire_2 = io_inst_2_valid & ready_2;	// src/queen/scala/main/QueenDsaDecoder.scala:187:{35,50}, :188:37
+  wire             io_qrdAlloc_2_valid_0 = fire_2 & isQrd_2;	// src/queen/scala/main/QueenDsaDecoder.scala:181:34, :188:37, :189:36
+  wire             legal_2 = io_inst_2_valid & ~blocked_2;	// src/queen/scala/main/QueenDsaDecoder.scala:177:90, :187:38, :199:38
+  wire             _GEN_9 = legal_2 & isQwr_2;	// src/queen/scala/main/QueenDsaDecoder.scala:179:42, :199:38, :201:23
+  wire             _GEN_10 = legal_2 & isRun_2;	// src/queen/scala/main/QueenDsaDecoder.scala:180:42, :199:38, :201:51
+  wire             illegal_3_isCtrl = io_inst_3_bits_inst[14:12] == 3'h3;	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :127:29
+  wire             illegal_3_schedOnly = io_inst_3_bits_inst[29:26] == 4'hA;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :128:29
+  wire             _illegal_3_auxZero_T = io_inst_3_bits_inst[29:26] == 4'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:31
+  wire             _illegal_3_auxZero_T_3 = io_inst_3_bits_inst[29:26] == 4'h6;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:46
+  wire             _illegal_3_T_39 = io_inst_3_bits_inst[29:26] == 4'h8;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:61
+  wire             _illegal_3_T_55 = io_inst_3_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :130:76
+  wire             _illegal_3_auxHiZero_T = io_inst_3_bits_inst[29:26] == 4'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:125:23, :131:42
   wire [7:0]       illegal_3 =
     io_inst_3_bits_inst[6:0] == 7'hB
       ? (io_inst_3_bits_inst[14]
@@ -464,11 +484,10 @@ module Queen_QueenDsaDecoder(	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
              & (io_inst_3_bits_inst[29:26] == 4'h7 | io_inst_3_bits_inst[29:26] > 4'hA)
                ? 8'h3
                : io_inst_3_bits_inst[31:30] == 2'h2 | illegal_3_isCtrl
-                 & ((_illegal_3_auxHiZero_T_1 | io_inst_3_bits_inst[29:26] == 4'h4
-                     | _illegal_3_auxZero_T_3 | _illegal_3_T_39 | _illegal_3_auxZero_T_7)
-                    & io_inst_3_bits_inst[31:30] != 2'h3
-                    | (_illegal_3_auxZero_T | _illegal_3_T_55)
-                    & (|(io_inst_3_bits_inst[31:30])) & io_inst_3_bits_inst[31:30] != 2'h1
+                 & (illegal_3_schedOnly & io_inst_3_bits_inst[31:30] != 2'h3
+                    | (_illegal_3_auxZero_T | _illegal_3_auxZero_T_3 | _illegal_3_T_39
+                       | _illegal_3_T_55) & (|(io_inst_3_bits_inst[31:30]))
+                    & io_inst_3_bits_inst[31:30] != 2'h1
                     | (io_inst_3_bits_inst[29:26] == 4'h1 | _illegal_3_auxHiZero_T)
                     & (&(io_inst_3_bits_inst[31:30])))
                    ? 8'h4
@@ -477,9 +496,9 @@ module Queen_QueenDsaDecoder(	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
                      | io_inst_3_bits_inst[14:12] == 3'h2
                      & (|(io_inst_3_bits_inst[19:15])) | illegal_3_isCtrl
                      & ((_illegal_3_auxZero_T | io_inst_3_bits_inst[29:26] == 4'h5
-                         | _illegal_3_auxZero_T_3 | _illegal_3_T_55
-                         | _illegal_3_auxZero_T_7) & (|(io_inst_3_bits_inst[11:7]))
-                        | (_illegal_3_auxHiZero_T | _illegal_3_auxHiZero_T_1)
+                         | _illegal_3_auxZero_T_3 | _illegal_3_T_55 | illegal_3_schedOnly)
+                        & (|(io_inst_3_bits_inst[11:7]))
+                        | (_illegal_3_auxHiZero_T | io_inst_3_bits_inst[29:26] == 4'h3)
                         & (|(io_inst_3_bits_inst[11:10])) | _illegal_3_T_39
                         & (|(io_inst_3_bits_inst[11:9])))
                        ? 8'h5
@@ -492,292 +511,366 @@ module Queen_QueenDsaDecoder(	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
                                : {4'h0,
                                   illegal_3_isCtrl & _illegal_3_T_55
                                     & ~((|(io_inst_3_bits_inst[31:30]))
-                                          ? _GEN_12
-                                          : _GEN_11),
+                                          ? (_resourceReady_T_19
+                                               ? _GEN_9 | ~_GEN_10 & _GEN_8
+                                               : _GEN_8)
+                                          : (|(io_inst_2_bits_inst[31:30]))
+                                              ? _GEN_7
+                                              : _GEN_9 | ~_GEN_10 & _GEN_7),
                                   3'h0})
-      : 8'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:32:65, :135:26, :136:28, :137:23, :138:23, :139:29, :140:{29,37,44,52,59,67,74,82,89}, :141:{31,39,46}, :142:{27,35,42}, :143:{35,42,50,65,80}, :144:37, :145:29, :147:15, :148:{18,25,37}, :149:19, :150:{27,34}, :151:19, :152:{27,35,43,50,60}, :153:19, :154:{29,37,48,63,75,88}, :155:{26,38,49,61,72}, :156:{22,34,50}, :158:19, :159:{28,36,43,51,60}, :160:{21,29,36,45}, :161:{21,29,36,45,54}, :162:{21,34,50}, :163:{28,34,41,50}, :164:{30,36,43,55}, :165:19, :166:{35,41,46,56,66,76}, :167:19, :168:{27,40,47,53}, :169:19, :170:{27,42,45,49,59,86}, :171:19, :204:20, :206:20
-  wire             isQrd_3 = io_inst_3_bits_inst[14:12] == 3'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :161:21, :190:34
-  wire             _resourceReady_T_22 = io_inst_3_bits_inst[31:30] == 2'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:136:28, :192:49
+      : 8'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :123:26, :124:28, :125:23, :126:23, :127:29, :128:29, :130:{31,39,46,54,61,69,76}, :131:{27,35,42}, :132:{35,42,50,65,80}, :133:{37,44}, :134:29, :136:15, :137:{18,25,37}, :138:19, :139:{27,34}, :140:19, :141:{27,35,43,50,60}, :142:19, :143:{29,37,48,63,75,88}, :144:{26,38,49,61,72}, :145:{22,34,50}, :147:19, :148:{28,36,43,51,60}, :149:{21,29,36,45}, :150:{21,29,36,45,54}, :151:{21,34,50}, :152:{28,34,41,50}, :153:{30,36,43,55}, :154:19, :155:{35,41,46,56,66,76}, :156:19, :157:{27,40,47,53}, :158:19, :159:{27,42,45,49,59,86}, :160:19, :184:23, :200:20, :201:{16,23,44,51}, :202:20, :203:{16,44}
+  wire             isQrd_3 = io_inst_3_bits_inst[14:12] == 3'h2;	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :150:21, :181:34
+  wire             _resourceReady_T_27 = io_inst_3_bits_inst[31:30] == 2'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:42:65, :124:28, :184:23
   wire             ready_3 =
-    (io_flushing | (~(|(io_inst_3_bits_inst[31:30])) | _resourceReady_T_22) & ringReady
-     | (&(io_inst_3_bits_inst[31:30])) & schedReady)
+    (io_flushing | ~(|(io_inst_3_bits_inst[31:30])) & _gemmQueue_io_admit
+     | _resourceReady_T_27 & _dmaQueue_io_admit | (&(io_inst_3_bits_inst[31:30]))
+     & schedReady)
     & ~(io_inst_0_valid & (|illegal_0) | io_inst_1_valid & (|illegal_1) | io_inst_2_valid
         & (|illegal_2) | io_inst_3_valid & (|illegal_3))
     & (io_inst_3_bits_inst[14:12] != 3'h2
        | {1'h0, _GEN + {3'h0, _GEN_4 + {2'h0, io_qrdAlloc_2_valid_0}}}
-       + {6'h0, isQrd_3} < 7'h11);	// src/queen/scala/main/QueenDsaDecoder.scala:100:63, :126:40, :135:26, :136:28, :148:{25,37}, :149:19, :150:34, :161:21, :170:59, :186:{58,72,90}, :190:34, :191:41, :192:{24,36,49,61,74}, :193:{23,36}, :194:{35,45,62}, :195:{35,38,50,54,61}, :197:{25,36}
-  wire             fire_3 = io_inst_3_valid & ready_3;	// src/queen/scala/main/QueenDsaDecoder.scala:195:{35,50}, :196:37
-  wire             illegalValid_0 = io_inst_0_valid & (|illegal_0);	// src/queen/scala/main/QueenDsaDecoder.scala:148:{25,37}, :149:19, :150:34, :186:72, :213:26
-  wire             illegalValid_1 = io_inst_1_valid & (|illegal_1);	// src/queen/scala/main/QueenDsaDecoder.scala:148:{25,37}, :149:19, :150:34, :186:72, :213:26
-  wire             illegalValid_2 = io_inst_2_valid & (|illegal_2);	// src/queen/scala/main/QueenDsaDecoder.scala:148:{25,37}, :149:19, :150:34, :186:72, :213:26
+       + {6'h0, isQrd_3} < 7'h11);	// src/queen/scala/main/QueenDsaDecoder.scala:72:35, :73:34, :114:40, :123:26, :124:28, :137:{25,37}, :138:19, :139:34, :150:21, :159:59, :177:{58,72,90}, :181:34, :182:41, :183:{23,35,48}, :184:{23,34,46}, :185:{23,36}, :186:{35,45,62}, :187:{35,38,50,54,61}, :189:{25,36}
+  wire             fire_3 = io_inst_3_valid & ready_3;	// src/queen/scala/main/QueenDsaDecoder.scala:187:{35,50}, :188:37
+  wire             illegalValid_0 = io_inst_0_valid & (|illegal_0);	// src/queen/scala/main/QueenDsaDecoder.scala:137:{25,37}, :138:19, :139:34, :177:72, :213:26
+  wire             illegalValid_1 = io_inst_1_valid & (|illegal_1);	// src/queen/scala/main/QueenDsaDecoder.scala:137:{25,37}, :138:19, :139:34, :177:72, :213:26
+  wire             illegalValid_2 = io_inst_2_valid & (|illegal_2);	// src/queen/scala/main/QueenDsaDecoder.scala:137:{25,37}, :138:19, :139:34, :177:72, :213:26
   wire [1:0]       firstIllegal =
-    illegalValid_0 ? 2'h0 : illegalValid_1 ? 2'h1 : {1'h1, ~illegalValid_2};	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:11:7, :213:26
-  wire [3:0][31:0] _GEN_13 =
+    illegalValid_0 ? 2'h0 : illegalValid_1 ? 2'h1 : {1'h1, ~illegalValid_2};	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:42:65, :213:26
+  wire [3:0][31:0] _GEN_11 =
     {{io_inst_3_bits_pc}, {io_inst_2_bits_pc}, {io_inst_1_bits_pc}, {io_inst_0_bits_pc}};	// src/queen/scala/main/QueenDsaDecoder.scala:216:21
-  wire [3:0][31:0] _GEN_14 =
+  wire [3:0][31:0] _GEN_12 =
     {{io_inst_3_bits_inst},
      {io_inst_2_bits_inst},
      {io_inst_1_bits_inst},
      {io_inst_0_bits_inst}};	// src/queen/scala/main/QueenDsaDecoder.scala:216:21
-  wire [3:0][7:0]  _GEN_15 = {{illegal_3}, {illegal_2}, {illegal_1}, {illegal_0}};	// src/queen/scala/main/QueenDsaDecoder.scala:148:{25,37}, :149:19, :150:34, :218:24
-  always @(posedge clock) begin	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
+  wire [3:0][7:0]  _GEN_13 = {{illegal_3}, {illegal_2}, {illegal_1}, {illegal_0}};	// src/queen/scala/main/QueenDsaDecoder.scala:137:{25,37}, :138:19, :139:34, :218:24
+  always @(posedge clock) begin	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
     automatic logic _pending_0_T;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
     automatic logic _pending_1_T;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
     automatic logic _pending_2_T;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
     automatic logic _pending_3_T;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
-    _pending_0_T = ready_0 & io_inst_0_valid;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:195:{35,50}
-    _pending_1_T = ready_1 & io_inst_1_valid;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:195:{35,50}
-    _pending_2_T = ready_2 & io_inst_2_valid;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:195:{35,50}
-    _pending_3_T = ready_3 & io_inst_3_valid;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:195:{35,50}
-    if (reset) begin	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-      pending_0 <= 1'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34
-      pending_1 <= 1'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34
-      pending_2 <= 1'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34
-      pending_3 <= 1'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:43:34
-      writePtr <= 8'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:69:35
-      gemmCursor <= 8'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:70:37
-      dmaCursor <= 8'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:71:36
-      schedValid <= 1'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:114:37
-      gemmOpen <= 1'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:131:35
-      dmaOpen <= 1'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:132:34
+    _pending_0_T = ready_0 & io_inst_0_valid;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:187:{35,50}
+    _pending_1_T = ready_1 & io_inst_1_valid;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:187:{35,50}
+    _pending_2_T = ready_2 & io_inst_2_valid;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:187:{35,50}
+    _pending_3_T = ready_3 & io_inst_3_valid;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:187:{35,50}
+    if (reset) begin	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+      pending_0 <= 1'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34
+      pending_1 <= 1'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34
+      pending_2 <= 1'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34
+      pending_3 <= 1'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:53:34
+      schedValid <= 1'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:102:37
+      gemmOpen <= 1'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:119:35
+      dmaOpen <= 1'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:120:34
     end
-    else begin	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-      automatic logic _GEN_16 =
-        fire_3 & (~(|(io_inst_3_bits_inst[14:12])) | io_inst_3_bits_inst[14:12] == 3'h1);	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :159:28, :160:21, :188:{34,42,58}, :196:37, :205:22
-      automatic logic _GEN_17 =
-        fire_3 & io_inst_3_bits_inst[14:12] == 3'h3 & io_inst_3_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:135:26, :137:23, :139:29, :141:46, :189:{34,42,58}, :196:37, :205:49
-      pending_0 <= _pending_0_T & ~io_flushing;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:43:34, :49:{39,42}
-      pending_1 <= _pending_1_T & ~io_flushing;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:43:34, :49:{39,42}
-      pending_2 <= _pending_2_T & ~io_flushing;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:43:34, :49:{39,42}
-      pending_3 <= _pending_3_T & ~io_flushing;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:43:34, :49:{39,42}
-      if (io_flushStart) begin	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-        writePtr <= 8'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:69:35
-        gemmCursor <= 8'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:70:37
-        dmaCursor <= 8'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:71:36
-      end
-      else begin	// src/queen/scala/main/QueenDsaDecoder.scala:12:16
-        if (ringEnqValid_layerCapture)	// src/queen/scala/main/QueenDsaDecoder.scala:90:78
-          writePtr <= writePtr + 8'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:69:35, :105:31
-        if (gemmAdvance)	// src/queen/scala/main/QueenDsaDecoder.scala:85:43
-          gemmCursor <= gemmCursor + 8'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:70:37, :87:51
-        if (dmaAdvance)	// src/queen/scala/main/QueenDsaDecoder.scala:86:41
-          dmaCursor <= dmaCursor + 8'h1;	// src/queen/scala/main/QueenDsaDecoder.scala:71:36, :88:48
-      end
-      schedValid <= ~io_flushing & (schedEnq | ~_schedUsed_T_1 & schedValid);	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:114:37, :118:50, :119:{29,42}, :120:20, :121:20, :124:{23,36}
+    else begin	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+      automatic logic _GEN_14 = fire & isQwr;	// src/queen/scala/main/QueenDsaDecoder.scala:179:42, :188:37, :205:22
+      automatic logic _GEN_15 = fire & isRun;	// src/queen/scala/main/QueenDsaDecoder.scala:180:42, :188:37, :205:49
+      automatic logic _GEN_16;	// src/queen/scala/main/QueenDsaDecoder.scala:204:20
+      automatic logic _GEN_17;	// src/queen/scala/main/QueenDsaDecoder.scala:206:20
+      automatic logic _GEN_18 = fire_1 & isQwr_1;	// src/queen/scala/main/QueenDsaDecoder.scala:179:42, :188:37, :205:22
+      automatic logic _GEN_19 = fire_1 & isRun_1;	// src/queen/scala/main/QueenDsaDecoder.scala:180:42, :188:37, :205:49
+      automatic logic _GEN_20;	// src/queen/scala/main/QueenDsaDecoder.scala:204:20
+      automatic logic _GEN_21;	// src/queen/scala/main/QueenDsaDecoder.scala:206:20
+      automatic logic _GEN_22 = fire_2 & isQwr_2;	// src/queen/scala/main/QueenDsaDecoder.scala:179:42, :188:37, :205:22
+      automatic logic _GEN_23 = fire_2 & isRun_2;	// src/queen/scala/main/QueenDsaDecoder.scala:180:42, :188:37, :205:49
+      automatic logic _GEN_24;	// src/queen/scala/main/QueenDsaDecoder.scala:204:20
+      automatic logic _GEN_25;	// src/queen/scala/main/QueenDsaDecoder.scala:206:20
+      automatic logic _GEN_26 =
+        fire_3 & (~(|(io_inst_3_bits_inst[14:12])) | io_inst_3_bits_inst[14:12] == 3'h1);	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :148:28, :149:21, :179:{34,42,58}, :188:37, :205:22
+      automatic logic _GEN_27 =
+        fire_3 & io_inst_3_bits_inst[14:12] == 3'h3 & io_inst_3_bits_inst[29:26] == 4'h9;	// src/queen/scala/main/QueenDsaDecoder.scala:123:26, :125:23, :127:29, :180:{34,42,58}, :188:37, :205:49
+      _GEN_16 =
+        (|(io_inst_0_bits_inst[31:30])) ? gemmOpen : _GEN_14 | ~_GEN_15 & gemmOpen;	// src/queen/scala/main/QueenDsaDecoder.scala:119:35, :124:28, :159:59, :204:20, :205:{16,22,43,49}
+      _GEN_17 = _resourceReady_T_3 ? _GEN_14 | ~_GEN_15 & dmaOpen : dmaOpen;	// src/queen/scala/main/QueenDsaDecoder.scala:120:34, :184:23, :205:{22,43,49}, :206:20, :207:{16,43}
+      _GEN_20 = (|(io_inst_1_bits_inst[31:30])) ? _GEN_16 : _GEN_18 | ~_GEN_19 & _GEN_16;	// src/queen/scala/main/QueenDsaDecoder.scala:124:28, :159:59, :204:20, :205:{16,22,43,49}
+      _GEN_21 = _resourceReady_T_11 ? _GEN_18 | ~_GEN_19 & _GEN_17 : _GEN_17;	// src/queen/scala/main/QueenDsaDecoder.scala:184:23, :205:{22,43,49}, :206:20, :207:{16,43}
+      _GEN_24 = (|(io_inst_2_bits_inst[31:30])) ? _GEN_20 : _GEN_22 | ~_GEN_23 & _GEN_20;	// src/queen/scala/main/QueenDsaDecoder.scala:124:28, :159:59, :204:20, :205:{16,22,43,49}
+      _GEN_25 = _resourceReady_T_19 ? _GEN_22 | ~_GEN_23 & _GEN_21 : _GEN_21;	// src/queen/scala/main/QueenDsaDecoder.scala:184:23, :205:{22,43,49}, :206:20, :207:{16,43}
+      pending_0 <= _pending_0_T & ~io_flushing;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:53:34, :58:{39,42}
+      pending_1 <= _pending_1_T & ~io_flushing;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:53:34, :58:{39,42}
+      pending_2 <= _pending_2_T & ~io_flushing;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:53:34, :58:{39,42}
+      pending_3 <= _pending_3_T & ~io_flushing;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:53:34, :58:{39,42}
+      schedValid <= ~io_flushing & (schedEnq | ~_schedUsed_T_1 & schedValid);	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:102:37, :106:50, :107:{29,42}, :108:20, :109:20, :112:{23,36}
       gemmOpen <=
         ~io_flushing
-        & ((|(io_inst_3_bits_inst[31:30])) ? _GEN_11 : _GEN_16 | ~_GEN_17 & _GEN_11);	// src/queen/scala/main/QueenDsaDecoder.scala:120:20, :124:{23,36}, :131:35, :136:28, :170:59, :189:42, :204:20, :205:{16,22,43,49}, :209:20
+        & ((|(io_inst_3_bits_inst[31:30])) ? _GEN_24 : _GEN_26 | ~_GEN_27 & _GEN_24);	// src/queen/scala/main/QueenDsaDecoder.scala:108:20, :112:{23,36}, :119:35, :124:28, :159:59, :180:42, :204:20, :205:{16,22,43,49}, :209:20
       dmaOpen <=
-        ~io_flushing & (_resourceReady_T_22 ? _GEN_16 | ~_GEN_17 & _GEN_12 : _GEN_12);	// src/queen/scala/main/QueenDsaDecoder.scala:120:20, :124:{23,36}, :132:34, :189:42, :192:49, :205:{22,43,49}, :206:20, :207:{16,43}, :210:19
+        ~io_flushing & (_resourceReady_T_27 ? _GEN_26 | ~_GEN_27 & _GEN_25 : _GEN_25);	// src/queen/scala/main/QueenDsaDecoder.scala:108:20, :112:{23,36}, :120:34, :180:42, :184:23, :205:{22,43,49}, :206:20, :207:{16,43}, :210:19
     end
-    if (_pending_0_T & ~io_flushing) begin	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:49:42, :50:30
-      pendingInst_0 <= io_inst_0_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:44:34
-      pendingPc_0 <= io_inst_0_bits_pc;	// src/queen/scala/main/QueenDsaDecoder.scala:45:32
-    end
-    if (_pending_1_T & ~io_flushing) begin	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:49:42, :50:30
-      pendingInst_1 <= io_inst_1_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:44:34
-      pendingPc_1 <= io_inst_1_bits_pc;	// src/queen/scala/main/QueenDsaDecoder.scala:45:32
-    end
-    if (_pending_2_T & ~io_flushing) begin	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:49:42, :50:30
-      pendingInst_2 <= io_inst_2_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:44:34
-      pendingPc_2 <= io_inst_2_bits_pc;	// src/queen/scala/main/QueenDsaDecoder.scala:45:32
-    end
-    if (_pending_3_T & ~io_flushing) begin	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:49:42, :50:30
-      pendingInst_3 <= io_inst_3_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:44:34
-      pendingPc_3 <= io_inst_3_bits_pc;	// src/queen/scala/main/QueenDsaDecoder.scala:45:32
-    end
-    if (schedEnq) begin	// src/queen/scala/main/QueenDsaDecoder.scala:118:50
-      automatic logic hit_8;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30
-      automatic logic hit_9;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30
-      automatic logic hit_10;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30
-      automatic logic hit_11;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30
-      hit_8 = pending_0 & (&(batch_0_bits_inst[31:30]));	// src/queen/scala/main/QueenDsaDecoder.scala:32:56, :37:{30,56}, :43:34, :55:34
-      hit_9 = pending_1 & (&(batch_1_bits_inst[31:30]));	// src/queen/scala/main/QueenDsaDecoder.scala:32:56, :37:{30,56}, :43:34, :55:34
-      hit_10 = pending_2 & (&(batch_2_bits_inst[31:30]));	// src/queen/scala/main/QueenDsaDecoder.scala:32:56, :37:{30,56}, :43:34, :55:34
-      hit_11 = pending_3 & (&(batch_3_bits_inst[31:30]));	// src/queen/scala/main/QueenDsaDecoder.scala:32:56, :37:{30,56}, :43:34, :55:34
-      schedBits_0_valid <= hit_8;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :115:32
-      schedBits_0_bits_inst <= hit_8 ? pendingInst_0 : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :39:24, :44:34, :55:34, :115:32
-      schedBits_0_bits_rs1 <= hit_8 & _batch_0_bits_rs1_T ? io_regRead_0_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :39:24, :59:{33,45}, :115:32
-      schedBits_0_bits_rs2 <= hit_8 & _batch_0_bits_rs2_T ? io_regRead_1_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :39:24, :60:{33,45}, :115:32
-      schedBits_1_valid <= hit_9;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :115:32
-      schedBits_1_bits_inst <= hit_9 ? pendingInst_1 : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :39:24, :44:34, :55:34, :115:32
-      schedBits_1_bits_rs1 <= hit_9 & _batch_1_bits_rs1_T ? io_regRead_2_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :39:24, :59:{33,45}, :115:32
-      schedBits_1_bits_rs2 <= hit_9 & _batch_1_bits_rs2_T ? io_regRead_3_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :39:24, :60:{33,45}, :115:32
-      schedBits_2_valid <= hit_10;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :115:32
-      schedBits_2_bits_inst <= hit_10 ? pendingInst_2 : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :39:24, :44:34, :55:34, :115:32
-      schedBits_2_bits_rs1 <= hit_10 & _batch_2_bits_rs1_T ? io_regRead_4_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :39:24, :59:{33,45}, :115:32
-      schedBits_2_bits_rs2 <= hit_10 & _batch_2_bits_rs2_T ? io_regRead_5_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :39:24, :60:{33,45}, :115:32
-      schedBits_3_valid <= hit_11;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :115:32
-      schedBits_3_bits_inst <= hit_11 ? pendingInst_3 : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :39:24, :44:34, :55:34, :115:32
-      schedBits_3_bits_rs1 <= hit_11 & _batch_3_bits_rs1_T ? io_regRead_6_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :39:24, :59:{33,45}, :115:32
-      schedBits_3_bits_rs2 <= hit_11 & _batch_3_bits_rs2_T ? io_regRead_7_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:37:30, :39:24, :60:{33,45}, :115:32
+    if (_pending_0_T & ~io_flushing)	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:58:42, :59:30
+      pendingInst_0 <= io_inst_0_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:54:34
+    if (_pending_1_T & ~io_flushing)	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:58:42, :59:30
+      pendingInst_1 <= io_inst_1_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:54:34
+    if (_pending_2_T & ~io_flushing)	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:58:42, :59:30
+      pendingInst_2 <= io_inst_2_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:54:34
+    if (_pending_3_T & ~io_flushing)	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenDsaDecoder.scala:58:42, :59:30
+      pendingInst_3 <= io_inst_3_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:54:34
+    if (schedEnq) begin	// src/queen/scala/main/QueenDsaDecoder.scala:106:50
+      automatic logic hit_8;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30
+      automatic logic hit_9;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30
+      automatic logic hit_10;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30
+      automatic logic hit_11;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30
+      hit_8 = pending_0 & (&batch_0_bits_inst);	// src/queen/scala/main/QueenDsaDecoder.scala:47:{30,56}, :53:34, :63:34
+      hit_9 = pending_1 & (&batch_1_bits_inst);	// src/queen/scala/main/QueenDsaDecoder.scala:47:{30,56}, :53:34, :63:34
+      hit_10 = pending_2 & (&batch_2_bits_inst);	// src/queen/scala/main/QueenDsaDecoder.scala:47:{30,56}, :53:34, :63:34
+      hit_11 = pending_3 & (&batch_3_bits_inst);	// src/queen/scala/main/QueenDsaDecoder.scala:47:{30,56}, :53:34, :63:34
+      schedBits_0_valid <= hit_8;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :103:32
+      schedBits_0_bits_inst <= hit_8 ? pendingInst_0 : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :54:34, :63:34, :103:32
+      schedBits_0_bits_rs1 <= hit_8 & _batch_0_bits_rs1_T ? io_regRead_0_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :66:{33,45}, :103:32
+      schedBits_0_bits_rs2 <= hit_8 & _batch_0_bits_rs2_T ? io_regRead_1_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :67:{33,45}, :103:32
+      schedBits_1_valid <= hit_9;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :103:32
+      schedBits_1_bits_inst <= hit_9 ? pendingInst_1 : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :54:34, :63:34, :103:32
+      schedBits_1_bits_rs1 <= hit_9 & _batch_1_bits_rs1_T ? io_regRead_2_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :66:{33,45}, :103:32
+      schedBits_1_bits_rs2 <= hit_9 & _batch_1_bits_rs2_T ? io_regRead_3_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :67:{33,45}, :103:32
+      schedBits_2_valid <= hit_10;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :103:32
+      schedBits_2_bits_inst <= hit_10 ? pendingInst_2 : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :54:34, :63:34, :103:32
+      schedBits_2_bits_rs1 <= hit_10 & _batch_2_bits_rs1_T ? io_regRead_4_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :66:{33,45}, :103:32
+      schedBits_2_bits_rs2 <= hit_10 & _batch_2_bits_rs2_T ? io_regRead_5_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :67:{33,45}, :103:32
+      schedBits_3_valid <= hit_11;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :103:32
+      schedBits_3_bits_inst <= hit_11 ? pendingInst_3 : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :54:34, :63:34, :103:32
+      schedBits_3_bits_rs1 <= hit_11 & _batch_3_bits_rs1_T ? io_regRead_6_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :66:{33,45}, :103:32
+      schedBits_3_bits_rs2 <= hit_11 & _batch_3_bits_rs2_T ? io_regRead_7_bits : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :67:{33,45}, :103:32
     end
   end // always @(posedge)
-  `ifdef ENABLE_INITIAL_REG_	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-    `ifdef FIRRTL_BEFORE_INITIAL	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-      `FIRRTL_BEFORE_INITIAL	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
+  `ifdef ENABLE_INITIAL_REG_	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+    `ifdef FIRRTL_BEFORE_INITIAL	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+      `FIRRTL_BEFORE_INITIAL	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
     `endif // FIRRTL_BEFORE_INITIAL
-    initial begin	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-      automatic logic [31:0] _RANDOM[0:25];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-      `ifdef INIT_RANDOM_PROLOG_	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-        `INIT_RANDOM_PROLOG_	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
+    initial begin	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+      automatic logic [31:0] _RANDOM[0:16];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+      `ifdef INIT_RANDOM_PROLOG_	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+        `INIT_RANDOM_PROLOG_	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-        for (logic [4:0] i = 5'h0; i < 5'h1A; i += 5'h1) begin
-          _RANDOM[i] = `RANDOM;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-        end	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-        pending_0 = _RANDOM[5'h0][0];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :43:34
-        pending_1 = _RANDOM[5'h0][1];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :43:34
-        pending_2 = _RANDOM[5'h0][2];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :43:34
-        pending_3 = _RANDOM[5'h0][3];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :43:34
-        pendingInst_0 = {_RANDOM[5'h0][31:4], _RANDOM[5'h1][3:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :43:34, :44:34
-        pendingInst_1 = {_RANDOM[5'h1][31:4], _RANDOM[5'h2][3:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :44:34
-        pendingInst_2 = {_RANDOM[5'h2][31:4], _RANDOM[5'h3][3:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :44:34
-        pendingInst_3 = {_RANDOM[5'h3][31:4], _RANDOM[5'h4][3:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :44:34
-        pendingPc_0 = {_RANDOM[5'h4][31:4], _RANDOM[5'h5][3:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :44:34, :45:32
-        pendingPc_1 = {_RANDOM[5'h5][31:4], _RANDOM[5'h6][3:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :45:32
-        pendingPc_2 = {_RANDOM[5'h6][31:4], _RANDOM[5'h7][3:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :45:32
-        pendingPc_3 = {_RANDOM[5'h7][31:4], _RANDOM[5'h8][3:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :45:32
-        writePtr = _RANDOM[5'h8][11:4];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :45:32, :69:35
-        gemmCursor = _RANDOM[5'h8][19:12];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :45:32, :70:37
-        dmaCursor = _RANDOM[5'h8][27:20];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :45:32, :71:36
-        schedValid = _RANDOM[5'h8][28];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :45:32, :114:37
-        schedBits_0_valid = _RANDOM[5'h8][29];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :45:32, :115:32
-        schedBits_0_bits_inst = {_RANDOM[5'h8][31:30], _RANDOM[5'h9][29:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :45:32, :115:32
-        schedBits_0_bits_rs1 = {_RANDOM[5'hA][31:30], _RANDOM[5'hB][29:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-        schedBits_0_bits_rs2 = {_RANDOM[5'hB][31:30], _RANDOM[5'hC][29:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-        schedBits_1_valid = _RANDOM[5'hC][30];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-        schedBits_1_bits_inst = {_RANDOM[5'hC][31], _RANDOM[5'hD][30:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-        schedBits_1_bits_rs1 = {_RANDOM[5'hE][31], _RANDOM[5'hF][30:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-        schedBits_1_bits_rs2 = {_RANDOM[5'hF][31], _RANDOM[5'h10][30:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-        schedBits_2_valid = _RANDOM[5'h10][31];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-        schedBits_2_bits_inst = _RANDOM[5'h11];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-        schedBits_2_bits_rs1 = _RANDOM[5'h13];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-        schedBits_2_bits_rs2 = _RANDOM[5'h14];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-        schedBits_3_valid = _RANDOM[5'h15][0];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-        schedBits_3_bits_inst = {_RANDOM[5'h15][31:1], _RANDOM[5'h16][0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-        schedBits_3_bits_rs1 = {_RANDOM[5'h17][31:1], _RANDOM[5'h18][0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-        schedBits_3_bits_rs2 = {_RANDOM[5'h18][31:1], _RANDOM[5'h19][0]};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-        gemmOpen = _RANDOM[5'h19][1];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32, :131:35
-        dmaOpen = _RANDOM[5'h19][2];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32, :132:34
+      `ifdef RANDOMIZE_REG_INIT	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+        for (logic [4:0] i = 5'h0; i < 5'h11; i += 5'h1) begin
+          _RANDOM[i] = `RANDOM;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+        end	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+        pending_0 = _RANDOM[5'h0][0];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :53:34
+        pending_1 = _RANDOM[5'h0][1];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :53:34
+        pending_2 = _RANDOM[5'h0][2];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :53:34
+        pending_3 = _RANDOM[5'h0][3];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :53:34
+        pendingInst_0 = {_RANDOM[5'h0][31:4], _RANDOM[5'h1][3:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :53:34, :54:34
+        pendingInst_1 = {_RANDOM[5'h1][31:4], _RANDOM[5'h2][3:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :54:34
+        pendingInst_2 = {_RANDOM[5'h2][31:4], _RANDOM[5'h3][3:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :54:34
+        pendingInst_3 = {_RANDOM[5'h3][31:4], _RANDOM[5'h4][3:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :54:34
+        schedValid = _RANDOM[5'h4][4];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :54:34, :102:37
+        schedBits_0_valid = _RANDOM[5'h4][5];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :54:34, :103:32
+        schedBits_0_bits_inst = {_RANDOM[5'h4][31:6], _RANDOM[5'h5][5:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :54:34, :103:32
+        schedBits_0_bits_rs1 = {_RANDOM[5'h5][31:6], _RANDOM[5'h6][5:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+        schedBits_0_bits_rs2 = {_RANDOM[5'h6][31:6], _RANDOM[5'h7][5:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+        schedBits_1_valid = _RANDOM[5'h7][6];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+        schedBits_1_bits_inst = {_RANDOM[5'h7][31:7], _RANDOM[5'h8][6:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+        schedBits_1_bits_rs1 = {_RANDOM[5'h8][31:7], _RANDOM[5'h9][6:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+        schedBits_1_bits_rs2 = {_RANDOM[5'h9][31:7], _RANDOM[5'hA][6:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+        schedBits_2_valid = _RANDOM[5'hA][7];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+        schedBits_2_bits_inst = {_RANDOM[5'hA][31:8], _RANDOM[5'hB][7:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+        schedBits_2_bits_rs1 = {_RANDOM[5'hB][31:8], _RANDOM[5'hC][7:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+        schedBits_2_bits_rs2 = {_RANDOM[5'hC][31:8], _RANDOM[5'hD][7:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+        schedBits_3_valid = _RANDOM[5'hD][8];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+        schedBits_3_bits_inst = {_RANDOM[5'hD][31:9], _RANDOM[5'hE][8:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+        schedBits_3_bits_rs1 = {_RANDOM[5'hE][31:9], _RANDOM[5'hF][8:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+        schedBits_3_bits_rs2 = {_RANDOM[5'hF][31:9], _RANDOM[5'h10][8:0]};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+        gemmOpen = _RANDOM[5'h10][9];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32, :119:35
+        dmaOpen = _RANDOM[5'h10][10];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32, :120:34
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-      `FIRRTL_AFTER_INITIAL	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
+    `ifdef FIRRTL_AFTER_INITIAL	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+      `FIRRTL_AFTER_INITIAL	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  Queen_ring_64x388 ring_ext (	// src/queen/scala/main/QueenDsaDecoder.scala:68:27
-    .R0_addr (gemmCursor[5:0]),	// src/queen/scala/main/QueenDsaDecoder.scala:70:37, :75:44
-    .R0_en   (1'h1),	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-    .R0_clk  (clock),
-    .R0_data (_ring_ext_R0_data),
-    .R1_addr (dmaCursor[5:0]),	// src/queen/scala/main/QueenDsaDecoder.scala:71:36, :76:42
-    .R1_en   (1'h1),	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-    .R1_clk  (clock),
-    .R1_data (_ring_ext_R1_data),
-    .W0_addr (writePtr[5:0]),	// src/queen/scala/main/QueenDsaDecoder.scala:69:35, :104:23
-    .W0_en   (ringEnqValid_layerCapture),	// src/queen/scala/main/QueenDsaDecoder.scala:90:78
-    .W0_clk  (clock),
-    .W0_data
-      ({pending_3,
-        batch_3_bits_inst,
-        _batch_3_bits_rs1_T ? io_regRead_6_bits : 32'h0,
-        _batch_3_bits_rs2_T ? io_regRead_7_bits : 32'h0,
-        pending_2,
-        batch_2_bits_inst,
-        _batch_2_bits_rs1_T ? io_regRead_4_bits : 32'h0,
-        _batch_2_bits_rs2_T ? io_regRead_5_bits : 32'h0,
-        pending_1,
-        batch_1_bits_inst,
-        _batch_1_bits_rs1_T ? io_regRead_2_bits : 32'h0,
-        _batch_1_bits_rs2_T ? io_regRead_3_bits : 32'h0,
-        pending_0,
-        batch_0_bits_inst,
-        _batch_0_bits_rs1_T ? io_regRead_0_bits : 32'h0,
-        _batch_0_bits_rs2_T ? io_regRead_1_bits : 32'h0})	// src/queen/scala/main/QueenDsaDecoder.scala:43:34, :55:34, :59:{33,45}, :60:{33,45}, :68:27
-  );	// src/queen/scala/main/QueenDsaDecoder.scala:68:27
-  assign io_inst_0_ready = ready_0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :195:{35,50}
-  assign io_inst_1_ready = ready_1;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :195:{35,50}
-  assign io_inst_2_ready = ready_2;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :195:{35,50}
-  assign io_inst_3_ready = ready_3;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :195:{35,50}
-  assign io_gemm_valid = io_gemm_valid_0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :80:34
-  assign io_gemm_bits_0_valid = hit;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30
-  assign io_gemm_bits_0_bits_inst = hit ? _ring_ext_R0_data[95:64] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_gemm_bits_0_bits_rs1 = hit ? _ring_ext_R0_data[63:32] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_gemm_bits_0_bits_rs2 = hit ? _ring_ext_R0_data[31:0] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_gemm_bits_1_valid = hit_1;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30
-  assign io_gemm_bits_1_bits_inst = hit_1 ? _ring_ext_R0_data[192:161] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_gemm_bits_1_bits_rs1 = hit_1 ? _ring_ext_R0_data[160:129] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_gemm_bits_1_bits_rs2 = hit_1 ? _ring_ext_R0_data[128:97] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_gemm_bits_2_valid = hit_2;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30
-  assign io_gemm_bits_2_bits_inst = hit_2 ? _ring_ext_R0_data[289:258] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_gemm_bits_2_bits_rs1 = hit_2 ? _ring_ext_R0_data[257:226] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_gemm_bits_2_bits_rs2 = hit_2 ? _ring_ext_R0_data[225:194] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_gemm_bits_3_valid = hit_3;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30
-  assign io_gemm_bits_3_bits_inst = hit_3 ? _ring_ext_R0_data[386:355] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_gemm_bits_3_bits_rs1 = hit_3 ? _ring_ext_R0_data[354:323] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_gemm_bits_3_bits_rs2 = hit_3 ? _ring_ext_R0_data[322:291] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_dma_valid = io_dma_valid_0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :82:32
-  assign io_dma_bits_0_valid = hit_4;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30
-  assign io_dma_bits_0_bits_inst = hit_4 ? _ring_ext_R1_data[95:64] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_dma_bits_0_bits_rs1 = hit_4 ? _ring_ext_R1_data[63:32] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_dma_bits_0_bits_rs2 = hit_4 ? _ring_ext_R1_data[31:0] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_dma_bits_1_valid = hit_5;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30
-  assign io_dma_bits_1_bits_inst = hit_5 ? _ring_ext_R1_data[192:161] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_dma_bits_1_bits_rs1 = hit_5 ? _ring_ext_R1_data[160:129] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_dma_bits_1_bits_rs2 = hit_5 ? _ring_ext_R1_data[128:97] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_dma_bits_2_valid = hit_6;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30
-  assign io_dma_bits_2_bits_inst = hit_6 ? _ring_ext_R1_data[289:258] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_dma_bits_2_bits_rs1 = hit_6 ? _ring_ext_R1_data[257:226] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_dma_bits_2_bits_rs2 = hit_6 ? _ring_ext_R1_data[225:194] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_dma_bits_3_valid = hit_7;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30
-  assign io_dma_bits_3_bits_inst = hit_7 ? _ring_ext_R1_data[386:355] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_dma_bits_3_bits_rs1 = hit_7 ? _ring_ext_R1_data[354:323] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_dma_bits_3_bits_rs2 = hit_7 ? _ring_ext_R1_data[322:291] : 32'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :37:30, :39:24, :68:27
-  assign io_scheduler_valid = schedValid;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :114:37
-  assign io_scheduler_bits_0_valid = schedBits_0_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-  assign io_scheduler_bits_0_bits_inst = schedBits_0_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-  assign io_scheduler_bits_0_bits_rs1 = schedBits_0_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-  assign io_scheduler_bits_0_bits_rs2 = schedBits_0_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-  assign io_scheduler_bits_1_valid = schedBits_1_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-  assign io_scheduler_bits_1_bits_inst = schedBits_1_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-  assign io_scheduler_bits_1_bits_rs1 = schedBits_1_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-  assign io_scheduler_bits_1_bits_rs2 = schedBits_1_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-  assign io_scheduler_bits_2_valid = schedBits_2_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-  assign io_scheduler_bits_2_bits_inst = schedBits_2_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-  assign io_scheduler_bits_2_bits_rs1 = schedBits_2_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-  assign io_scheduler_bits_2_bits_rs2 = schedBits_2_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-  assign io_scheduler_bits_3_valid = schedBits_3_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-  assign io_scheduler_bits_3_bits_inst = schedBits_3_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-  assign io_scheduler_bits_3_bits_rs1 = schedBits_3_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
-  assign io_scheduler_bits_3_bits_rs2 = schedBits_3_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :115:32
+  Queen_QueenCmdQueueMem gemmQueue (	// src/queen/scala/main/QueenDsaDecoder.scala:72:35
+    .clock                   (clock),
+    .reset                   (reset),
+    .io_in_valid
+      ((pending_0 & ~(|batch_0_bits_inst) | pending_1 & ~(|batch_1_bits_inst) | pending_2
+        & ~(|batch_2_bits_inst) | pending_3 & ~(|batch_3_bits_inst)) & ~io_flushing),	// src/queen/scala/main/QueenDsaDecoder.scala:42:{39,65,90}, :53:34, :58:42, :63:34, :89:53
+    .io_in_bits_0_valid      (hit),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30
+    .io_in_bits_0_bits_inst  (hit ? pendingInst_0 : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :54:34, :63:34
+    .io_in_bits_0_bits_rs1   (hit & _batch_0_bits_rs1_T ? io_regRead_0_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :66:{33,45}
+    .io_in_bits_0_bits_rs2   (hit & _batch_0_bits_rs2_T ? io_regRead_1_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :67:{33,45}
+    .io_in_bits_1_valid      (hit_1),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30
+    .io_in_bits_1_bits_inst  (hit_1 ? pendingInst_1 : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :54:34, :63:34
+    .io_in_bits_1_bits_rs1   (hit_1 & _batch_1_bits_rs1_T ? io_regRead_2_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :66:{33,45}
+    .io_in_bits_1_bits_rs2   (hit_1 & _batch_1_bits_rs2_T ? io_regRead_3_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :67:{33,45}
+    .io_in_bits_2_valid      (hit_2),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30
+    .io_in_bits_2_bits_inst  (hit_2 ? pendingInst_2 : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :54:34, :63:34
+    .io_in_bits_2_bits_rs1   (hit_2 & _batch_2_bits_rs1_T ? io_regRead_4_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :66:{33,45}
+    .io_in_bits_2_bits_rs2   (hit_2 & _batch_2_bits_rs2_T ? io_regRead_5_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :67:{33,45}
+    .io_in_bits_3_valid      (hit_3),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30
+    .io_in_bits_3_bits_inst  (hit_3 ? pendingInst_3 : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :54:34, :63:34
+    .io_in_bits_3_bits_rs1   (hit_3 & _batch_3_bits_rs1_T ? io_regRead_6_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :66:{33,45}
+    .io_in_bits_3_bits_rs2   (hit_3 & _batch_3_bits_rs2_T ? io_regRead_7_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :67:{33,45}
+    .io_admit                (_gemmQueue_io_admit),
+    .io_out_ready            (io_gemm_ready),
+    .io_out_valid            (io_gemm_valid),
+    .io_out_bits_0_valid     (io_gemm_bits_0_valid),
+    .io_out_bits_0_bits_inst (io_gemm_bits_0_bits_inst),
+    .io_out_bits_0_bits_rs1  (io_gemm_bits_0_bits_rs1),
+    .io_out_bits_0_bits_rs2  (io_gemm_bits_0_bits_rs2),
+    .io_out_bits_1_valid     (io_gemm_bits_1_valid),
+    .io_out_bits_1_bits_inst (io_gemm_bits_1_bits_inst),
+    .io_out_bits_1_bits_rs1  (io_gemm_bits_1_bits_rs1),
+    .io_out_bits_1_bits_rs2  (io_gemm_bits_1_bits_rs2),
+    .io_out_bits_2_valid     (io_gemm_bits_2_valid),
+    .io_out_bits_2_bits_inst (io_gemm_bits_2_bits_inst),
+    .io_out_bits_2_bits_rs1  (io_gemm_bits_2_bits_rs1),
+    .io_out_bits_2_bits_rs2  (io_gemm_bits_2_bits_rs2),
+    .io_out_bits_3_valid     (io_gemm_bits_3_valid),
+    .io_out_bits_3_bits_inst (io_gemm_bits_3_bits_inst),
+    .io_out_bits_3_bits_rs1  (io_gemm_bits_3_bits_rs1),
+    .io_out_bits_3_bits_rs2  (io_gemm_bits_3_bits_rs2),
+    .io_axi_aw_valid         (io_gemmAxi_aw_valid),
+    .io_axi_aw_ready         (io_gemmAxi_aw_ready),
+    .io_axi_aw_payload_addr  (io_gemmAxi_aw_payload_addr),
+    .io_axi_w_valid          (io_gemmAxi_w_valid),
+    .io_axi_w_ready          (io_gemmAxi_w_ready),
+    .io_axi_w_payload_data   (io_gemmAxi_w_payload_data),
+    .io_axi_w_payload_last   (io_gemmAxi_w_payload_last),
+    .io_axi_b_valid          (io_gemmAxi_b_valid),
+    .io_axi_b_payload_resp   (io_gemmAxi_b_payload_resp),
+    .io_axi_ar_valid         (io_gemmAxi_ar_valid),
+    .io_axi_ar_ready         (io_gemmAxi_ar_ready),
+    .io_axi_ar_payload_addr  (io_gemmAxi_ar_payload_addr),
+    .io_axi_r_valid          (io_gemmAxi_r_valid),
+    .io_axi_r_payload_data   (io_gemmAxi_r_payload_data),
+    .io_axi_r_payload_resp   (io_gemmAxi_r_payload_resp),
+    .io_axi_r_payload_last   (io_gemmAxi_r_payload_last),
+    .io_base                 (io_qBase_0),
+    .io_cap                  (io_qCap_0),
+    .io_packTimeout          (io_qPackTimeout),
+    .io_flushing             (io_flushing),
+    .io_wptr                 (io_qWptr_0),
+    .io_rptr                 (io_qRptr_0),
+    .io_wrOutstanding        (_gemmQueue_io_wrOutstanding),
+    .io_rdOutstanding        (_gemmQueue_io_rdOutstanding),
+    .io_empty                (_gemmQueue_io_empty),
+    .io_busErr               (io_qBusErr_0),
+    .io_cfgErr               (io_qCfgErr_0),
+    .io_idle                 (_gemmQueue_io_idle)
+  );	// src/queen/scala/main/QueenDsaDecoder.scala:72:35
+  Queen_QueenCmdQueueMem_1 dmaQueue (	// src/queen/scala/main/QueenDsaDecoder.scala:73:34
+    .clock                   (clock),
+    .reset                   (reset),
+    .io_in_valid
+      ((pending_0 & batch_0_bits_inst == 2'h1 | pending_1 & batch_1_bits_inst == 2'h1
+        | pending_2 & batch_2_bits_inst == 2'h1 | pending_3 & batch_3_bits_inst == 2'h1)
+       & ~io_flushing),	// src/queen/scala/main/QueenDsaDecoder.scala:42:{39,65,90}, :53:34, :58:42, :63:34, :90:51
+    .io_in_bits_0_valid      (hit_4),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30
+    .io_in_bits_0_bits_inst  (hit_4 ? pendingInst_0 : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :54:34, :63:34
+    .io_in_bits_0_bits_rs1   (hit_4 & _batch_0_bits_rs1_T ? io_regRead_0_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :66:{33,45}
+    .io_in_bits_0_bits_rs2   (hit_4 & _batch_0_bits_rs2_T ? io_regRead_1_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :67:{33,45}
+    .io_in_bits_1_valid      (hit_5),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30
+    .io_in_bits_1_bits_inst  (hit_5 ? pendingInst_1 : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :54:34, :63:34
+    .io_in_bits_1_bits_rs1   (hit_5 & _batch_1_bits_rs1_T ? io_regRead_2_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :66:{33,45}
+    .io_in_bits_1_bits_rs2   (hit_5 & _batch_1_bits_rs2_T ? io_regRead_3_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :67:{33,45}
+    .io_in_bits_2_valid      (hit_6),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30
+    .io_in_bits_2_bits_inst  (hit_6 ? pendingInst_2 : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :54:34, :63:34
+    .io_in_bits_2_bits_rs1   (hit_6 & _batch_2_bits_rs1_T ? io_regRead_4_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :66:{33,45}
+    .io_in_bits_2_bits_rs2   (hit_6 & _batch_2_bits_rs2_T ? io_regRead_5_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :67:{33,45}
+    .io_in_bits_3_valid      (hit_7),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30
+    .io_in_bits_3_bits_inst  (hit_7 ? pendingInst_3 : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :54:34, :63:34
+    .io_in_bits_3_bits_rs1   (hit_7 & _batch_3_bits_rs1_T ? io_regRead_6_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :66:{33,45}
+    .io_in_bits_3_bits_rs2   (hit_7 & _batch_3_bits_rs2_T ? io_regRead_7_bits : 32'h0),	// src/queen/scala/main/QueenDsaDecoder.scala:47:30, :49:24, :67:{33,45}
+    .io_admit                (_dmaQueue_io_admit),
+    .io_out_ready            (io_dma_ready),
+    .io_out_valid            (io_dma_valid),
+    .io_out_bits_0_valid     (io_dma_bits_0_valid),
+    .io_out_bits_0_bits_inst (io_dma_bits_0_bits_inst),
+    .io_out_bits_0_bits_rs1  (io_dma_bits_0_bits_rs1),
+    .io_out_bits_0_bits_rs2  (io_dma_bits_0_bits_rs2),
+    .io_out_bits_1_valid     (io_dma_bits_1_valid),
+    .io_out_bits_1_bits_inst (io_dma_bits_1_bits_inst),
+    .io_out_bits_1_bits_rs1  (io_dma_bits_1_bits_rs1),
+    .io_out_bits_1_bits_rs2  (io_dma_bits_1_bits_rs2),
+    .io_out_bits_2_valid     (io_dma_bits_2_valid),
+    .io_out_bits_2_bits_inst (io_dma_bits_2_bits_inst),
+    .io_out_bits_2_bits_rs1  (io_dma_bits_2_bits_rs1),
+    .io_out_bits_2_bits_rs2  (io_dma_bits_2_bits_rs2),
+    .io_out_bits_3_valid     (io_dma_bits_3_valid),
+    .io_out_bits_3_bits_inst (io_dma_bits_3_bits_inst),
+    .io_out_bits_3_bits_rs1  (io_dma_bits_3_bits_rs1),
+    .io_out_bits_3_bits_rs2  (io_dma_bits_3_bits_rs2),
+    .io_axi_aw_valid         (io_dmaAxi_aw_valid),
+    .io_axi_aw_ready         (io_dmaAxi_aw_ready),
+    .io_axi_aw_payload_addr  (io_dmaAxi_aw_payload_addr),
+    .io_axi_w_valid          (io_dmaAxi_w_valid),
+    .io_axi_w_ready          (io_dmaAxi_w_ready),
+    .io_axi_w_payload_data   (io_dmaAxi_w_payload_data),
+    .io_axi_w_payload_last   (io_dmaAxi_w_payload_last),
+    .io_axi_b_valid          (io_dmaAxi_b_valid),
+    .io_axi_b_payload_resp   (io_dmaAxi_b_payload_resp),
+    .io_axi_ar_valid         (io_dmaAxi_ar_valid),
+    .io_axi_ar_ready         (io_dmaAxi_ar_ready),
+    .io_axi_ar_payload_addr  (io_dmaAxi_ar_payload_addr),
+    .io_axi_r_valid          (io_dmaAxi_r_valid),
+    .io_axi_r_payload_data   (io_dmaAxi_r_payload_data),
+    .io_axi_r_payload_resp   (io_dmaAxi_r_payload_resp),
+    .io_axi_r_payload_last   (io_dmaAxi_r_payload_last),
+    .io_base                 (io_qBase_1),
+    .io_cap                  (io_qCap_1),
+    .io_packTimeout          (io_qPackTimeout),
+    .io_flushing             (io_flushing),
+    .io_wptr                 (io_qWptr_1),
+    .io_rptr                 (io_qRptr_1),
+    .io_wrOutstanding        (_dmaQueue_io_wrOutstanding),
+    .io_rdOutstanding        (_dmaQueue_io_rdOutstanding),
+    .io_empty                (_dmaQueue_io_empty),
+    .io_busErr               (io_qBusErr_1),
+    .io_cfgErr               (io_qCfgErr_1),
+    .io_idle                 (_dmaQueue_io_idle)
+  );	// src/queen/scala/main/QueenDsaDecoder.scala:73:34
+  assign io_inst_0_ready = ready_0;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :187:{35,50}
+  assign io_inst_1_ready = ready_1;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :187:{35,50}
+  assign io_inst_2_ready = ready_2;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :187:{35,50}
+  assign io_inst_3_ready = ready_3;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :187:{35,50}
+  assign io_scheduler_valid = schedValid;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :102:37
+  assign io_scheduler_bits_0_valid = schedBits_0_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+  assign io_scheduler_bits_0_bits_inst = schedBits_0_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+  assign io_scheduler_bits_0_bits_rs1 = schedBits_0_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+  assign io_scheduler_bits_0_bits_rs2 = schedBits_0_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+  assign io_scheduler_bits_1_valid = schedBits_1_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+  assign io_scheduler_bits_1_bits_inst = schedBits_1_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+  assign io_scheduler_bits_1_bits_rs1 = schedBits_1_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+  assign io_scheduler_bits_1_bits_rs2 = schedBits_1_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+  assign io_scheduler_bits_2_valid = schedBits_2_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+  assign io_scheduler_bits_2_bits_inst = schedBits_2_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+  assign io_scheduler_bits_2_bits_rs1 = schedBits_2_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+  assign io_scheduler_bits_2_bits_rs2 = schedBits_2_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+  assign io_scheduler_bits_3_valid = schedBits_3_valid;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+  assign io_scheduler_bits_3_bits_inst = schedBits_3_bits_inst;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+  assign io_scheduler_bits_3_bits_rs1 = schedBits_3_bits_rs1;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
+  assign io_scheduler_bits_3_bits_rs2 = schedBits_3_bits_rs2;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :103:32
   assign io_trap_valid =
-    |{io_inst_3_valid & (|illegal_3), illegalValid_2, illegalValid_1, illegalValid_0};	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :148:{25,37}, :149:19, :150:34, :186:72, :213:26, :215:{35,42}
-  assign io_trap_bits_pc = _GEN_13[firstIllegal];	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:11:7, :216:21
-  assign io_trap_bits_inst = _GEN_14[firstIllegal];	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:11:7, :216:21
-  assign io_trap_bits_cause = _GEN_15[firstIllegal];	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:11:7, :218:24
-  assign io_qrdAlloc_0_valid = io_qrdAlloc_0_valid_0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :197:36
-  assign io_qrdAlloc_0_bits_rdIndex = io_inst_0_bits_inst[11:7];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :138:23
+    |{io_inst_3_valid & (|illegal_3), illegalValid_2, illegalValid_1, illegalValid_0};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :137:{25,37}, :138:19, :139:34, :177:72, :213:26, :215:{35,42}
+  assign io_trap_bits_pc = _GEN_11[firstIllegal];	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:10:7, :216:21
+  assign io_trap_bits_inst = _GEN_12[firstIllegal];	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:10:7, :216:21
+  assign io_trap_bits_cause = _GEN_13[firstIllegal];	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenDsaDecoder.scala:10:7, :218:24
+  assign io_qrdAlloc_0_valid = io_qrdAlloc_0_valid_0;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :189:36
+  assign io_qrdAlloc_0_bits_rdIndex = io_inst_0_bits_inst[11:7];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :126:23
   assign io_qrdAlloc_0_bits_source =
-    (&(io_inst_0_bits_inst[31:30])) ? 2'h2 : io_inst_0_bits_inst[31:30];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :136:28, :142:42, :193:23, :201:42
-  assign io_qrdAlloc_0_bits_dummy = io_flushing;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-  assign io_qrdAlloc_1_valid = io_qrdAlloc_1_valid_0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :197:36
-  assign io_qrdAlloc_1_bits_rdIndex = io_inst_1_bits_inst[11:7];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :138:23
+    (&(io_inst_0_bits_inst[31:30])) ? 2'h2 : io_inst_0_bits_inst[31:30];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :124:28, :131:42, :185:23, :193:42
+  assign io_qrdAlloc_0_bits_dummy = io_flushing;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+  assign io_qrdAlloc_1_valid = io_qrdAlloc_1_valid_0;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :189:36
+  assign io_qrdAlloc_1_bits_rdIndex = io_inst_1_bits_inst[11:7];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :126:23
   assign io_qrdAlloc_1_bits_source =
-    (&(io_inst_1_bits_inst[31:30])) ? 2'h2 : io_inst_1_bits_inst[31:30];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :136:28, :142:42, :193:23, :201:42
-  assign io_qrdAlloc_1_bits_dummy = io_flushing;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-  assign io_qrdAlloc_2_valid = io_qrdAlloc_2_valid_0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :197:36
-  assign io_qrdAlloc_2_bits_rdIndex = io_inst_2_bits_inst[11:7];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :138:23
+    (&(io_inst_1_bits_inst[31:30])) ? 2'h2 : io_inst_1_bits_inst[31:30];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :124:28, :131:42, :185:23, :193:42
+  assign io_qrdAlloc_1_bits_dummy = io_flushing;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+  assign io_qrdAlloc_2_valid = io_qrdAlloc_2_valid_0;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :189:36
+  assign io_qrdAlloc_2_bits_rdIndex = io_inst_2_bits_inst[11:7];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :126:23
   assign io_qrdAlloc_2_bits_source =
-    (&(io_inst_2_bits_inst[31:30])) ? 2'h2 : io_inst_2_bits_inst[31:30];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :136:28, :142:42, :193:23, :201:42
-  assign io_qrdAlloc_2_bits_dummy = io_flushing;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
-  assign io_qrdAlloc_3_valid = fire_3 & isQrd_3;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :190:34, :196:37, :197:36
-  assign io_qrdAlloc_3_bits_rdIndex = io_inst_3_bits_inst[11:7];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :138:23
+    (&(io_inst_2_bits_inst[31:30])) ? 2'h2 : io_inst_2_bits_inst[31:30];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :124:28, :131:42, :185:23, :193:42
+  assign io_qrdAlloc_2_bits_dummy = io_flushing;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+  assign io_qrdAlloc_3_valid = fire_3 & isQrd_3;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :181:34, :188:37, :189:36
+  assign io_qrdAlloc_3_bits_rdIndex = io_inst_3_bits_inst[11:7];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :126:23
   assign io_qrdAlloc_3_bits_source =
-    (&(io_inst_3_bits_inst[31:30])) ? 2'h2 : io_inst_3_bits_inst[31:30];	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :136:28, :142:42, :193:23, :201:42
-  assign io_qrdAlloc_3_bits_dummy = io_flushing;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7
+    (&(io_inst_3_bits_inst[31:30])) ? 2'h2 : io_inst_3_bits_inst[31:30];	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :124:28, :131:42, :185:23, :193:42
+  assign io_qrdAlloc_3_bits_dummy = io_flushing;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7
+  assign io_qState_0 =
+    {_gemmQueue_io_rdOutstanding, _gemmQueue_io_wrOutstanding, _gemmQueue_io_empty};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :72:35, :82:28
+  assign io_qState_1 =
+    {_dmaQueue_io_rdOutstanding, _dmaQueue_io_wrOutstanding, _dmaQueue_io_empty};	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :73:34, :82:28
   assign io_idle =
-    writePtr == gemmCursor & writePtr == dmaCursor & ~schedValid
-    & {pending_3, pending_2, pending_1, pending_0} == 4'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:11:7, :43:34, :69:35, :70:37, :71:36, :114:37, :224:{25,40,52,66}, :225:{9,21,33,40}
+    _gemmQueue_io_idle & _dmaQueue_io_idle & ~schedValid
+    & {pending_3, pending_2, pending_1, pending_0} == 4'h0;	// src/queen/scala/main/QueenDsaDecoder.scala:10:7, :53:34, :72:35, :73:34, :102:37, :224:{34,54}, :225:{9,21,33,40}
 endmodule
 

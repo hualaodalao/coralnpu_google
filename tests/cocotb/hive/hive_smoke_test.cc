@@ -38,6 +38,11 @@
 
 #define POLL_MAX 200000u
 
+// Queen's GEMM and DMA command rings, one KiB each.
+#define HIVQ_GEMM_BASE 0x2000A000u
+#define HIVQ_DMA_BASE 0x2000B000u
+#define HIVQ_CAP 32u
+
 // WorkerBee register slots and one INT8 GEMM (M x N x K) with INT32 output.
 #define WB_M_N_K 0x00
 #define WB_A_ADDR 0x02
@@ -70,8 +75,9 @@
 
 // Values the program leaves for the testbench; unknown = 0xDEADBEEF.
 struct hive_results {
-  uint32_t sched_idle_reset;
   uint32_t fault_valid_reset;
+  uint32_t q_cap_gemm;
+  uint32_t q_base_dma;
   uint32_t rb_shape;
   uint32_t rb_src;
   uint32_t rb_dst;
@@ -79,28 +85,25 @@ struct hive_results {
   uint32_t dma1_poll_iters;
   uint32_t dma1_status;
   uint32_t dma1_int_raw;
-  uint32_t sched_idle_after_dma1;
   uint32_t fault_valid_after_dma1;
   uint32_t trap_mcause_funct3;
   uint32_t trap_mcause_run_sched;
   uint32_t trap_mcause_qwr2_63;
+  uint32_t bad_qrd_data;
   uint32_t fault_valid_after_bad_qrd;
   uint32_t fault_kind_after_bad_qrd;
   uint32_t fault_endpoint_after_bad_qrd;
   uint32_t fault_valid_after_clear;
-  uint32_t sched_idle_after_clear;
   uint32_t dma2_poll_iters;
   uint32_t dma2_status;
   uint32_t dma2_rb_shape;
   uint32_t dma2_rb_src;
   uint32_t dma2_rb_dst;
   uint32_t dma2_rb_hi;
-  uint32_t sched_idle_after_dma2;
   uint32_t fault_valid_after_dma2;
   uint32_t gemm_status;
   uint32_t gemm_err;
   uint32_t gemm_int_raw;
-  uint32_t sched_idle_after_gemm;
   uint32_t fault_valid_after_gemm;
   uint32_t rvv_sum;
   uint32_t ret;
@@ -110,7 +113,7 @@ struct hive_results {
     0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF,
     0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF,
     0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF,
-    0xDEADBEEF, 0xDEADBEEF};
+    0xDEADBEEF};
 
 HIVETRAPVARS;
 HIVETRAPHANDLER;
@@ -198,8 +201,10 @@ int main(void) {
 
   set_mtvec((void *)hive_trap_handler);
 
-  SCHED_READ(HIVS_IDLE, hive_results.sched_idle_reset);
+  hive_open_queues(HIVQ_GEMM_BASE, HIVQ_DMA_BASE, HIVQ_CAP);
   SCHED_READ(HIVS_FAULT_VALID, hive_results.fault_valid_reset);
+  SCHED_READ(HIVS_Q_CAP_GEMM, hive_results.q_cap_gemm);
+  SCHED_READ(HIVS_Q_BASE_DMA, hive_results.q_base_dma);
 
   // 1. QWR/QWR2 shadow write and QRD readback.
   hive_qwr1(HIVEP_DMA, FB_SHAPE_01, FB_LEN1);
@@ -214,7 +219,6 @@ int main(void) {
   FB_COPY(FB_SRC1, FB_DST1, FB_LEN1, hive_results.dma1_poll_iters,
           hive_results.dma1_status, 0);
   hive_qrd(HIVEP_DMA, HIVD_INT_RAW, hive_results.dma1_int_raw);
-  SCHED_READ(HIVS_IDLE, hive_results.sched_idle_after_dma1);
   SCHED_READ(HIVS_FAULT_VALID, hive_results.fault_valid_after_dma1);
 
   // 3. Illegal Hive encodings must trap as illegal instructions.
@@ -225,27 +229,26 @@ int main(void) {
   hive_qwr2(HIVEP_DMA, 63, 0, 0);
   hive_results.trap_mcause_qwr2_63 = hive_trap_mcause;
 
-  // 4. QRD of a reserved slot returns no data and raises a kind=4 fault.
+  // 4. QRD of a reserved slot answers 0xDEADBEEF and raises a kind=4 fault.
+  v = 0;
   hive_qrd(HIVEP_DMA, 0x100, v);
+  hive_results.bad_qrd_data = v;
   SCHED_READ(HIVS_FAULT_VALID, hive_results.fault_valid_after_bad_qrd);
   SCHED_READ(HIVS_FAULT_KIND, hive_results.fault_kind_after_bad_qrd);
   SCHED_READ(HIVS_FAULT_ENDPOINT, hive_results.fault_endpoint_after_bad_qrd);
   hive_qwr1(HIVEP_SCHED, HIVS_FAULT_CLEAR, 1);
   SCHED_READ(HIVS_FAULT_VALID, hive_results.fault_valid_after_clear);
-  SCHED_READ(HIVS_IDLE, hive_results.sched_idle_after_clear);
 
   // 5. The fault is recoverable: a second copy whose four register writes are adjacent
   //    Hive instructions, completion observed by FENCE.
   FB_COPY4(hive_results.dma2_poll_iters, hive_results.dma2_status,
            hive_results.dma2_rb_shape, hive_results.dma2_rb_src,
            hive_results.dma2_rb_dst, hive_results.dma2_rb_hi);
-  SCHED_READ(HIVS_IDLE, hive_results.sched_idle_after_dma2);
   SCHED_READ(HIVS_FAULT_VALID, hive_results.fault_valid_after_dma2);
 
   // 6. WorkerBee INT8 GEMM (8x16x32), B supplied transposed, INT32 output.
   WB_GEMM(hive_results.gemm_status, hive_results.gemm_err,
           hive_results.gemm_int_raw);
-  SCHED_READ(HIVS_IDLE, hive_results.sched_idle_after_gemm);
   SCHED_READ(HIVS_FAULT_VALID, hive_results.fault_valid_after_gemm);
 
   // 7. RVV still works next to Hive.

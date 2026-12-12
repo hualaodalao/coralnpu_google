@@ -4,7 +4,7 @@
 - 工作分支：`feat/hive-dsa-integration`（自 `main` 建出，已快进到 `upstream/main` = `2b04f449`；`upstream` 指向 `https://github.com/google-coral/coralnpu.git`）
 - 源侧仓库：`/Users/wangliutailong/Qoder_Proj/Chisel_Learn`（`src/queen`、`src/workerbee`、`src/foragerbee`）
 - 源侧契约文档：`src/queen/doc/queenHarewareInterface.md`（第 3/5/8/10/13 章）、`src/queen/doc/queenISA.md`、`src/hive/doc/arch.md`
-- 状态：S1–S9 完成。S9 冒烟测试在本机原生 Verilator 模型上通过（见 S9 执行记录）；容器内 `bazel test`、VC Static lint 与既有冒烟回归未执行
+- 状态：S1–S9 完成。S9 冒烟测试在本机原生 Verilator 模型上通过（见 S9 执行记录）；容器内 `bazel test`、VC Static lint 与既有冒烟回归未执行。Queen 重写后按 S10 重新集成，验证状态见 S10
 
 ## 1. 目标与不变量
 
@@ -37,7 +37,9 @@
 | `trap` | `Valid(QueenTrap{pc, inst, cause})` | 无 ready，只由前端驱动；只报程序序最早的非法 lane |
 | `asyncRd` | `Decoupled(QueenAsyncRd{addr, data})` | 仅 QRD；严格按请求序，每拍至多一条 |
 | `idle` / `irq` | `Output(Bool)` | `irq = faultIrq`，电平敏感 |
-| `flushReq/Ack` | sys 级四相握手 | v1 悬空，flush 由 SCHED `RECOVER` / `QCTRL FLUSH` 触发 |
+| `flushReq/Ack` | sys 级四相握手 | v1 悬空，flush 由 SCHED `RECOVER` / `QCTRL FLUSH` 触发；Queen 另有 `flushing` 状态输出，`HiveCore` 未引出 |
+| `memAxi` | AXI4 master，地址 32 位、数据 256 位、id 4 位 | Queen 的唯一内存口：POLL_EQ / ATOMIC_RMW（4 字节，id 0）与 GEMM/DMA 命令环的写入和取指（32 字节包，id 9）；单拍 burst（`len=0`） |
+| `eventApb` | APB3 从口 | 事件窗口的调试口；`HiveCore` 内 PSEL/PENABLE 接 0 |
 
 - QWR/QCTRL 在 `inst.fire` 即退休；Queen 不提供退休端口（`queenHarewareInterface.md:227`）。
 - `inst.fire` 不可撤销，V2 不支持投机接收（`queenHarewareInterface.md:782-794`）。
@@ -45,6 +47,8 @@
 - QueenTop 还有一个 `vpuCompletion` 输入；本次不把 VPU 接入 Queen，悬空处理（`QueenTop.scala:23`）。
 - Queen 前端支持多 lane 同拍接收：lane 编号即程序序，不要求连续前缀，任一 lane 可在其它 lane 阻塞时单独 fire；同拍 fire 的 lane 合并成一个包（`queenHarewareInterface.md:80-106`）。所以 Hive 指令不进 `forceSlot0Only`，也不限制每周期条数，上限由 CPU 的 `instructionLanes` 决定。
 - Queen 按目标 endpoint 独立给 ready：GEMM/DMA 看命令 ring 余量，SCHED 看 1 级暂存，QRD 另看顺序表余量。CPU 侧不需要替它做容量预估，直接握手即可。
+- GEMM/DMA 指令不再由 Queen 直接派给设备，而是先写进内存里的命令环，遇到 RUN/QRD 边界才提交、取指、派发。环由软件用 SCHED 的 QWR1 打开：`0x70/0x71` Q_BASE_GEMM/DMA、`0x72/0x73` Q_CAP_GEMM/DMA（单位 32 字节包，范围 6..32）。复位后容量为 0，GEMM/DMA lane 的 ready 恒为 0，所以**程序里第一条 GEMM/DMA 指令之前必须先配置队列**。
+- QRD 读错误时 Queen 以 `0xdeadbeef` 写回并报 kind=4 fault；QRD 的 rd=x0 不写回。SCHED 的 `IDLE`（`0x6C`）寄存器已删除，读它报 kind=4 fault。
 
 ### 2.2 DSA 侧访存接口（均为自定义 valid/ready 流，无 ID）
 
@@ -56,7 +60,7 @@
 | WorkerBee | `dmaCScale` | 写 | `addr, data, strb` | `err` | 8 | 按地址序提交 |
 | ForagerBee | 每端口 `rd` | 读 | `addr(40), len` | `data, sof, eof, err` | 256 | 一次一笔在途 |
 | ForagerBee | 每端口 `wr` | 写 | `addr(40), len, data, strb, sof, eof` | `err` | 256 | `writeOutstandingDepth=1` |
-| Queen SCHED | `memReq`/`memResp` | 读 + 原子 | `op, address, operand` | `data, error` | 32 | 8 在途，无 ID，按请求序返回 |
+| Queen | `memAxi` | 读 + 写 | `aw/ar{addr(32), id(4), len(8), size(3), burst(2)}`、`w{data(256), strb(32), last}` | `r{data, id, last, resp}`、`b{id, resp}` | 256 / 32 | 每通道最多 8 笔在途，各通道按地址拍顺序应答；ATOMIC_RMW 由 Queen 自己发读、写两笔，不依赖总线原子性 |
 
 - WorkerBee 读写通道来自 `WorkerBeeDmaRdOnly` / `WorkerBeeDmaWrOnly`，位宽由 `WorkerBeeConfig` 决定（`aExtW=bExtW=256`，`cDmaExtW=256`）。
 - ForagerBee 取 `ForagerBeeElaborate.scala:31-44` 的基线配置 `cfg`：`numPorts=2`、`queueDepth=4`、`tileSize=16`、`maxBurstLen=64`、`dataWidth=256`、`addressWidth=40`（case class 默认值）、`writeOutstandingDepth=1`。`ForagerBeeConfig` 的 case class 默认 `dataWidth=128` 不是基线。4KB 跨界是软件/桥的责任（`foragerbee/doc/spec.md:856`）。
@@ -113,9 +117,9 @@ Hive 的接法是“照 RVV 的样子再并一路”，下表是 RVV 当前接�
 | D1 | RTL 落地方式 | Chisel_Learn 用 sbt 出 SV，在 coralnpu_google 里做 BlackBox | 与 RVV 的接法一致；避开 Chisel 版本差和 `utils/Stream` 依赖 |
 | D2 | GEMM master 口 | WorkerBee 每个流通道独占一个 TL-UL host 口，口间不复用 | 满带宽，按序性由「一通道一口」天然保证 |
 | D3 | DMA / SCHED 口 | 同样每通道独占一口，SCHED 单独一口 | 与 D2 统一；polling/atomic 的按序与原子性不与数据流混用 |
-| D4 | ATOMIC_RMW | SCHED 桥内保留 READ / ADD / CLR / SET 到 TL Arithmetic / Logical 的映射；**Core 顶层不做原子转换，按不支持处理**（S8 不转、不测） | 软件不发相关命令就不会触发；`TLUL2Axi` 不认 Arithmetic / Logical |
+| D4 | ATOMIC_RMW | 口上只出 Get 与 PutPartialData；**Core 顶层不做原子转换，按不支持处理**（S8 不转、不测） | Queen 的 `extAtomic=false`，ATOMIC_RMW 由它自己读后再写，总线上没有原子操作；软件不发相关命令就不会触发 |
 | D5 | 派发约束（v2） | 非投机：Hive 指令不等 ROB 空，可在任意 lane 发出、同拍 4 条；发出后进 `HiveCmdQueue`（深 8），只有它之前的 ROB 条目全部退休才出队给 Queen；同拍最多 4 条 QRD 在途 | `inst.fire` 不可撤销，但 Queen 只需要在它成为最老指令时才看到它；ROB 空才派发会把每条 Hive 指令都变成全流水停顿 |
-| D6 | VPU 与 Queen | 不接入；`vpuCompletion` 接常 invalid，`flushReq` 接常 0 | 本次范围外，RVV 现状不变 |
+| D6 | VPU 与 Queen | 不接入；`vpuCompletion` 接常 invalid，`flushReq` 接常 0；`eventApb` 与两个设备的 APB 调试口接常量（PSEL=0 等） | 本次范围外，RVV 现状不变 |
 | D7 | RVV 的地位 | 保留，作为与 Hive 并列的第一路；不为 Hive 修改 RVV 的任何行为 | Hive 架构中 VPU 由 CPU 直接控制，不经 scheduler |
 | D8 | ForagerBee 位宽与地址 | 取 `ForagerBeeElaborate` 的基线配置：256 位数据、40 位地址 | 与 `arch.md:580`、`:588` 的批准基线一致 |
 | D9 | 静态非法的 Hive 指令 | Decode 用 `coralnpu/hive/HiveEncoding.illegal` 复刻 `QueenDsaDecoder.trapCause` 里不依赖状态的规则，在 slot 0 产生 decode fault（mcause=2），不进 `HiveCmdQueue`；依赖状态的 emptyRun 仍由 Queen 报 | 指令进了队列后 Queen 要等它成为最老指令才看到它，此时后面的指令已经写了寄存器，trap 不再精确 |
@@ -132,7 +136,7 @@ Hive 的接法是“照 RVV 的样子再并一路”，下表是 RVV 当前接�
   │          │──────────────▶│ HiveCore                                                  │
   └──────────┘◀──────────────│  ├─ Queen_QueenTop ─ gemm ──▶ Wb_WorkerBee                 │
                               │  │                ─ dma  ──▶ Fb_ForagerBee                │
-                              │  └─ SCHED mem                                              │
+                              │  └─ memAxi ── HiveAxiTlulBridge ──▶ tlul_hive[10]           │
                               └───────┬────────────────────────────────────────────────────┘
                                       │ 每通道一个 HiveTlulStreamBridge，口间不复用
                               ┌───────┴────────────────────────────────────────────────────┐
@@ -156,13 +160,12 @@ Hive 的接法是“照 RVV 的样子再并一路”，下表是 RVV 当前接�
 | 7 | `dma0_wr` | 写 | 256 | ForagerBee port0 `wr` |
 | 8 | `dma1_rd` | 读 | 256 | ForagerBee port1 `rd` |
 | 9 | `dma1_wr` | 写 | 256 | ForagerBee port1 `wr` |
-| 10 | `sched` | 读 + 原子 | 32 | Queen `memReq/memResp` |
+| 10 | `mem` | 读 + 写 | 256 / 32 | Queen `memAxi`，经 `HiveAxiTlulBridge` |
 
 - Hive 口的参数单独定义：`hiveTlParams = TLULParameters(dataBits = axi2DataBits, addrBits = 40, idBits = axi2IdBits)`，不改 `tlParams`。数据位宽沿用核的总线宽度（Queen 配置下 128），地址 40 位。
-- 地址：ForagerBee 直接给 40 位；WorkerBee 的 32 位和 SCHED 的 32 位在桥里高位补零。40 位地址空间里哪些范围有效由 SoC 译码决定，本计划不定义。
-- 数据位宽适配：DSA 侧 256 在 128 位总线上拆成 2 拍；32 / 8 用 `PutPartialData` 的 mask 与对应 `size` 的 `Get`。
+- 地址：ForagerBee 直接给 40 位；WorkerBee 的 32 位和 Queen 的 32 位在桥里高位补零。40 位地址空间里哪些范围有效由 SoC 译码决定，本计划不定义。
+- 数据位宽适配：DSA 侧 256 在 128 位总线上拆成 2 拍；32 / 8 用 `PutPartialData` 的 mask 与对应 `size` 的 `Get`。Queen 内存口的 32 字节包同理拆拍，4 字节的轮询/原子访问是 `size=2` 的单笔。
 - 每个口各自经一个 `TLUL2Axi` 转成独立 AXI master（地址 40 位），不进 `ExtArbiter`，不占其 source ID 位。
-- SCHED 口的原子操作映射：`ATOMIC_ADD` → Arithmetic ADD，`ATOMIC_CLR` → Logical AND（操作数取反），`ATOMIC_SET` → Logical OR。
 - 与 `arch.md` 的对应：0–5 是 GEMM 的本地读写口，6–9 是 DMA 的读/写两侧（按地址路由到 local 还是 system，`arch.md:550-562`），10 对应同步空间的原子访问。本计划只负责把这些口引到 Core 顶层；local interconnect、local SRAM 和路由表不在本次范围。
 
 ### 4.2 共享文件的改动清单与对 RVV 的影响
@@ -282,7 +285,7 @@ Hive 的接法是“照 RVV 的样子再并一路”，下表是 RVV 当前接�
   - `BUILD`：`coralnpu_hive` 加入 `FbBurstSplitter.scala`、`HiveBusTop.scala`，`coralnpu_hive_tests` 加入 `HiveBusTopSpec.scala`、`HiveTlulDeviceModel.scala`。
   - 容器内 Bazel 构建与 VC Static lint 尚未执行。
 
-### S5 SCHED polling/atomic 口
+### S5 SCHED polling/atomic 口（Queen 重写后由 S10 取代，文件已删除）
 - blockedBy：S4
 - covers：目标 3、D4
 - 任务：
@@ -446,12 +449,48 @@ Hive 的接法是“照 RVV 的样子再并一路”，下表是 RVV 当前接�
     - `HiveMasterMemory` 的 R/B 通道没有回 id，所有 TL-UL D 响应 source 都是 0，`HiveTlulStreamBridge` 只有 slot 0 能清 `pending`，第 2 个 slot 起读请求永远不返回；改为回显 AR/AW 的 id。
     - 同一模型把 16 位 WSTRB（每字节 1 bit）按 16 字节解析，只有 2 个字节落盘；改为按 bit 取 lane。
   - **记录的 Hive 内部问题（Chisel_Learn 侧，未修改）**：
-    - H-1 `QueenSchedCtrl`：经 QRD 读 SCHED IDLE（0x6C）恒为 0。`io.idle := !active` 把正在执行的那条 QRD 自身算作 active，所以任何时刻读到的都是 0；其参考模型（`QueenSchedCtrlSpec.scala:135`）算法相同，单元测试对齐但功能上不可用。软件不能靠 QRD 轮询 IDLE，只能用设备 STATUS 或 QCTRL FENCE。冒烟测试保留这几条 SCHED 读（只验证不触发 fault），改用 `HiveCore.io_idle` 断言空闲。
+    - H-1 `QueenSchedCtrl`：经 QRD 读 SCHED IDLE（0x6C）恒为 0。`io.idle := !active` 把正在执行的那条 QRD 自身算作 active，所以任何时刻读到的都是 0；其参考模型（`QueenSchedCtrlSpec.scala:135`）算法相同，单元测试对齐但功能上不可用。软件不能靠 QRD 轮询 IDLE，只能用设备 STATUS 或 QCTRL FENCE。冒烟测试保留这几条 SCHED 读（只验证不触发 fault），改用 `HiveCore.io_idle` 断言空闲。Queen 重写后 `IDLE` 寄存器已删除（S10），冒烟测试不再读它。
   - 集成侧已知未接线项：`Core.scala` 没有消费 `HiveCore.io.fault`（fault 的 kind/endpoint/code），fault 目前只能通过 SCHED 寄存器读取；`hive.io.flushReq` 固定为 0。是否引到 SoC 属于新增设计，待定。
   - 未验证：
     - 任务 6（既有 rvv / vme 冒烟回归）没有跑：本机没有 Bazel，既有用例的 ELF 没有原生构建路径；只由第 7 步在 Hive 模型上覆盖了一条 RVV 序列。
     - 容器内 `bazel test //tests/cocotb/hive:hive_smoke_cocotb_test`、VC Static lint 没有跑。
     - 只有 `verilator` target 跑过；`HiveCoreMini`（TL-UL 顶层）没有仿真。
+
+### S10 Queen 重写后的重新集成
+- blockedBy：S9
+- covers：目标 1、3，D3、D4、D9
+- 任务：
+  1. SV 产物：`hdl/verilog/hive/{queen,workerbee,foragerbee}` 换成 Chisel_Learn 当前版本，`hdl/verilog/hive/BUILD` 与 `QueenTopBox` 的资源列表按 `filelist.f` 的依赖顺序重排。
+  2. 接口：`HiveCoreIO.sched`（`memReq/memResp`）换成 `memAxi`（`HiveMemAxi`）；`HiveCore`、`HiveBusTop`、`Core.scala` 同步。
+  3. `HiveSchedTlulBridge` 换成 `HiveAxiTlulBridge`：读写各 8 个 slot，slot 下标即 TL source；每通道按地址拍顺序应答；32 字节包拆成连续 beat，4 字节访问落在自己的字节道上；总线错误只反映在该请求自己的响应上（`resp=2`）。
+  4. APB：Queen 的 `eventApb` 与两个设备的 `io_apb_*` 调试口在 `HiveCore` 内接常量。
+  5. `HiveEncoding.illegal` 同步新解码器：`schedOnly = cmd==10`，`gemmDmaOnly = cmd ∈ {0,6,8,9}`；`HiveQrdWriteback` 的说明改为当前行为。
+  6. 测试：`HiveAxiTlulBridgeSpec`（新）、`HiveBusTopSpec`、`HiveCoreSpec`（加内存模型、队列配置、未配置不接收）；`hive_isa.h` 增加队列寄存器与 `hive_open_queues`，冒烟与 qwr4 测试先开队列，冒烟测试去掉 SCHED `IDLE` 读，改查队列寄存器回读与读错误哨兵 `0xDEADBEEF`。
+- 执行记录：
+  - 代码改动已完成，均未提交。
+  - 验证（2026-12-12，scratch 环境 Chisel 7.13.0，不是仓库工具链版本）：
+    - `HiveCoreSpec` 4、`HiveBusTopSpec` 2、`HiveAxiTlulBridgeSpec` 2、`HiveTlulStreamBridgeSpec` 4、`HiveQrdWritebackSpec` 4，共 17 个通过。
+    - `DispatchHiveInterlockSpec` / `HiveCmdQueueSpec` 共 18 个通过。其中 “the custom-0 opcode belongs to Hive” 的期望按新规则改正：`0x0C00300B`（GEMM 上的 SIGNAL_TIMELINE）合法，sched-only 的反例改用 `0x2800300B`（FLUSH）。
+    - 新 Spec 查出并修掉 `HiveAxiTlulBridge` 的四处缺陷：`a.bits.source` 位宽越界；子总线宽度读（轮询的 4 字节读）的字节道掩码按位而不是按字节算，只保留低 4 位；写数据拍的 slot 下标随并发出队错位，改为独立的 `wHead` 指针；slot 控制寄存器没有复位值。
+    - `HiveCoreSpec` 的内存模型必须回显 ARID/AWID：Queen 的 `QueenMemArbiter` 用 `id == 9`（`queueAxiId`）区分命令环的响应和轮询响应，id 不对的响应会被交给轮询通道，命令环取回的包永远到不了解析器。AXI4→TL-UL 桥按 slot 下标还原原 id，`HiveAxiTlulBridgeSpec` 已覆盖 id 0..15。
+  - 验证（2026-12-12，本机原生 Verilator 5.050 模型 + cocotb 2.1.0；Core Verilog 用仓库钉住的 Chisel 7.0.0-RC1 + firtool 1.114.0 在本机重新生成，日志 `/tmp/hive_sim/run_smoke.log`、`/tmp/hive_sim/run_qwr4.log`）：
+    - `hive_smoke_test` PASS（1388 周期）：QWR1/QWR2 寄存器回读正确；ForagerBee 512 字节 copy 轮询 2 次回到 idle，数据一致；3 条非法编码同步 trap（mcause=2）；QRD 读错误哨兵 `0xDEADBEEF` 保留，fault valid=1 / kind=4 / endpoint=DMA，写 FAULT_CLEAR 后清零；故障恢复后第二次 copy 完成；WorkerBee GEMM 与参考一致（err=0）；RVV 序列 sum=0x6B8；程序运行期间 core master 口 AR/AW 握手数为 0，Hive master 口无越界；copy 的 4 条 QWR 在 Queen 入口同一拍收齐。
+    - `hive_qwr4_test` PASS（修复后）：功能结果全部正确（三组寄存器写入回读一致、trap 0、fault 0、ret 0、Hive 空闲），三组 QWR 在 dispatch 和 Queen 入口都是同一拍 4 lane。
+    - `hive_qwr4_test` 原先 FAIL 的原因和处理（只改了测试 `tests/cocotb/hive/hive_qwr4_test.cc`，RTL 未改）：
+      - 失败的是 dispatch 级断言：g2 组第 4 条比前 3 条晚一拍入队。该拍 `io_retirement_buffer_nSpace=3`，`lane < nSpace` 对第 4 条不成立；命令队列的 ready 为 1，Queen 重写没有参与。
+      - ROB 之所以只剩 3 个空位：组前一条 store 等待 QRD 结果时派发停了约 77 拍，ROB 清空；恢复后连续 4 个窗口满宽派发而退休跟不上，第 5 个窗口（正好是 g2）时 ROB 几乎占满。这是标量核持续 4 宽发射下正常的 ROB 反压，g1、g3 通过只是时序碰巧。
+      - 修复：每组的四条 QWR 之前放一条只读的 `csrr x0, mscratch`，再接一条跳到分组起点的 `j`。CSR 要等 ROB 为空才派发，所以分组所在窗口 ROB 至少有 12 个空位，操作数寄存器也都已写回；跳转让取指从分组重新开始，四条 QWR 一定作为一个完整窗口到达。三组实测该窗口 `nSpace=15`。只加 CSR 不加跳转不行：窗口是滑动的，CSR 前一拍被挡住后分组会被切成 2+2。
+      - 这个修法不依赖编译器怎么排布组前的指令，但容器内工具链生成的 ELF 上没有验证。
+    - 与仓库标准流程的差异（以下各项的 scratch 均在 `/tmp/hive_sim`；仓库文件只改了 `tests/cocotb/hive/hive_qwr4_test.cc`）：
+      - 没有 Bazel，模型、ELF、运行脚本按 `rules/coco_tb.bzl`、`coralnpu_v2_binary` 的参数手工构建；本机 Bazel 8.6.0 不满足仓库要求的 9.1.0。
+      - firtool 1.114.0 只有 x86_64 版本，经 Rosetta 运行；`ScmInfo` 用 scratch stub 代替 `utils/scm_info.py` 的产物。
+      - 本机没有 newlib：ELF 跳过 `coralnpu_gloss.cc`、`cxx_guards.cc`，用最小的 `stdint.h` 和 `__cxa_finalize` 桩；`sram_backdoor.cc` 需要的 `elf.h` 是 scratch 最小版本。
+      - cocotb 2.1.0（仓库钉 2.0.0），`set_x` 用 `sitecustomize.py` 在进程内打补丁。
+      - 仓库的 `coralnpu_test_utils/dispatch.vlt.tpl` 只暴露 `DispatchV2` 的 `io_*`。两个测试还读 `score.hiveCmdQueue.io_deq_*` 和 `core.hiveCore.io_idle`，scratch 的 `.vlt` 多加了两行 `public` 才能读到；按仓库模板生成的模型上这两个测试会读不到信号。
+  - 未验证：
+    - 容器内 `bazel test`（含 `hive_smoke_cocotb_test`、`hive_qwr4_cocotb_test`）、VC Static lint、既有 rvv / vme 冒烟回归没有跑。
+    - `HiveCoreMini`（TL-UL 顶层）没有仿真。
+  - Queen 内部问题：本轮没有发现新的。
 
 ### 依赖图
 
@@ -468,7 +507,8 @@ S1 ─┬─▶ S2 ──────▶ S6 ──▶ S7 ──┐
 | ForagerBee SV 产物陈旧 | 端口对不上 | S1 强制重新 elaborate 并核对端口名 |
 | ForagerBee `deviceIdle` 不计在途总线事务（`ForagerBee.scala:175`） | flush ack 早于总线排空 | S4 的桥在测试里覆盖「响应迟到」；如需修在 Chisel_Learn 侧改 |
 | ForagerBee flush 会复位 RegIf（`ForagerBee.scala:51`） | 配置丢失 | 软件在 flush 后重写配置；本次不改 |
-| ATOMIC_RMW 在平台上不生效 | SCHED 的 ATOMIC 命令结果无定义 | 已决定不支持：Core 顶层不做原子转换；软件不得发 ATOMIC，只用 POLL |
+| ATOMIC_RMW 在平台上不生效 | SCHED 的 ATOMIC 命令结果无定义 | 已决定不支持：Core 顶层不做原子转换；软件不得发 ATOMIC，只用 POLL（Queen 现在自己读后写，但该功能未验证） |
+| 软件忘记配置 Queen 命令环 | 第一条 GEMM/DMA 指令永远不被接收，核挂死 | `HiveCoreSpec` 覆盖“未配置不接收”；`hive_isa.h` 提供 `hive_open_queues`，冒烟与 qwr4 测试开头调用 |
 | 11 个 AXI master 的管脚与 ID | SoC 侧集成成本 | 口数由 `hiveMasterPorts` 统一管理，必要时在 SoC 侧合并 |
 | Hive 口是 40 位地址，核其余口是 32 位 | SoC 需要为 `tl_host_hive` 单独做地址译码 | 只给 Hive 口用 `hiveTlParams`，不动 `tlParams`；地址图由 SoC 决定 |
 | Hive 指令与标量访存无硬件顺序 | 依赖数据未就绪 | 软件 fence，文档已约定 |

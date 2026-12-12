@@ -15,6 +15,7 @@
 package coralnpu.hive
 
 import chisel3._
+import chisel3.util.Cat
 
 /** The encoding of a Hive instruction as the scalar core reads it. The full decoder is
   * Queen's; what stands here is what the core has to know before it hands an instruction over,
@@ -51,8 +52,8 @@ object HiveEncoding {
     val a       = aux(inst)
     val ep      = endpoint(inst)
     val ctrl    = isCtrl(inst)
-    val schedOnly  = c === 3.U || c === 4.U || c === 6.U || c === 8.U || c === 10.U
-    val gemmDmaOnly = c === 0.U || c === 9.U
+    val schedOnly  = c === 10.U
+    val gemmDmaOnly = c === 0.U || c === 6.U || c === 8.U || c === 9.U
     val noSched     = c === 1.U || c === 2.U
     val auxZero     = c === 0.U || c === 5.U || c === 6.U || c === 9.U || c === 10.U
     val auxHiZero   = c === 2.U || c === 3.U

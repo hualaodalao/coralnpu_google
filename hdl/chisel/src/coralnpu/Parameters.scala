@@ -62,7 +62,7 @@ object MemoryRegions {
 
 class HiveParameters(
     var enable: Boolean = false,
-    // gemm_a/b/scale_a/scale_b/c/c_scale, dma0_rd/wr, dma1_rd/wr, sched
+    // gemm_a/b/scale_a/scale_b/c/c_scale, dma0_rd/wr, dma1_rd/wr, queen memory
     val masterPorts: Int = 11,
     val addrBits: Int = 40
 )

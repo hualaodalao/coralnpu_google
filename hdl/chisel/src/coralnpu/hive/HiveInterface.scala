@@ -37,6 +37,12 @@ object HiveDsa {
   val dmaPorts      = 2
   val dmaDataBits   = 256
   val burstLenBits  = 8
+
+  // Queen's memory port: polling, atomics and the fetch of the GEMM/DMA instruction queues.
+  val memAddrBits   = 32
+  val memDataBits   = 256
+  val memIdBits     = 4
+  val memLenBits    = 8
 }
 
 class HiveIssue extends Bundle {
@@ -183,6 +189,25 @@ class HiveChan[P <: Data](gen: P) extends Bundle {
   val payload = gen
 }
 
+object HiveChan {
+  /** Connects two channels that face the same way in their modules, such as a port passed
+    * down to a submodule: valid and payload travel from `src` to `dst`, ready the other way.
+    */
+  def connect(dst: HiveChan[_ <: Data], src: HiveChan[_ <: Data]): Unit = {
+    dst.valid   := src.valid
+    dst.payload := src.payload
+    src.ready   := dst.ready
+  }
+
+  def connectMemAxi(dst: HiveMemAxi, src: HiveMemAxi): Unit = {
+    connect(dst.aw, src.aw)
+    connect(dst.w, src.w)
+    connect(dst.ar, src.ar)
+    connect(src.r, dst.r)
+    connect(src.b, dst.b)
+  }
+}
+
 class HiveRdStream(addrBits: Int, dataBits: Int) extends Bundle {
   val req = new HiveChan(new HiveRdReqPayload(addrBits))
   val rsp = Flipped(new HiveChan(new HiveRdRspPayload(dataBits)))
@@ -211,24 +236,67 @@ class HiveFbBusPort(addrBits: Int, dataBits: Int) extends Bundle {
   val rdData = new HiveBurstRdStream(addrBits, dataBits).rsp
 }
 
-object HiveMemOp extends ChiselEnum {
-  val Read, AtomicAdd, AtomicClr, AtomicSet = Value
+class HiveMemAddr extends Bundle {
+  val addr  = UInt(HiveDsa.memAddrBits.W)
+  val id    = UInt(HiveDsa.memIdBits.W)
+  val len   = UInt(HiveDsa.memLenBits.W)
+  val size  = UInt(3.W)
+  val burst = UInt(2.W)
 }
 
-class HiveSchedMemReq extends Bundle {
-  val op      = HiveMemOp()
-  val address = UInt(HiveDsa.wordBits.W)
-  val operand = UInt(HiveDsa.wordBits.W)
+class HiveMemWrData extends Bundle {
+  val data = UInt(HiveDsa.memDataBits.W)
+  val strb = UInt((HiveDsa.memDataBits / 8).W)
+  val last = Bool()
 }
 
-class HiveSchedMemResp extends Bundle {
-  val data  = UInt(HiveDsa.wordBits.W)
-  val error = Bool()
+class HiveMemRdData extends Bundle {
+  val data = UInt(HiveDsa.memDataBits.W)
+  val id   = UInt(HiveDsa.memIdBits.W)
+  val last = Bool()
+  val resp = UInt(2.W)
 }
 
-class HiveSchedMem extends Bundle {
-  val req = Decoupled(new HiveSchedMemReq)
-  val rsp = Flipped(Decoupled(new HiveSchedMemResp))
+class HiveMemWrResp extends Bundle {
+  val id   = UInt(HiveDsa.memIdBits.W)
+  val resp = UInt(2.W)
+}
+
+/** Queen's AXI4 memory port, as a master. The channels are HiveChans so that the blackbox
+  * port names match the generated SV (`io_memAxi_aw_payload_addr`).
+  */
+class HiveMemAxi extends Bundle {
+  val aw = new HiveChan(new HiveMemAddr)
+  val w  = new HiveChan(new HiveMemWrData)
+  val ar = new HiveChan(new HiveMemAddr)
+  val r  = Flipped(new HiveChan(new HiveMemRdData))
+  val b  = Flipped(new HiveChan(new HiveMemWrResp))
+}
+
+/** APB4 slave left unselected: Queen's event port and the devices' debug ports. */
+class HiveApbTieOff extends Bundle {
+  val PADDR   = Input(UInt(32.W))
+  val PSEL    = Input(Bool())
+  val PENABLE = Input(Bool())
+  val PWRITE  = Input(Bool())
+  val PWDATA  = Input(UInt(32.W))
+  val PPROT   = Input(UInt(3.W))
+  val PSTRB   = Input(UInt(4.W))
+  val PREADY  = Output(Bool())
+  val PRDATA  = Output(UInt(32.W))
+  val PSLVERR = Output(Bool())
+}
+
+/** APB3 debug slave of WorkerBee and ForagerBee, left unselected. */
+class HiveDevApb extends Bundle {
+  val PADDR   = Input(UInt(12.W))
+  val PSEL    = Input(Bool())
+  val PENABLE = Input(Bool())
+  val PWRITE  = Input(Bool())
+  val PWDATA  = Input(UInt(32.W))
+  val PREADY  = Output(Bool())
+  val PRDATA  = Output(UInt(32.W))
+  val PSLVERR = Output(Bool())
 }
 
 /** What the scalar core sees of Hive: the instruction lanes with the GPR operands
@@ -261,5 +329,5 @@ class HiveCoreIO(p: Parameters) extends HiveCpuIO(p) {
   val dmaRd = Vec(HiveDsa.dmaPorts, new HiveBurstRdStream(p.hive.addrBits, HiveDsa.dmaDataBits))
   val dmaWr = Vec(HiveDsa.dmaPorts, new HiveBurstWrStream(p.hive.addrBits, HiveDsa.dmaDataBits))
 
-  val sched = new HiveSchedMem
+  val memAxi = new HiveMemAxi
 }

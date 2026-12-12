@@ -43,15 +43,13 @@
     `define INIT_RANDOM_PROLOG_
   `endif // RANDOMIZE
 `endif // not def INIT_RANDOM_PROLOG_
-module Queen_Queue8_Bool(	// src/main/scala/chisel3/util/Queue.scala:60:7
-  input        clock,	// src/main/scala/chisel3/util/Queue.scala:60:7
-               reset,	// src/main/scala/chisel3/util/Queue.scala:60:7
-               io_enq_valid,	// src/main/scala/chisel3/util/Queue.scala:72:14
-               io_enq_bits,	// src/main/scala/chisel3/util/Queue.scala:72:14
-               io_deq_ready,	// src/main/scala/chisel3/util/Queue.scala:72:14
-  output       io_deq_valid,	// src/main/scala/chisel3/util/Queue.scala:72:14
-               io_deq_bits,	// src/main/scala/chisel3/util/Queue.scala:72:14
-  output [3:0] io_count	// src/main/scala/chisel3/util/Queue.scala:72:14
+module Queen_Queue8_UInt1(	// src/main/scala/chisel3/util/Queue.scala:60:7
+  input  clock,	// src/main/scala/chisel3/util/Queue.scala:60:7
+         reset,	// src/main/scala/chisel3/util/Queue.scala:60:7
+         io_enq_valid,	// src/main/scala/chisel3/util/Queue.scala:72:14
+         io_enq_bits,	// src/main/scala/chisel3/util/Queue.scala:72:14
+         io_deq_ready,	// src/main/scala/chisel3/util/Queue.scala:72:14
+  output io_deq_bits	// src/main/scala/chisel3/util/Queue.scala:72:14
 );
 
   wire       io_enq_ready;	// src/main/scala/chisel3/util/Queue.scala:103:19
@@ -59,10 +57,8 @@ module Queen_Queue8_Bool(	// src/main/scala/chisel3/util/Queue.scala:60:7
   reg  [2:0] deq_ptr_value;	// src/main/scala/chisel3/util/Counter.scala:61:40
   reg        maybe_full;	// src/main/scala/chisel3/util/Queue.scala:76:27
   wire       ptr_match = enq_ptr_value == deq_ptr_value;	// src/main/scala/chisel3/util/Counter.scala:61:40, src/main/scala/chisel3/util/Queue.scala:77:33
-  wire       empty = ptr_match & ~maybe_full;	// src/main/scala/chisel3/util/Queue.scala:76:27, :77:33, :78:{25,28}
-  wire       full = ptr_match & maybe_full;	// src/main/scala/chisel3/util/Queue.scala:76:27, :77:33, :79:24
   wire       do_enq = io_enq_ready & io_enq_valid;	// src/main/scala/chisel3/util/Queue.scala:103:19, src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
-  assign io_enq_ready = ~full;	// src/main/scala/chisel3/util/Queue.scala:79:24, :103:19
+  assign io_enq_ready = ~(ptr_match & maybe_full);	// src/main/scala/chisel3/util/Queue.scala:76:27, :77:33, :79:24, :103:19
   always @(posedge clock) begin	// src/main/scala/chisel3/util/Queue.scala:60:7
     if (reset) begin	// src/main/scala/chisel3/util/Queue.scala:60:7
       enq_ptr_value <= 3'h0;	// src/main/scala/chisel3/util/Counter.scala:61:40
@@ -70,7 +66,8 @@ module Queen_Queue8_Bool(	// src/main/scala/chisel3/util/Queue.scala:60:7
       maybe_full <= 1'h0;	// src/main/scala/chisel3/util/Queue.scala:60:7, :76:27
     end
     else begin	// src/main/scala/chisel3/util/Queue.scala:60:7
-      automatic logic do_deq = io_deq_ready & ~empty;	// src/main/scala/chisel3/util/Queue.scala:78:25, :102:19, src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
+      automatic logic do_deq;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
+      do_deq = io_deq_ready & ~(ptr_match & ~maybe_full);	// src/main/scala/chisel3/util/Queue.scala:76:27, :77:33, :78:{25,28}, :102:19, src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
       if (do_enq)	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
         enq_ptr_value <= enq_ptr_value + 3'h1;	// src/main/scala/chisel3/util/Counter.scala:61:40, :77:24
       if (do_deq)	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
@@ -109,7 +106,5 @@ module Queen_Queue8_Bool(	// src/main/scala/chisel3/util/Queue.scala:60:7
     .W0_clk  (clock),
     .W0_data (io_enq_bits)
   );	// src/main/scala/chisel3/util/Queue.scala:73:91
-  assign io_deq_valid = ~empty;	// src/main/scala/chisel3/util/Queue.scala:60:7, :78:25, :102:19
-  assign io_count = {full, enq_ptr_value - deq_ptr_value};	// src/main/scala/chisel3/util/Counter.scala:61:40, src/main/scala/chisel3/util/Queue.scala:60:7, :79:24, :126:32, :129:62
 endmodule
 

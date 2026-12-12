@@ -44,537 +44,878 @@
   `endif // RANDOMIZE
 `endif // not def INIT_RANDOM_PROLOG_
 module Queen_QueenTop(	// src/queen/scala/main/QueenTop.scala:12:7
-  input         clock,	// src/queen/scala/main/QueenTop.scala:12:7
-                reset,	// src/queen/scala/main/QueenTop.scala:12:7
-  output        io_inst_0_ready,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_inst_0_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_inst_0_bits_pc,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_inst_0_bits_inst,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_inst_1_ready,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_inst_1_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_inst_1_bits_pc,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_inst_1_bits_inst,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_inst_2_ready,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_inst_2_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_inst_2_bits_pc,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_inst_2_bits_inst,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_inst_3_ready,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_inst_3_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_inst_3_bits_pc,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_inst_3_bits_inst,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_regRead_0_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_regRead_0_bits,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_regRead_1_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_regRead_1_bits,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_regRead_2_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_regRead_2_bits,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_regRead_3_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_regRead_3_bits,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_regRead_4_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_regRead_4_bits,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_regRead_5_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_regRead_5_bits,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_regRead_6_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_regRead_6_bits,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_regRead_7_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_regRead_7_bits,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_trap_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [31:0] io_trap_bits_pc,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_trap_bits_inst,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [7:0]  io_trap_bits_cause,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_asyncRd_ready,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_asyncRd_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [4:0]  io_asyncRd_bits_addr,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [31:0] io_asyncRd_bits_data,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_gemm_ready,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_gemm_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemm_bits_0_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [1:0]  io_gemm_bits_0_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [9:0]  io_gemm_bits_0_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemm_bits_0_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [31:0] io_gemm_bits_0_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemm_bits_0_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemm_bits_0_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_gemm_bits_1_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [1:0]  io_gemm_bits_1_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [9:0]  io_gemm_bits_1_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemm_bits_1_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [31:0] io_gemm_bits_1_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemm_bits_1_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemm_bits_1_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_gemm_bits_2_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [1:0]  io_gemm_bits_2_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [9:0]  io_gemm_bits_2_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemm_bits_2_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [31:0] io_gemm_bits_2_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemm_bits_2_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemm_bits_2_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_gemm_bits_3_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [1:0]  io_gemm_bits_3_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [9:0]  io_gemm_bits_3_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemm_bits_3_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [31:0] io_gemm_bits_3_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemm_bits_3_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemm_bits_3_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_dma_ready,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_dma_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dma_bits_0_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [1:0]  io_dma_bits_0_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [9:0]  io_dma_bits_0_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dma_bits_0_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [31:0] io_dma_bits_0_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dma_bits_0_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dma_bits_0_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_dma_bits_1_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [1:0]  io_dma_bits_1_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [9:0]  io_dma_bits_1_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dma_bits_1_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [31:0] io_dma_bits_1_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dma_bits_1_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dma_bits_1_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_dma_bits_2_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [1:0]  io_dma_bits_2_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [9:0]  io_dma_bits_2_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dma_bits_2_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [31:0] io_dma_bits_2_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dma_bits_2_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dma_bits_2_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_dma_bits_3_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [1:0]  io_dma_bits_3_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [9:0]  io_dma_bits_3_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dma_bits_3_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [31:0] io_dma_bits_3_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dma_bits_3_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dma_bits_3_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_gemmResp_ready,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_gemmResp_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_gemmResp_bits_data,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_gemmResp_bits_err,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_dmaResp_ready,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_dmaResp_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_dmaResp_bits_data,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_dmaResp_bits_err,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemmCompletion_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_gemmCompletion_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemmCompletion_bits_hwTag,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_gemmCompletion_bits_error,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [7:0]  io_gemmCompletion_bits_code,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_gemmCompletion_bits_hwSignal_enable,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemmCompletion_bits_hwSignal_isTimeline,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [4:0]  io_gemmCompletion_bits_hwSignal_group,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_gemmCompletion_bits_hwSignal_mask,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [2:0]  io_gemmCompletion_bits_hwSignal_timeline,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_dmaCompletion_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_dmaCompletion_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dmaCompletion_bits_hwTag,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_dmaCompletion_bits_error,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [7:0]  io_dmaCompletion_bits_code,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_dmaCompletion_bits_hwSignal_enable,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dmaCompletion_bits_hwSignal_isTimeline,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [4:0]  io_dmaCompletion_bits_hwSignal_group,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_dmaCompletion_bits_hwSignal_mask,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [2:0]  io_dmaCompletion_bits_hwSignal_timeline,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_vpuCompletion_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_vpuCompletion_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_vpuCompletion_bits_hwTag,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_vpuCompletion_bits_error,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [7:0]  io_vpuCompletion_bits_code,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_vpuCompletion_bits_hwSignal_enable,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_vpuCompletion_bits_hwSignal_isTimeline,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [4:0]  io_vpuCompletion_bits_hwSignal_group,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_vpuCompletion_bits_hwSignal_mask,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [2:0]  io_vpuCompletion_bits_hwSignal_timeline,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_gemmWrErr_0,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemmWrErr_1,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemmWrErr_2,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemmWrErr_3,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dmaWrErr_0,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dmaWrErr_1,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dmaWrErr_2,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dmaWrErr_3,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemmDeviceIdle,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dmaDeviceIdle,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_gemmTrace_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [31:0] io_gemmTrace_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemmTrace_bits_hwTag,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_dmaTrace_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [31:0] io_dmaTrace_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_dmaTrace_bits_hwTag,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_schedTrace_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [31:0] io_schedTrace_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_schedTrace_bits_hwTag,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_memReq_ready,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_memReq_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [1:0]  io_memReq_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [31:0] io_memReq_bits_address,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_memReq_bits_operand,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_memResp_ready,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_memResp_valid,	// src/queen/scala/main/QueenTop.scala:13:16
-  input  [31:0] io_memResp_bits_data,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_memResp_bits_error,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_flushReq,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_flushAck,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_gemmFlushReq,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_gemmFlushAck,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_dmaFlushReq,	// src/queen/scala/main/QueenTop.scala:13:16
-  input         io_dmaFlushAck,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_idle,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [31:0] io_events_0,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_1,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_2,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_3,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_4,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_5,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_6,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_7,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_8,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_9,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_10,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_11,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_12,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_13,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_14,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_15,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_16,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_17,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_18,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_19,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_20,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_21,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_22,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_23,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_24,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_25,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_26,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_27,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_28,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_29,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_30,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_events_31,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_timelines_0,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_timelines_1,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_timelines_2,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_timelines_3,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_timelines_4,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_timelines_5,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_timelines_6,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_timelines_7,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_faultValid,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [2:0]  io_faultKind,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [1:0]  io_faultEndpoint,	// src/queen/scala/main/QueenTop.scala:13:16
-  output [7:0]  io_faultCode,	// src/queen/scala/main/QueenTop.scala:13:16
-  output        io_faultIrq,	// src/queen/scala/main/QueenTop.scala:13:16
-                io_irq	// src/queen/scala/main/QueenTop.scala:13:16
+  input          clock,	// src/queen/scala/main/QueenTop.scala:12:7
+                 reset,	// src/queen/scala/main/QueenTop.scala:12:7
+  output         io_inst_0_ready,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_inst_0_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_inst_0_bits_pc,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_inst_0_bits_inst,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_inst_1_ready,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_inst_1_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_inst_1_bits_pc,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_inst_1_bits_inst,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_inst_2_ready,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_inst_2_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_inst_2_bits_pc,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_inst_2_bits_inst,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_inst_3_ready,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_inst_3_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_inst_3_bits_pc,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_inst_3_bits_inst,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_regRead_0_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_regRead_0_bits,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_regRead_1_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_regRead_1_bits,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_regRead_2_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_regRead_2_bits,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_regRead_3_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_regRead_3_bits,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_regRead_4_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_regRead_4_bits,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_regRead_5_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_regRead_5_bits,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_regRead_6_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_regRead_6_bits,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_regRead_7_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_regRead_7_bits,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_trap_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_trap_bits_pc,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_trap_bits_inst,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [7:0]   io_trap_bits_cause,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_asyncRd_ready,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_asyncRd_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [4:0]   io_asyncRd_bits_addr,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_asyncRd_bits_data,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_gemm_ready,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_gemm_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemm_bits_0_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [1:0]   io_gemm_bits_0_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [9:0]   io_gemm_bits_0_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemm_bits_0_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_gemm_bits_0_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemm_bits_0_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemm_bits_0_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_gemm_bits_1_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [1:0]   io_gemm_bits_1_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [9:0]   io_gemm_bits_1_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemm_bits_1_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_gemm_bits_1_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemm_bits_1_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemm_bits_1_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_gemm_bits_2_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [1:0]   io_gemm_bits_2_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [9:0]   io_gemm_bits_2_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemm_bits_2_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_gemm_bits_2_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemm_bits_2_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemm_bits_2_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_gemm_bits_3_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [1:0]   io_gemm_bits_3_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [9:0]   io_gemm_bits_3_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemm_bits_3_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_gemm_bits_3_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemm_bits_3_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemm_bits_3_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_dma_ready,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_dma_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dma_bits_0_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [1:0]   io_dma_bits_0_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [9:0]   io_dma_bits_0_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dma_bits_0_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_dma_bits_0_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dma_bits_0_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dma_bits_0_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_dma_bits_1_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [1:0]   io_dma_bits_1_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [9:0]   io_dma_bits_1_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dma_bits_1_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_dma_bits_1_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dma_bits_1_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dma_bits_1_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_dma_bits_2_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [1:0]   io_dma_bits_2_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [9:0]   io_dma_bits_2_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dma_bits_2_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_dma_bits_2_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dma_bits_2_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dma_bits_2_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_dma_bits_3_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [1:0]   io_dma_bits_3_bits_op,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [9:0]   io_dma_bits_3_bits_reg0Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dma_bits_3_bits_reg1Addr,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_dma_bits_3_bits_data0,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dma_bits_3_bits_data1,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dma_bits_3_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_gemmResp_ready,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_gemmResp_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_gemmResp_bits_data,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_gemmResp_bits_err,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_dmaResp_ready,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_dmaResp_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_dmaResp_bits_data,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_dmaResp_bits_err,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemmCompletion_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_gemmCompletion_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemmCompletion_bits_hwTag,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_gemmCompletion_bits_error,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [7:0]   io_gemmCompletion_bits_code,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_gemmCompletion_bits_hwSignal_enable,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemmCompletion_bits_hwSignal_isTimeline,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [4:0]   io_gemmCompletion_bits_hwSignal_group,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_gemmCompletion_bits_hwSignal_mask,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [2:0]   io_gemmCompletion_bits_hwSignal_timeline,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_dmaCompletion_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_dmaCompletion_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dmaCompletion_bits_hwTag,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_dmaCompletion_bits_error,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [7:0]   io_dmaCompletion_bits_code,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_dmaCompletion_bits_hwSignal_enable,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dmaCompletion_bits_hwSignal_isTimeline,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [4:0]   io_dmaCompletion_bits_hwSignal_group,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_dmaCompletion_bits_hwSignal_mask,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [2:0]   io_dmaCompletion_bits_hwSignal_timeline,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_vpuCompletion_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_vpuCompletion_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_vpuCompletion_bits_hwTag,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_vpuCompletion_bits_error,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [7:0]   io_vpuCompletion_bits_code,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_vpuCompletion_bits_hwSignal_enable,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_vpuCompletion_bits_hwSignal_isTimeline,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [4:0]   io_vpuCompletion_bits_hwSignal_group,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_vpuCompletion_bits_hwSignal_mask,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [2:0]   io_vpuCompletion_bits_hwSignal_timeline,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_gemmWrErr_0,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemmWrErr_1,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemmWrErr_2,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemmWrErr_3,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dmaWrErr_0,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dmaWrErr_1,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dmaWrErr_2,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dmaWrErr_3,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemmDeviceIdle,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dmaDeviceIdle,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_gemmTrace_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_gemmTrace_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemmTrace_bits_hwTag,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_dmaTrace_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_dmaTrace_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_dmaTrace_bits_hwTag,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_schedTrace_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_schedTrace_bits_swTag,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_schedTrace_bits_hwTag,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_memAxi_aw_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_memAxi_aw_ready,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_memAxi_aw_payload_addr,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [3:0]   io_memAxi_aw_payload_id,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [7:0]   io_memAxi_aw_payload_len,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [2:0]   io_memAxi_aw_payload_size,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [1:0]   io_memAxi_aw_payload_burst,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_memAxi_w_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_memAxi_w_ready,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [255:0] io_memAxi_w_payload_data,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_memAxi_w_payload_strb,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_memAxi_w_payload_last,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_memAxi_b_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_memAxi_b_ready,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [3:0]   io_memAxi_b_payload_id,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [1:0]   io_memAxi_b_payload_resp,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_memAxi_ar_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_memAxi_ar_ready,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_memAxi_ar_payload_addr,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [3:0]   io_memAxi_ar_payload_id,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [7:0]   io_memAxi_ar_payload_len,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [2:0]   io_memAxi_ar_payload_size,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [1:0]   io_memAxi_ar_payload_burst,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_memAxi_r_valid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_memAxi_r_ready,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [255:0] io_memAxi_r_payload_data,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [3:0]   io_memAxi_r_payload_id,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [1:0]   io_memAxi_r_payload_resp,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_memAxi_r_payload_last,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_eventApb_PADDR,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_eventApb_PSEL,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_eventApb_PENABLE,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_eventApb_PREADY,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_eventApb_PWRITE,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [3:0]   io_eventApb_PSTRB,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [2:0]   io_eventApb_PPROT,	// src/queen/scala/main/QueenTop.scala:13:16
+  input  [31:0]  io_eventApb_PWDATA,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_eventApb_PRDATA,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_eventApb_PSLVERR,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_flushReq,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_flushAck,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_gemmFlushReq,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_gemmFlushAck,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_dmaFlushReq,	// src/queen/scala/main/QueenTop.scala:13:16
+  input          io_dmaFlushAck,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_idle,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [31:0]  io_events_0,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_1,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_2,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_3,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_4,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_5,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_6,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_7,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_8,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_9,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_10,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_11,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_12,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_13,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_14,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_15,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_16,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_17,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_18,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_19,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_20,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_21,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_22,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_23,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_24,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_25,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_26,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_27,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_28,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_29,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_30,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_events_31,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_timelines_0,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_timelines_1,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_timelines_2,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_timelines_3,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_timelines_4,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_timelines_5,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_timelines_6,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_timelines_7,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_faultValid,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [2:0]   io_faultKind,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [1:0]   io_faultEndpoint,	// src/queen/scala/main/QueenTop.scala:13:16
+  output [7:0]   io_faultCode,	// src/queen/scala/main/QueenTop.scala:13:16
+  output         io_faultIrq,	// src/queen/scala/main/QueenTop.scala:13:16
+                 io_irq	// src/queen/scala/main/QueenTop.scala:13:16
 );
 
-  wire        _flush_io_flushing;	// src/queen/scala/main/QueenTop.scala:60:31
-  wire        _flush_io_start;	// src/queen/scala/main/QueenTop.scala:60:31
-  wire        _flush_io_clearState;	// src/queen/scala/main/QueenTop.scala:60:31
-  wire        _flush_io_idle;	// src/queen/scala/main/QueenTop.scala:60:31
-  wire        _mem_io_req_ready;	// src/queen/scala/main/QueenTop.scala:59:29
-  wire        _mem_io_rdData_valid;	// src/queen/scala/main/QueenTop.scala:59:29
-  wire [31:0] _mem_io_rdData_bits;	// src/queen/scala/main/QueenTop.scala:59:29
-  wire        _mem_io_err;	// src/queen/scala/main/QueenTop.scala:59:29
-  wire [3:0]  _mem_io_used;	// src/queen/scala/main/QueenTop.scala:59:29
-  wire        _mem_io_idle;	// src/queen/scala/main/QueenTop.scala:59:29
-  wire [4:0]  _qrd_io_used;	// src/queen/scala/main/QueenTop.scala:58:29
-  wire        _qrd_io_rdError_valid;	// src/queen/scala/main/QueenTop.scala:58:29
-  wire [1:0]  _qrd_io_rdError_bits;	// src/queen/scala/main/QueenTop.scala:58:29
-  wire        _qrd_io_idle;	// src/queen/scala/main/QueenTop.scala:58:29
-  wire [31:0] _sync_io_events_0;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_1;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_2;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_3;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_4;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_5;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_6;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_7;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_8;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_9;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_10;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_11;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_12;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_13;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_14;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_15;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_16;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_17;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_18;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_19;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_20;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_21;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_22;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_23;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_24;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_25;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_26;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_27;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_28;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_29;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_30;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_events_31;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_timelines_0;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_timelines_1;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_timelines_2;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_timelines_3;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_timelines_4;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_timelines_5;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_timelines_6;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [31:0] _sync_io_timelines_7;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire        _sync_io_rollback;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire [2:0]  _sync_io_rollbackId;	// src/queen/scala/main/QueenTop.scala:57:30
-  wire        _schedCtrl_io_in_ready;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_sw_valid;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_sw_isTimeline;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire [4:0]  _schedCtrl_io_sw_index;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_sw_clr;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_sw_assign;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire [31:0] _schedCtrl_io_sw_data;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_resp_valid;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire [31:0] _schedCtrl_io_resp_bits_data;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_resp_bits_err;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_wrErr_0;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_wrErr_1;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_wrErr_2;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_wrErr_3;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_faultClear;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_flushTrig;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_memReq_valid;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire [1:0]  _schedCtrl_io_memReq_bits_op;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire [31:0] _schedCtrl_io_memReq_bits_address;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire [31:0] _schedCtrl_io_memReq_bits_operand;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_addrErr;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_timeout;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _schedCtrl_io_idle;	// src/queen/scala/main/QueenTop.scala:56:35
-  wire        _dmaAdapter_io_in_ready;	// src/queen/scala/main/QueenTop.scala:55:36
-  wire        _dmaAdapter_io_idle;	// src/queen/scala/main/QueenTop.scala:55:36
-  wire        _gemmAdapter_io_in_ready;	// src/queen/scala/main/QueenTop.scala:54:37
-  wire        _gemmAdapter_io_idle;	// src/queen/scala/main/QueenTop.scala:54:37
-  wire        _dmaCtrl_io_in_ready;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire        _dmaCtrl_io_out_valid;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire        _dmaCtrl_io_out_bits_0_valid;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire [31:0] _dmaCtrl_io_out_bits_0_bits_inst;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire [31:0] _dmaCtrl_io_out_bits_0_bits_rs1;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire [31:0] _dmaCtrl_io_out_bits_0_bits_rs2;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire        _dmaCtrl_io_out_bits_1_valid;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire [31:0] _dmaCtrl_io_out_bits_1_bits_inst;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire [31:0] _dmaCtrl_io_out_bits_1_bits_rs1;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire [31:0] _dmaCtrl_io_out_bits_1_bits_rs2;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire        _dmaCtrl_io_out_bits_2_valid;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire [31:0] _dmaCtrl_io_out_bits_2_bits_inst;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire [31:0] _dmaCtrl_io_out_bits_2_bits_rs1;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire [31:0] _dmaCtrl_io_out_bits_2_bits_rs2;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire        _dmaCtrl_io_out_bits_3_valid;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire [31:0] _dmaCtrl_io_out_bits_3_bits_inst;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire [31:0] _dmaCtrl_io_out_bits_3_bits_rs1;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire [31:0] _dmaCtrl_io_out_bits_3_bits_rs2;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire        _dmaCtrl_io_idle;	// src/queen/scala/main/QueenTop.scala:53:33
-  wire        _gemmCtrl_io_in_ready;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire        _gemmCtrl_io_out_valid;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire        _gemmCtrl_io_out_bits_0_valid;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire [31:0] _gemmCtrl_io_out_bits_0_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire [31:0] _gemmCtrl_io_out_bits_0_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire [31:0] _gemmCtrl_io_out_bits_0_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire        _gemmCtrl_io_out_bits_1_valid;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire [31:0] _gemmCtrl_io_out_bits_1_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire [31:0] _gemmCtrl_io_out_bits_1_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire [31:0] _gemmCtrl_io_out_bits_1_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire        _gemmCtrl_io_out_bits_2_valid;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire [31:0] _gemmCtrl_io_out_bits_2_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire [31:0] _gemmCtrl_io_out_bits_2_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire [31:0] _gemmCtrl_io_out_bits_2_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire        _gemmCtrl_io_out_bits_3_valid;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire [31:0] _gemmCtrl_io_out_bits_3_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire [31:0] _gemmCtrl_io_out_bits_3_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire [31:0] _gemmCtrl_io_out_bits_3_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire        _gemmCtrl_io_idle;	// src/queen/scala/main/QueenTop.scala:52:34
-  wire        _decoder_io_inst_0_ready;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_inst_1_ready;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_inst_2_ready;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_inst_3_ready;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_gemm_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_gemm_bits_0_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_gemm_bits_0_bits_inst;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_gemm_bits_0_bits_rs1;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_gemm_bits_0_bits_rs2;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_gemm_bits_1_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_gemm_bits_1_bits_inst;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_gemm_bits_1_bits_rs1;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_gemm_bits_1_bits_rs2;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_gemm_bits_2_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_gemm_bits_2_bits_inst;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_gemm_bits_2_bits_rs1;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_gemm_bits_2_bits_rs2;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_gemm_bits_3_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_gemm_bits_3_bits_inst;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_gemm_bits_3_bits_rs1;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_gemm_bits_3_bits_rs2;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_dma_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_dma_bits_0_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_dma_bits_0_bits_inst;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_dma_bits_0_bits_rs1;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_dma_bits_0_bits_rs2;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_dma_bits_1_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_dma_bits_1_bits_inst;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_dma_bits_1_bits_rs1;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_dma_bits_1_bits_rs2;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_dma_bits_2_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_dma_bits_2_bits_inst;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_dma_bits_2_bits_rs1;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_dma_bits_2_bits_rs2;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_dma_bits_3_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_dma_bits_3_bits_inst;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_dma_bits_3_bits_rs1;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_dma_bits_3_bits_rs2;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_scheduler_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_scheduler_bits_0_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_scheduler_bits_0_bits_inst;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_scheduler_bits_0_bits_rs1;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_scheduler_bits_0_bits_rs2;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_scheduler_bits_1_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_scheduler_bits_1_bits_inst;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_scheduler_bits_1_bits_rs1;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_scheduler_bits_1_bits_rs2;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_scheduler_bits_2_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_scheduler_bits_2_bits_inst;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_scheduler_bits_2_bits_rs1;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_scheduler_bits_2_bits_rs2;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_scheduler_bits_3_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_scheduler_bits_3_bits_inst;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_scheduler_bits_3_bits_rs1;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [31:0] _decoder_io_scheduler_bits_3_bits_rs2;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_qrdAlloc_0_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [4:0]  _decoder_io_qrdAlloc_0_bits_rdIndex;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [1:0]  _decoder_io_qrdAlloc_0_bits_source;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_qrdAlloc_0_bits_dummy;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_qrdAlloc_1_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [4:0]  _decoder_io_qrdAlloc_1_bits_rdIndex;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [1:0]  _decoder_io_qrdAlloc_1_bits_source;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_qrdAlloc_1_bits_dummy;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_qrdAlloc_2_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [4:0]  _decoder_io_qrdAlloc_2_bits_rdIndex;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [1:0]  _decoder_io_qrdAlloc_2_bits_source;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_qrdAlloc_2_bits_dummy;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_qrdAlloc_3_valid;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [4:0]  _decoder_io_qrdAlloc_3_bits_rdIndex;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire [1:0]  _decoder_io_qrdAlloc_3_bits_source;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_qrdAlloc_3_bits_dummy;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        _decoder_io_idle;	// src/queen/scala/main/QueenTop.scala:51:33
-  wire        dispatchIdle =
-    _decoder_io_idle & _gemmCtrl_io_idle & _gemmAdapter_io_idle & _dmaCtrl_io_idle
-    & _dmaAdapter_io_idle;	// src/queen/scala/main/QueenTop.scala:51:33, :52:34, :53:33, :54:37, :55:36, :107:48, :108:{26,49,68}
-  wire        _flush_io_drained_T = dispatchIdle & _schedCtrl_io_idle;	// src/queen/scala/main/QueenTop.scala:56:35, :107:48, :108:{26,49,68}, :110:29
-  wire        gemmCompValid = io_gemmCompletion_valid & ~_flush_io_flushing;	// src/queen/scala/main/QueenTop.scala:60:31, :126:{57,60}
-  wire        dmaCompValid = io_dmaCompletion_valid & ~_flush_io_flushing;	// src/queen/scala/main/QueenTop.scala:60:31, :126:60, :127:55
-  wire        vpuCompValid = io_vpuCompletion_valid & ~_flush_io_flushing;	// src/queen/scala/main/QueenTop.scala:60:31, :126:60, :128:55
-  reg         faultValid;	// src/queen/scala/main/QueenTop.scala:142:37
-  reg  [2:0]  faultKind;	// src/queen/scala/main/QueenTop.scala:143:36
-  reg  [1:0]  faultEndpoint;	// src/queen/scala/main/QueenTop.scala:144:40
-  reg  [7:0]  faultCode;	// src/queen/scala/main/QueenTop.scala:145:36
+  wire         _pollOwner_io_deq_bits;	// src/queen/scala/main/QueenTop.scala:133:35
+  wire         _pollArb_io_in_0_ready;	// src/queen/scala/main/QueenTop.scala:129:33
+  wire         _pollArb_io_in_1_ready;	// src/queen/scala/main/QueenTop.scala:129:33
+  wire         _pollArb_io_out_valid;	// src/queen/scala/main/QueenTop.scala:129:33
+  wire [2:0]   _pollArb_io_out_bits_op;	// src/queen/scala/main/QueenTop.scala:129:33
+  wire [31:0]  _pollArb_io_out_bits_address;	// src/queen/scala/main/QueenTop.scala:129:33
+  wire [31:0]  _pollArb_io_out_bits_operand;	// src/queen/scala/main/QueenTop.scala:129:33
+  wire         _pollArb_io_chosen;	// src/queen/scala/main/QueenTop.scala:129:33
+  wire         _flush_io_flushing;	// src/queen/scala/main/QueenTop.scala:67:31
+  wire         _flush_io_start;	// src/queen/scala/main/QueenTop.scala:67:31
+  wire         _flush_io_clearState;	// src/queen/scala/main/QueenTop.scala:67:31
+  wire         _flush_io_idle;	// src/queen/scala/main/QueenTop.scala:67:31
+  wire         _arb_io_masters_0_aw_ready;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_0_w_ready;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_0_b_valid;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire [3:0]   _arb_io_masters_0_b_payload_id;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire [1:0]   _arb_io_masters_0_b_payload_resp;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_0_ar_ready;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_0_r_valid;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire [255:0] _arb_io_masters_0_r_payload_data;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire [3:0]   _arb_io_masters_0_r_payload_id;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire [1:0]   _arb_io_masters_0_r_payload_resp;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_1_aw_ready;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_1_w_ready;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_1_b_valid;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire [1:0]   _arb_io_masters_1_b_payload_resp;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_1_ar_ready;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_1_r_valid;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire [255:0] _arb_io_masters_1_r_payload_data;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire [1:0]   _arb_io_masters_1_r_payload_resp;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_1_r_payload_last;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_2_aw_ready;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_2_w_ready;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_2_b_valid;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire [1:0]   _arb_io_masters_2_b_payload_resp;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_2_ar_ready;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_2_r_valid;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire [255:0] _arb_io_masters_2_r_payload_data;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire [1:0]   _arb_io_masters_2_r_payload_resp;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _arb_io_masters_2_r_payload_last;	// src/queen/scala/main/QueenTop.scala:66:29
+  wire         _mem_io_req_ready;	// src/queen/scala/main/QueenTop.scala:65:29
+  wire         _mem_io_axi_aw_valid;	// src/queen/scala/main/QueenTop.scala:65:29
+  wire [31:0]  _mem_io_axi_aw_payload_addr;	// src/queen/scala/main/QueenTop.scala:65:29
+  wire         _mem_io_axi_w_valid;	// src/queen/scala/main/QueenTop.scala:65:29
+  wire [255:0] _mem_io_axi_w_payload_data;	// src/queen/scala/main/QueenTop.scala:65:29
+  wire [31:0]  _mem_io_axi_w_payload_strb;	// src/queen/scala/main/QueenTop.scala:65:29
+  wire         _mem_io_axi_ar_valid;	// src/queen/scala/main/QueenTop.scala:65:29
+  wire [31:0]  _mem_io_axi_ar_payload_addr;	// src/queen/scala/main/QueenTop.scala:65:29
+  wire         _mem_io_rdData_valid;	// src/queen/scala/main/QueenTop.scala:65:29
+  wire [31:0]  _mem_io_rdData_bits;	// src/queen/scala/main/QueenTop.scala:65:29
+  wire         _mem_io_err;	// src/queen/scala/main/QueenTop.scala:65:29
+  wire [3:0]   _mem_io_used;	// src/queen/scala/main/QueenTop.scala:65:29
+  wire         _mem_io_retire;	// src/queen/scala/main/QueenTop.scala:65:29
+  wire         _mem_io_idle;	// src/queen/scala/main/QueenTop.scala:65:29
+  wire [4:0]   _qrd_io_used;	// src/queen/scala/main/QueenTop.scala:64:29
+  wire         _qrd_io_rdError_valid;	// src/queen/scala/main/QueenTop.scala:64:29
+  wire [1:0]   _qrd_io_rdError_bits;	// src/queen/scala/main/QueenTop.scala:64:29
+  wire         _qrd_io_idle;	// src/queen/scala/main/QueenTop.scala:64:29
+  wire         _eventSlave_io_set_valid;	// src/queen/scala/main/QueenTop.scala:63:36
+  wire [4:0]   _eventSlave_io_set_bits_group;	// src/queen/scala/main/QueenTop.scala:63:36
+  wire [31:0]  _eventSlave_io_set_bits_mask;	// src/queen/scala/main/QueenTop.scala:63:36
+  wire [31:0]  _sync_io_events_0;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_1;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_2;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_3;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_4;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_5;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_6;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_7;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_8;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_9;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_10;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_11;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_12;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_13;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_14;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_15;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_16;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_17;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_18;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_19;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_20;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_21;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_22;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_23;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_24;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_25;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_26;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_27;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_28;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_29;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_30;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_events_31;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_timelines_0;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_timelines_1;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_timelines_2;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_timelines_3;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_timelines_4;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_timelines_5;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_timelines_6;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [31:0]  _sync_io_timelines_7;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire         _sync_io_timelineErr;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire [2:0]   _sync_io_timelineErrId;	// src/queen/scala/main/QueenTop.scala:62:30
+  wire         _schedCtrl_io_in_ready;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _schedCtrl_io_sw_valid;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _schedCtrl_io_sw_isTimeline;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire [4:0]   _schedCtrl_io_sw_index;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _schedCtrl_io_sw_clr;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _schedCtrl_io_sw_assign;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire [31:0]  _schedCtrl_io_sw_data;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _schedCtrl_io_resp_valid;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire [31:0]  _schedCtrl_io_resp_bits_data;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _schedCtrl_io_resp_bits_err;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _schedCtrl_io_wrErr_0;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _schedCtrl_io_wrErr_1;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _schedCtrl_io_wrErr_2;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _schedCtrl_io_wrErr_3;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _schedCtrl_io_faultClear;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _schedCtrl_io_flushTrig;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _schedCtrl_io_idle;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire [31:0]  _schedCtrl_io_qBase_0;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire [31:0]  _schedCtrl_io_qBase_1;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire [5:0]   _schedCtrl_io_qCap_0;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire [5:0]   _schedCtrl_io_qCap_1;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire [7:0]   _schedCtrl_io_qPackTimeout;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire [31:0]  _schedCtrl_io_pollInterval_0;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire [31:0]  _schedCtrl_io_pollInterval_1;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire [31:0]  _schedCtrl_io_pollTimeout_0;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire [31:0]  _schedCtrl_io_pollTimeout_1;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _schedCtrl_io_loopAbort_0;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _schedCtrl_io_loopAbort_1;	// src/queen/scala/main/QueenTop.scala:61:35
+  wire         _dmaAdapter_io_in_ready;	// src/queen/scala/main/QueenTop.scala:60:36
+  wire         _dmaAdapter_io_idle;	// src/queen/scala/main/QueenTop.scala:60:36
+  wire         _gemmAdapter_io_in_ready;	// src/queen/scala/main/QueenTop.scala:59:37
+  wire         _gemmAdapter_io_idle;	// src/queen/scala/main/QueenTop.scala:59:37
+  wire         _dmaCtrl_io_in_ready;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire         _dmaCtrl_io_out_valid;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire         _dmaCtrl_io_out_bits_0_valid;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire [31:0]  _dmaCtrl_io_out_bits_0_bits_inst;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire [31:0]  _dmaCtrl_io_out_bits_0_bits_rs1;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire [31:0]  _dmaCtrl_io_out_bits_0_bits_rs2;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire         _dmaCtrl_io_out_bits_1_valid;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire [31:0]  _dmaCtrl_io_out_bits_1_bits_inst;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire [31:0]  _dmaCtrl_io_out_bits_1_bits_rs1;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire [31:0]  _dmaCtrl_io_out_bits_1_bits_rs2;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire         _dmaCtrl_io_out_bits_2_valid;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire [31:0]  _dmaCtrl_io_out_bits_2_bits_inst;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire [31:0]  _dmaCtrl_io_out_bits_2_bits_rs1;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire [31:0]  _dmaCtrl_io_out_bits_2_bits_rs2;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire         _dmaCtrl_io_out_bits_3_valid;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire [31:0]  _dmaCtrl_io_out_bits_3_bits_inst;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire [31:0]  _dmaCtrl_io_out_bits_3_bits_rs1;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire [31:0]  _dmaCtrl_io_out_bits_3_bits_rs2;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire         _dmaCtrl_io_idle;	// src/queen/scala/main/QueenTop.scala:58:33
+  wire         _gemmCtrl_io_in_ready;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire         _gemmCtrl_io_out_valid;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire         _gemmCtrl_io_out_bits_0_valid;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire [31:0]  _gemmCtrl_io_out_bits_0_bits_inst;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire [31:0]  _gemmCtrl_io_out_bits_0_bits_rs1;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire [31:0]  _gemmCtrl_io_out_bits_0_bits_rs2;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire         _gemmCtrl_io_out_bits_1_valid;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire [31:0]  _gemmCtrl_io_out_bits_1_bits_inst;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire [31:0]  _gemmCtrl_io_out_bits_1_bits_rs1;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire [31:0]  _gemmCtrl_io_out_bits_1_bits_rs2;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire         _gemmCtrl_io_out_bits_2_valid;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire [31:0]  _gemmCtrl_io_out_bits_2_bits_inst;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire [31:0]  _gemmCtrl_io_out_bits_2_bits_rs1;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire [31:0]  _gemmCtrl_io_out_bits_2_bits_rs2;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire         _gemmCtrl_io_out_bits_3_valid;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire [31:0]  _gemmCtrl_io_out_bits_3_bits_inst;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire [31:0]  _gemmCtrl_io_out_bits_3_bits_rs1;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire [31:0]  _gemmCtrl_io_out_bits_3_bits_rs2;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire         _gemmCtrl_io_idle;	// src/queen/scala/main/QueenTop.scala:57:34
+  wire         _dmaSync_io_in_ready;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_out_valid;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_out_bits_0_valid;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_out_bits_0_bits_inst;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_out_bits_0_bits_rs1;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_out_bits_0_bits_rs2;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_out_bits_1_valid;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_out_bits_1_bits_inst;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_out_bits_1_bits_rs1;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_out_bits_1_bits_rs2;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_out_bits_2_valid;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_out_bits_2_bits_inst;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_out_bits_2_bits_rs1;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_out_bits_2_bits_rs2;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_out_bits_3_valid;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_out_bits_3_bits_inst;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_out_bits_3_bits_rs1;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_out_bits_3_bits_rs2;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_sw_valid;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_sw_isTimeline;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [4:0]   _dmaSync_io_sw_index;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_sw_clr;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_sw_assign;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_sw_data;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_resp_valid;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_resp_bits_data;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_resp_bits_err;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_devPending;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_memReq_valid;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [2:0]   _dmaSync_io_memReq_bits_op;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_memReq_bits_address;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire [31:0]  _dmaSync_io_memReq_bits_operand;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_addrErr;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_timeout;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _dmaSync_io_idle;	// src/queen/scala/main/QueenTop.scala:56:33
+  wire         _gemmSync_io_in_ready;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_out_valid;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_out_bits_0_valid;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_out_bits_0_bits_inst;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_out_bits_0_bits_rs1;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_out_bits_0_bits_rs2;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_out_bits_1_valid;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_out_bits_1_bits_inst;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_out_bits_1_bits_rs1;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_out_bits_1_bits_rs2;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_out_bits_2_valid;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_out_bits_2_bits_inst;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_out_bits_2_bits_rs1;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_out_bits_2_bits_rs2;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_out_bits_3_valid;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_out_bits_3_bits_inst;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_out_bits_3_bits_rs1;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_out_bits_3_bits_rs2;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_sw_valid;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_sw_isTimeline;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [4:0]   _gemmSync_io_sw_index;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_sw_clr;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_sw_assign;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_sw_data;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_resp_valid;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_resp_bits_data;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_resp_bits_err;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_devPending;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_memReq_valid;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [2:0]   _gemmSync_io_memReq_bits_op;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_memReq_bits_address;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire [31:0]  _gemmSync_io_memReq_bits_operand;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_addrErr;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_timeout;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _gemmSync_io_idle;	// src/queen/scala/main/QueenTop.scala:55:34
+  wire         _dmaLoop_io_in_ready;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire         _dmaLoop_io_out_valid;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire         _dmaLoop_io_out_bits_0_valid;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [31:0]  _dmaLoop_io_out_bits_0_bits_inst;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [31:0]  _dmaLoop_io_out_bits_0_bits_rs1;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [31:0]  _dmaLoop_io_out_bits_0_bits_rs2;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire         _dmaLoop_io_out_bits_1_valid;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [31:0]  _dmaLoop_io_out_bits_1_bits_inst;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [31:0]  _dmaLoop_io_out_bits_1_bits_rs1;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [31:0]  _dmaLoop_io_out_bits_1_bits_rs2;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire         _dmaLoop_io_out_bits_2_valid;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [31:0]  _dmaLoop_io_out_bits_2_bits_inst;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [31:0]  _dmaLoop_io_out_bits_2_bits_rs1;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [31:0]  _dmaLoop_io_out_bits_2_bits_rs2;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire         _dmaLoop_io_out_bits_3_valid;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [31:0]  _dmaLoop_io_out_bits_3_bits_inst;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [31:0]  _dmaLoop_io_out_bits_3_bits_rs1;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [31:0]  _dmaLoop_io_out_bits_3_bits_rs2;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire         _dmaLoop_io_resp_valid;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [31:0]  _dmaLoop_io_resp_bits_data;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire         _dmaLoop_io_resp_bits_err;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire         _dmaLoop_io_wrErr;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire         _dmaLoop_io_loopErr;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [2:0]   _dmaLoop_io_loopErrCode;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire         _dmaLoop_io_active;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [31:0]  _dmaLoop_io_state;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire [31:0]  _dmaLoop_io_iterLeft;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire         _dmaLoop_io_idle;	// src/queen/scala/main/QueenTop.scala:54:33
+  wire         _gemmLoop_io_in_ready;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire         _gemmLoop_io_out_valid;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire         _gemmLoop_io_out_bits_0_valid;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [31:0]  _gemmLoop_io_out_bits_0_bits_inst;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [31:0]  _gemmLoop_io_out_bits_0_bits_rs1;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [31:0]  _gemmLoop_io_out_bits_0_bits_rs2;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire         _gemmLoop_io_out_bits_1_valid;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [31:0]  _gemmLoop_io_out_bits_1_bits_inst;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [31:0]  _gemmLoop_io_out_bits_1_bits_rs1;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [31:0]  _gemmLoop_io_out_bits_1_bits_rs2;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire         _gemmLoop_io_out_bits_2_valid;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [31:0]  _gemmLoop_io_out_bits_2_bits_inst;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [31:0]  _gemmLoop_io_out_bits_2_bits_rs1;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [31:0]  _gemmLoop_io_out_bits_2_bits_rs2;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire         _gemmLoop_io_out_bits_3_valid;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [31:0]  _gemmLoop_io_out_bits_3_bits_inst;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [31:0]  _gemmLoop_io_out_bits_3_bits_rs1;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [31:0]  _gemmLoop_io_out_bits_3_bits_rs2;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire         _gemmLoop_io_resp_valid;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [31:0]  _gemmLoop_io_resp_bits_data;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire         _gemmLoop_io_resp_bits_err;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire         _gemmLoop_io_wrErr;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire         _gemmLoop_io_loopErr;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [2:0]   _gemmLoop_io_loopErrCode;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire         _gemmLoop_io_active;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [31:0]  _gemmLoop_io_state;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire [31:0]  _gemmLoop_io_iterLeft;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire         _gemmLoop_io_idle;	// src/queen/scala/main/QueenTop.scala:53:34
+  wire         _decoder_io_inst_0_ready;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_inst_1_ready;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_inst_2_ready;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_inst_3_ready;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_gemm_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_gemm_bits_0_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_gemm_bits_0_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_gemm_bits_0_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_gemm_bits_0_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_gemm_bits_1_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_gemm_bits_1_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_gemm_bits_1_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_gemm_bits_1_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_gemm_bits_2_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_gemm_bits_2_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_gemm_bits_2_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_gemm_bits_2_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_gemm_bits_3_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_gemm_bits_3_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_gemm_bits_3_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_gemm_bits_3_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_dma_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_dma_bits_0_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_dma_bits_0_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_dma_bits_0_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_dma_bits_0_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_dma_bits_1_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_dma_bits_1_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_dma_bits_1_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_dma_bits_1_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_dma_bits_2_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_dma_bits_2_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_dma_bits_2_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_dma_bits_2_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_dma_bits_3_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_dma_bits_3_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_dma_bits_3_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_dma_bits_3_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_scheduler_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_scheduler_bits_0_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_scheduler_bits_0_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_scheduler_bits_0_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_scheduler_bits_0_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_scheduler_bits_1_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_scheduler_bits_1_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_scheduler_bits_1_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_scheduler_bits_1_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_scheduler_bits_2_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_scheduler_bits_2_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_scheduler_bits_2_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_scheduler_bits_2_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_scheduler_bits_3_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_scheduler_bits_3_bits_inst;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_scheduler_bits_3_bits_rs1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_scheduler_bits_3_bits_rs2;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_qrdAlloc_0_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [4:0]   _decoder_io_qrdAlloc_0_bits_rdIndex;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [1:0]   _decoder_io_qrdAlloc_0_bits_source;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_qrdAlloc_0_bits_dummy;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_qrdAlloc_1_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [4:0]   _decoder_io_qrdAlloc_1_bits_rdIndex;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [1:0]   _decoder_io_qrdAlloc_1_bits_source;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_qrdAlloc_1_bits_dummy;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_qrdAlloc_2_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [4:0]   _decoder_io_qrdAlloc_2_bits_rdIndex;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [1:0]   _decoder_io_qrdAlloc_2_bits_source;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_qrdAlloc_2_bits_dummy;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_qrdAlloc_3_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [4:0]   _decoder_io_qrdAlloc_3_bits_rdIndex;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [1:0]   _decoder_io_qrdAlloc_3_bits_source;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_qrdAlloc_3_bits_dummy;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [4:0]   _decoder_io_qWptr_0;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [4:0]   _decoder_io_qWptr_1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [4:0]   _decoder_io_qRptr_0;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [4:0]   _decoder_io_qRptr_1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [6:0]   _decoder_io_qState_0;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [6:0]   _decoder_io_qState_1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_qBusErr_0;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_qBusErr_1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_qCfgErr_0;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_qCfgErr_1;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_gemmAxi_aw_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_gemmAxi_aw_payload_addr;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_gemmAxi_w_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [255:0] _decoder_io_gemmAxi_w_payload_data;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_gemmAxi_w_payload_last;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_gemmAxi_ar_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_gemmAxi_ar_payload_addr;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_dmaAxi_aw_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_dmaAxi_aw_payload_addr;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_dmaAxi_w_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [255:0] _decoder_io_dmaAxi_w_payload_data;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_dmaAxi_w_payload_last;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_dmaAxi_ar_valid;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire [31:0]  _decoder_io_dmaAxi_ar_payload_addr;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _decoder_io_idle;	// src/queen/scala/main/QueenTop.scala:52:33
+  wire         _flush_io_drained_T =
+    _decoder_io_idle & _gemmLoop_io_idle & _gemmSync_io_idle & _gemmCtrl_io_idle
+    & _gemmAdapter_io_idle & _dmaLoop_io_idle & _dmaSync_io_idle & _dmaCtrl_io_idle
+    & _dmaAdapter_io_idle & _schedCtrl_io_idle;	// src/queen/scala/main/QueenTop.scala:52:33, :53:34, :54:33, :55:34, :56:33, :57:34, :58:33, :59:37, :60:36, :61:35, :167:48, :168:{26,46,66,89}, :169:{25,44,63}, :170:29
+  wire         gemmCompValid = io_gemmCompletion_valid & ~_flush_io_flushing;	// src/queen/scala/main/QueenTop.scala:67:31, :186:{57,60}
+  wire         dmaCompValid = io_dmaCompletion_valid & ~_flush_io_flushing;	// src/queen/scala/main/QueenTop.scala:67:31, :186:60, :187:55
+  wire         vpuCompValid = io_vpuCompletion_valid & ~_flush_io_flushing;	// src/queen/scala/main/QueenTop.scala:67:31, :186:60, :188:55
+  reg          faultValid;	// src/queen/scala/main/QueenTop.scala:206:37
+  reg  [2:0]   faultKind;	// src/queen/scala/main/QueenTop.scala:207:36
+  reg  [1:0]   faultEndpoint;	// src/queen/scala/main/QueenTop.scala:208:40
+  reg  [7:0]   faultCode;	// src/queen/scala/main/QueenTop.scala:209:36
+  reg          qCfgErrRise_REG;	// src/queen/scala/main/QueenTop.scala:219:72
+  reg          qCfgErrRise_REG_1;	// src/queen/scala/main/QueenTop.scala:219:72
   always @(posedge clock) begin	// src/queen/scala/main/QueenTop.scala:12:7
     if (reset) begin	// src/queen/scala/main/QueenTop.scala:12:7
-      faultValid <= 1'h0;	// src/queen/scala/main/QueenTop.scala:12:7, :142:37
-      faultKind <= 3'h0;	// src/queen/scala/main/QueenTop.scala:143:36
-      faultEndpoint <= 2'h0;	// src/queen/scala/main/QueenTop.scala:144:40
-      faultCode <= 8'h0;	// src/queen/scala/main/QueenTop.scala:145:36
+      faultValid <= 1'h0;	// src/queen/scala/main/QueenTop.scala:12:7, :206:37
+      faultKind <= 3'h0;	// src/queen/scala/main/QueenTop.scala:207:36
+      faultEndpoint <= 2'h0;	// src/queen/scala/main/QueenTop.scala:208:40
+      faultCode <= 8'h0;	// src/queen/scala/main/QueenTop.scala:209:36
+      qCfgErrRise_REG <= 1'h0;	// src/queen/scala/main/QueenTop.scala:12:7, :219:72
+      qCfgErrRise_REG_1 <= 1'h0;	// src/queen/scala/main/QueenTop.scala:12:7, :219:72
     end
     else begin	// src/queen/scala/main/QueenTop.scala:12:7
-      automatic logic       sel_0;	// src/queen/scala/main/QueenTop.scala:153:32
-      automatic logic       sel_1;	// src/queen/scala/main/QueenTop.scala:155:31
-      automatic logic       sel_2;	// src/queen/scala/main/QueenTop.scala:157:31
-      automatic logic [3:0] _GEN;	// src/queen/scala/main/QueenTop.scala:159:31
-      automatic logic [3:0] _GEN_0;	// src/queen/scala/main/QueenTop.scala:160:30
-      automatic logic [3:0] _GEN_1;	// src/queen/scala/main/QueenTop.scala:161:37
-      automatic logic       sel_6;	// src/queen/scala/main/QueenTop.scala:162:{39,53}
-      automatic logic [8:0] _GEN_2;	// src/queen/scala/main/QueenTop.scala:176:14
-      sel_0 = gemmCompValid & io_gemmCompletion_bits_error;	// src/queen/scala/main/QueenTop.scala:126:57, :153:32
-      sel_1 = dmaCompValid & io_dmaCompletion_bits_error;	// src/queen/scala/main/QueenTop.scala:127:55, :155:31
-      sel_2 = vpuCompValid & io_vpuCompletion_bits_error;	// src/queen/scala/main/QueenTop.scala:128:55, :157:31
-      _GEN = {io_gemmWrErr_3, io_gemmWrErr_2, io_gemmWrErr_1, io_gemmWrErr_0};	// src/queen/scala/main/QueenTop.scala:159:31
-      _GEN_0 = {io_dmaWrErr_3, io_dmaWrErr_2, io_dmaWrErr_1, io_dmaWrErr_0};	// src/queen/scala/main/QueenTop.scala:160:30
+      automatic logic        sel_16;	// src/queen/scala/main/QueenTop.scala:219:61
+      automatic logic        sel_0;	// src/queen/scala/main/QueenTop.scala:225:32
+      automatic logic        sel_1;	// src/queen/scala/main/QueenTop.scala:227:31
+      automatic logic        sel_2;	// src/queen/scala/main/QueenTop.scala:229:31
+      automatic logic [3:0]  _GEN;	// src/queen/scala/main/QueenTop.scala:231:31
+      automatic logic [3:0]  _GEN_0;	// src/queen/scala/main/QueenTop.scala:232:30
+      automatic logic [3:0]  _GEN_1;	// src/queen/scala/main/QueenTop.scala:235:37
+      automatic logic        sel_10;	// src/queen/scala/main/QueenTop.scala:221:{36,46}
+      automatic logic        sel_11;	// src/queen/scala/main/QueenTop.scala:221:{36,46}
+      automatic logic [17:0] _GEN_2;	// src/queen/scala/main/QueenTop.scala:255:14
+      sel_16 = _decoder_io_qCfgErr_0 & ~qCfgErrRise_REG;	// src/queen/scala/main/QueenTop.scala:52:33, :219:{61,64,72}
+      sel_0 = gemmCompValid & io_gemmCompletion_bits_error;	// src/queen/scala/main/QueenTop.scala:186:57, :225:32
+      sel_1 = dmaCompValid & io_dmaCompletion_bits_error;	// src/queen/scala/main/QueenTop.scala:187:55, :227:31
+      sel_2 = vpuCompValid & io_vpuCompletion_bits_error;	// src/queen/scala/main/QueenTop.scala:188:55, :229:31
+      _GEN = {io_gemmWrErr_3, io_gemmWrErr_2, io_gemmWrErr_1, io_gemmWrErr_0};	// src/queen/scala/main/QueenTop.scala:231:31
+      _GEN_0 = {io_dmaWrErr_3, io_dmaWrErr_2, io_dmaWrErr_1, io_dmaWrErr_0};	// src/queen/scala/main/QueenTop.scala:232:30
       _GEN_1 =
         {_schedCtrl_io_wrErr_3,
          _schedCtrl_io_wrErr_2,
          _schedCtrl_io_wrErr_1,
-         _schedCtrl_io_wrErr_0};	// src/queen/scala/main/QueenTop.scala:56:35, :161:37
-      sel_6 = _schedCtrl_io_addrErr | _mem_io_err | _schedCtrl_io_timeout;	// src/queen/scala/main/QueenTop.scala:56:35, :59:29, :162:{39,53}
+         _schedCtrl_io_wrErr_0};	// src/queen/scala/main/QueenTop.scala:61:35, :235:37
+      sel_10 =
+        _gemmSync_io_addrErr | _mem_io_err & ~_pollOwner_io_deq_bits
+        | _gemmSync_io_timeout;	// src/queen/scala/main/QueenTop.scala:55:34, :65:29, :133:35, :137:78, :143:41, :221:{36,46}
+      sel_11 =
+        _dmaSync_io_addrErr | _mem_io_err & _pollOwner_io_deq_bits | _dmaSync_io_timeout;	// src/queen/scala/main/QueenTop.scala:56:33, :65:29, :133:35, :144:40, :221:{36,46}
       _GEN_2 =
-        {_sync_io_rollback,
+        {_decoder_io_qCfgErr_1 & ~qCfgErrRise_REG_1,
+         sel_16,
+         _decoder_io_qBusErr_1,
+         _decoder_io_qBusErr_0,
+         _sync_io_timelineErr,
          _qrd_io_rdError_valid,
-         sel_6,
+         sel_11,
+         sel_10,
+         _dmaLoop_io_loopErr,
+         _gemmLoop_io_loopErr,
          |_GEN_1,
+         _dmaLoop_io_wrErr,
+         _gemmLoop_io_wrErr,
          |_GEN_0,
          |_GEN,
          sel_2,
          sel_1,
-         sel_0};	// src/queen/scala/main/QueenTop.scala:57:30, :58:29, :153:32, :155:31, :157:31, :159:{31,38}, :160:{30,37}, :161:{37,44}, :162:{39,53}, :176:14
+         sel_0};	// src/queen/scala/main/QueenTop.scala:52:33, :53:34, :54:33, :62:30, :64:29, :219:{61,64,72}, :221:{36,46}, :225:32, :227:31, :229:31, :231:{31,38}, :232:{30,37}, :235:{37,44}, :255:14
       faultValid <=
-        (|_GEN_2) | ~(_flush_io_clearState | _schedCtrl_io_faultClear) & faultValid;	// src/queen/scala/main/QueenTop.scala:56:35, :60:31, :142:37, :176:{14,21,26}, :177:20, :181:37, :182:20, :183:41, :184:20
-      if (|_GEN_2) begin	// src/queen/scala/main/QueenTop.scala:176:{14,21}
-        automatic logic [3:0] idx;	// src/main/scala/chisel3/util/Mux.scala:58:84
-        automatic logic       _faultCode_T_2;	// src/queen/scala/main/QueenTop.scala:173:28
-        automatic logic       _faultCode_T_4;	// src/queen/scala/main/QueenTop.scala:173:28
-        automatic logic       _faultCode_T_6;	// src/queen/scala/main/QueenTop.scala:173:28
-        automatic logic       _faultCode_T_8;	// src/queen/scala/main/QueenTop.scala:173:28
-        automatic logic       _faultCode_T_10;	// src/queen/scala/main/QueenTop.scala:173:28
-        automatic logic       _GEN_3;	// src/queen/scala/main/QueenTop.scala:173:28
-        automatic logic       _faultCode_T_12;	// src/queen/scala/main/QueenTop.scala:173:28
-        automatic logic       _faultCode_T_14;	// src/queen/scala/main/QueenTop.scala:173:28
-        automatic logic       _faultCode_T_16;	// src/queen/scala/main/QueenTop.scala:173:28
+        (|_GEN_2) | ~(_flush_io_clearState | _schedCtrl_io_faultClear) & faultValid;	// src/queen/scala/main/QueenTop.scala:61:35, :67:31, :206:37, :255:{14,21,26}, :256:20, :260:37, :261:20, :262:41, :263:20
+      if (|_GEN_2) begin	// src/queen/scala/main/QueenTop.scala:255:{14,21}
+        automatic logic [4:0] idx;	// src/main/scala/chisel3/util/Mux.scala:58:84
+        automatic logic       _faultCode_T_2;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_4;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_6;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_8;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_10;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_12;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_14;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _GEN_3;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_16;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_18;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_20;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_22;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_24;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_26;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_28;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_30;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _GEN_4;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_32;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _faultCode_T_34;	// src/queen/scala/main/QueenTop.scala:252:28
+        automatic logic       _GEN_5;	// src/queen/scala/main/QueenTop.scala:252:28
         idx =
           sel_0
-            ? 4'h0
+            ? 5'h0
             : sel_1
-                ? 4'h1
+                ? 5'h1
                 : sel_2
-                    ? 4'h2
+                    ? 5'h2
                     : (|_GEN)
-                        ? 4'h3
+                        ? 5'h3
                         : (|_GEN_0)
-                            ? 4'h4
-                            : (|_GEN_1)
-                                ? 4'h5
-                                : sel_6 ? 4'h6 : _qrd_io_rdError_valid ? 4'h7 : 4'h8;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:58:29, :153:32, :155:31, :157:31, :159:{31,38}, :160:{30,37}, :161:{37,44}, :162:{39,53}
-        _faultCode_T_2 = idx == 4'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:173:28
-        _faultCode_T_4 = idx == 4'h2;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:173:28
-        _faultCode_T_6 = idx == 4'h3;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:173:28
-        _faultCode_T_8 = idx == 4'h4;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:173:28
-        _faultCode_T_10 = idx == 4'h5;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:173:28
-        _GEN_3 = _faultCode_T_10 | _faultCode_T_8 | _faultCode_T_6;	// src/queen/scala/main/QueenTop.scala:173:28
-        _faultCode_T_12 = idx == 4'h6;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:173:28
-        _faultCode_T_14 = idx == 4'h7;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:173:28
-        _faultCode_T_16 = idx == 4'h8;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:173:28
+                            ? 5'h4
+                            : _gemmLoop_io_wrErr
+                                ? 5'h5
+                                : _dmaLoop_io_wrErr
+                                    ? 5'h6
+                                    : (|_GEN_1)
+                                        ? 5'h7
+                                        : _gemmLoop_io_loopErr
+                                            ? 5'h8
+                                            : _dmaLoop_io_loopErr
+                                                ? 5'h9
+                                                : sel_10
+                                                    ? 5'hA
+                                                    : sel_11
+                                                        ? 5'hB
+                                                        : _qrd_io_rdError_valid
+                                                            ? 5'hC
+                                                            : _sync_io_timelineErr
+                                                                ? 5'hD
+                                                                : _decoder_io_qBusErr_0
+                                                                    ? 5'hE
+                                                                    : _decoder_io_qBusErr_1
+                                                                        ? 5'hF
+                                                                        : {4'h8, ~sel_16};	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:52:33, :53:34, :54:33, :62:30, :64:29, :219:61, :221:{36,46}, :225:32, :227:31, :229:31, :231:{31,38}, :232:{30,37}, :235:{37,44}
+        _faultCode_T_2 = idx == 5'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_4 = idx == 5'h2;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_6 = idx == 5'h3;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_8 = idx == 5'h4;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_10 = idx == 5'h5;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_12 = idx == 5'h6;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_14 = idx == 5'h7;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _GEN_3 =
+          _faultCode_T_14 | _faultCode_T_12 | _faultCode_T_10 | _faultCode_T_8
+          | _faultCode_T_6;	// src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_16 = idx == 5'h8;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_18 = idx == 5'h9;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_20 = idx == 5'hA;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_22 = idx == 5'hB;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_24 = idx == 5'hC;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_26 = idx == 5'hD;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_28 = idx == 5'hE;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_30 = idx == 5'hF;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _GEN_4 = _faultCode_T_30 | _faultCode_T_28;	// src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_32 = idx == 5'h10;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _faultCode_T_34 = idx == 5'h11;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:252:28
+        _GEN_5 = _faultCode_T_34 | _faultCode_T_32;	// src/queen/scala/main/QueenTop.scala:252:28
         faultKind <=
-          _faultCode_T_16
-            ? 3'h2
-            : _faultCode_T_14 ? 3'h4 : _faultCode_T_12 ? 3'h3 : {2'h0, _GEN_3};	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:143:36, :173:28
+          _faultCode_T_34 | _faultCode_T_32 | _GEN_4
+            ? 3'h5
+            : _faultCode_T_26
+                ? 3'h2
+                : _faultCode_T_24
+                    ? 3'h4
+                    : _faultCode_T_22 | _faultCode_T_20
+                        ? 3'h3
+                        : _faultCode_T_18 | _faultCode_T_16 ? 3'h6 : {2'h0, _GEN_3};	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:207:36, :252:28
         faultEndpoint <=
-          _faultCode_T_16
+          _GEN_5
             ? 2'h3
-            : _faultCode_T_14
-                ? (_qrd_io_rdError_bits == 2'h2 ? 2'h3 : _qrd_io_rdError_bits)
-                : _faultCode_T_12 | _faultCode_T_10
-                    ? 2'h3
-                    : _faultCode_T_8
-                        ? 2'h1
-                        : _faultCode_T_6
-                            ? 2'h0
-                            : _faultCode_T_4 ? 2'h2 : {1'h0, _faultCode_T_2};	// src/queen/scala/main/QueenTop.scala:12:7, :58:29, :144:40, :164:20, :167:{16,37}, :173:28
+            : _faultCode_T_30
+                ? 2'h1
+                : _faultCode_T_28
+                    ? 2'h0
+                    : _faultCode_T_26
+                        ? 2'h3
+                        : _faultCode_T_24
+                            ? (_qrd_io_rdError_bits == 2'h2 ? 2'h3 : _qrd_io_rdError_bits)
+                            : _faultCode_T_22
+                                ? 2'h1
+                                : _faultCode_T_20
+                                    ? 2'h0
+                                    : _faultCode_T_18
+                                        ? 2'h1
+                                        : _faultCode_T_16
+                                            ? 2'h0
+                                            : _faultCode_T_14
+                                                ? 2'h3
+                                                : _faultCode_T_12
+                                                    ? 2'h1
+                                                    : _faultCode_T_10
+                                                        ? 2'h0
+                                                        : _faultCode_T_8
+                                                            ? 2'h1
+                                                            : _faultCode_T_6
+                                                                ? 2'h0
+                                                                : _faultCode_T_4
+                                                                    ? 2'h2
+                                                                    : {1'h0,
+                                                                       _faultCode_T_2};	// src/queen/scala/main/QueenTop.scala:12:7, :64:29, :208:40, :223:20, :242:{16,37}, :252:28
         faultCode <=
-          _faultCode_T_16
-            ? {5'h0, _sync_io_rollbackId}
-            : _faultCode_T_14
+          _GEN_5
+            ? 8'h1
+            : _GEN_4
                 ? 8'h0
-                : _faultCode_T_12
-                    ? (_schedCtrl_io_addrErr ? 8'h1 : {6'h0, _schedCtrl_io_timeout, 1'h0})
-                    : _GEN_3
+                : _faultCode_T_26
+                    ? {5'h0, _sync_io_timelineErrId}
+                    : _faultCode_T_24
                         ? 8'h0
-                        : _faultCode_T_4
-                            ? io_vpuCompletion_bits_code
-                            : _faultCode_T_2
-                                ? io_dmaCompletion_bits_code
-                                : idx == 4'h0 ? io_gemmCompletion_bits_code : 8'h0;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:12:7, :56:35, :57:30, :145:36, :163:16, :164:20, :169:66, :173:28
+                        : _faultCode_T_22
+                            ? (_dmaSync_io_addrErr
+                                 ? 8'h1
+                                 : {6'h0, _dmaSync_io_timeout, 1'h0})
+                            : _faultCode_T_20
+                                ? (_gemmSync_io_addrErr
+                                     ? 8'h1
+                                     : {6'h0, _gemmSync_io_timeout, 1'h0})
+                                : _faultCode_T_18
+                                    ? {5'h0, _dmaLoop_io_loopErrCode}
+                                    : _faultCode_T_16
+                                        ? {5'h0, _gemmLoop_io_loopErrCode}
+                                        : _GEN_3
+                                            ? 8'h0
+                                            : _faultCode_T_4
+                                                ? io_vpuCompletion_bits_code
+                                                : _faultCode_T_2
+                                                    ? io_dmaCompletion_bits_code
+                                                    : idx == 5'h0
+                                                        ? io_gemmCompletion_bits_code
+                                                        : 8'h0;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenTop.scala:12:7, :53:34, :54:33, :55:34, :56:33, :62:30, :209:36, :222:16, :223:20, :236:74, :237:72, :244:72, :252:28
       end
+      qCfgErrRise_REG <= _decoder_io_qCfgErr_0;	// src/queen/scala/main/QueenTop.scala:52:33, :219:72
+      qCfgErrRise_REG_1 <= _decoder_io_qCfgErr_1;	// src/queen/scala/main/QueenTop.scala:52:33, :219:72
     end
   end // always @(posedge)
   `ifdef ENABLE_INITIAL_REG_	// src/queen/scala/main/QueenTop.scala:12:7
@@ -588,17 +929,19 @@ module Queen_QueenTop(	// src/queen/scala/main/QueenTop.scala:12:7
       `endif // INIT_RANDOM_PROLOG_
       `ifdef RANDOMIZE_REG_INIT	// src/queen/scala/main/QueenTop.scala:12:7
         _RANDOM[/*Zero width*/ 1'b0] = `RANDOM;	// src/queen/scala/main/QueenTop.scala:12:7
-        faultValid = _RANDOM[/*Zero width*/ 1'b0][0];	// src/queen/scala/main/QueenTop.scala:12:7, :142:37
-        faultKind = _RANDOM[/*Zero width*/ 1'b0][3:1];	// src/queen/scala/main/QueenTop.scala:12:7, :142:37, :143:36
-        faultEndpoint = _RANDOM[/*Zero width*/ 1'b0][5:4];	// src/queen/scala/main/QueenTop.scala:12:7, :142:37, :144:40
-        faultCode = _RANDOM[/*Zero width*/ 1'b0][13:6];	// src/queen/scala/main/QueenTop.scala:12:7, :142:37, :145:36
+        faultValid = _RANDOM[/*Zero width*/ 1'b0][0];	// src/queen/scala/main/QueenTop.scala:12:7, :206:37
+        faultKind = _RANDOM[/*Zero width*/ 1'b0][3:1];	// src/queen/scala/main/QueenTop.scala:12:7, :206:37, :207:36
+        faultEndpoint = _RANDOM[/*Zero width*/ 1'b0][5:4];	// src/queen/scala/main/QueenTop.scala:12:7, :206:37, :208:40
+        faultCode = _RANDOM[/*Zero width*/ 1'b0][13:6];	// src/queen/scala/main/QueenTop.scala:12:7, :206:37, :209:36
+        qCfgErrRise_REG = _RANDOM[/*Zero width*/ 1'b0][14];	// src/queen/scala/main/QueenTop.scala:12:7, :206:37, :219:72
+        qCfgErrRise_REG_1 = _RANDOM[/*Zero width*/ 1'b0][15];	// src/queen/scala/main/QueenTop.scala:12:7, :206:37, :219:72
       `endif // RANDOMIZE_REG_INIT
     end // initial
     `ifdef FIRRTL_AFTER_INITIAL	// src/queen/scala/main/QueenTop.scala:12:7
       `FIRRTL_AFTER_INITIAL	// src/queen/scala/main/QueenTop.scala:12:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  Queen_QueenDsaDecoder decoder (	// src/queen/scala/main/QueenTop.scala:51:33
+  Queen_QueenDsaDecoder decoder (	// src/queen/scala/main/QueenTop.scala:52:33
     .clock                         (clock),
     .reset                         (reset),
     .io_inst_0_ready               (_decoder_io_inst_0_ready),
@@ -633,7 +976,7 @@ module Queen_QueenTop(	// src/queen/scala/main/QueenTop.scala:12:7
     .io_regRead_6_bits             (io_regRead_6_bits),
     .io_regRead_7_valid            (io_regRead_7_valid),
     .io_regRead_7_bits             (io_regRead_7_bits),
-    .io_gemm_ready                 (_gemmCtrl_io_in_ready),	// src/queen/scala/main/QueenTop.scala:52:34
+    .io_gemm_ready                 (_gemmLoop_io_in_ready),	// src/queen/scala/main/QueenTop.scala:53:34
     .io_gemm_valid                 (_decoder_io_gemm_valid),
     .io_gemm_bits_0_valid          (_decoder_io_gemm_bits_0_valid),
     .io_gemm_bits_0_bits_inst      (_decoder_io_gemm_bits_0_bits_inst),
@@ -651,7 +994,7 @@ module Queen_QueenTop(	// src/queen/scala/main/QueenTop.scala:12:7
     .io_gemm_bits_3_bits_inst      (_decoder_io_gemm_bits_3_bits_inst),
     .io_gemm_bits_3_bits_rs1       (_decoder_io_gemm_bits_3_bits_rs1),
     .io_gemm_bits_3_bits_rs2       (_decoder_io_gemm_bits_3_bits_rs2),
-    .io_dma_ready                  (_dmaCtrl_io_in_ready),	// src/queen/scala/main/QueenTop.scala:53:33
+    .io_dma_ready                  (_dmaLoop_io_in_ready),	// src/queen/scala/main/QueenTop.scala:54:33
     .io_dma_valid                  (_decoder_io_dma_valid),
     .io_dma_bits_0_valid           (_decoder_io_dma_bits_0_valid),
     .io_dma_bits_0_bits_inst       (_decoder_io_dma_bits_0_bits_inst),
@@ -669,7 +1012,7 @@ module Queen_QueenTop(	// src/queen/scala/main/QueenTop.scala:12:7
     .io_dma_bits_3_bits_inst       (_decoder_io_dma_bits_3_bits_inst),
     .io_dma_bits_3_bits_rs1        (_decoder_io_dma_bits_3_bits_rs1),
     .io_dma_bits_3_bits_rs2        (_decoder_io_dma_bits_3_bits_rs2),
-    .io_scheduler_ready            (_schedCtrl_io_in_ready),	// src/queen/scala/main/QueenTop.scala:56:35
+    .io_scheduler_ready            (_schedCtrl_io_in_ready),	// src/queen/scala/main/QueenTop.scala:61:35
     .io_scheduler_valid            (_decoder_io_scheduler_valid),
     .io_scheduler_bits_0_valid     (_decoder_io_scheduler_bits_0_valid),
     .io_scheduler_bits_0_bits_inst (_decoder_io_scheduler_bits_0_bits_inst),
@@ -691,7 +1034,7 @@ module Queen_QueenTop(	// src/queen/scala/main/QueenTop.scala:12:7
     .io_trap_bits_pc               (io_trap_bits_pc),
     .io_trap_bits_inst             (io_trap_bits_inst),
     .io_trap_bits_cause            (io_trap_bits_cause),
-    .io_qrdUsed                    (_qrd_io_used),	// src/queen/scala/main/QueenTop.scala:58:29
+    .io_qrdUsed                    (_qrd_io_used),	// src/queen/scala/main/QueenTop.scala:64:29
     .io_qrdAlloc_0_valid           (_decoder_io_qrdAlloc_0_valid),
     .io_qrdAlloc_0_bits_rdIndex    (_decoder_io_qrdAlloc_0_bits_rdIndex),
     .io_qrdAlloc_0_bits_source     (_decoder_io_qrdAlloc_0_bits_source),
@@ -708,32 +1051,324 @@ module Queen_QueenTop(	// src/queen/scala/main/QueenTop.scala:12:7
     .io_qrdAlloc_3_bits_rdIndex    (_decoder_io_qrdAlloc_3_bits_rdIndex),
     .io_qrdAlloc_3_bits_source     (_decoder_io_qrdAlloc_3_bits_source),
     .io_qrdAlloc_3_bits_dummy      (_decoder_io_qrdAlloc_3_bits_dummy),
-    .io_flushing                   (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:60:31
-    .io_flushStart                 (_flush_io_start),	// src/queen/scala/main/QueenTop.scala:60:31
+    .io_flushing                   (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:67:31
+    .io_qBase_0                    (_schedCtrl_io_qBase_0),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_qBase_1                    (_schedCtrl_io_qBase_1),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_qCap_0                     (_schedCtrl_io_qCap_0),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_qCap_1                     (_schedCtrl_io_qCap_1),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_qWptr_0                    (_decoder_io_qWptr_0),
+    .io_qWptr_1                    (_decoder_io_qWptr_1),
+    .io_qRptr_0                    (_decoder_io_qRptr_0),
+    .io_qRptr_1                    (_decoder_io_qRptr_1),
+    .io_qState_0                   (_decoder_io_qState_0),
+    .io_qState_1                   (_decoder_io_qState_1),
+    .io_qPackTimeout               (_schedCtrl_io_qPackTimeout),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_qBusErr_0                  (_decoder_io_qBusErr_0),
+    .io_qBusErr_1                  (_decoder_io_qBusErr_1),
+    .io_qCfgErr_0                  (_decoder_io_qCfgErr_0),
+    .io_qCfgErr_1                  (_decoder_io_qCfgErr_1),
+    .io_gemmAxi_aw_valid           (_decoder_io_gemmAxi_aw_valid),
+    .io_gemmAxi_aw_ready           (_arb_io_masters_1_aw_ready),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_gemmAxi_aw_payload_addr    (_decoder_io_gemmAxi_aw_payload_addr),
+    .io_gemmAxi_w_valid            (_decoder_io_gemmAxi_w_valid),
+    .io_gemmAxi_w_ready            (_arb_io_masters_1_w_ready),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_gemmAxi_w_payload_data     (_decoder_io_gemmAxi_w_payload_data),
+    .io_gemmAxi_w_payload_last     (_decoder_io_gemmAxi_w_payload_last),
+    .io_gemmAxi_b_valid            (_arb_io_masters_1_b_valid),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_gemmAxi_b_payload_resp     (_arb_io_masters_1_b_payload_resp),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_gemmAxi_ar_valid           (_decoder_io_gemmAxi_ar_valid),
+    .io_gemmAxi_ar_ready           (_arb_io_masters_1_ar_ready),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_gemmAxi_ar_payload_addr    (_decoder_io_gemmAxi_ar_payload_addr),
+    .io_gemmAxi_r_valid            (_arb_io_masters_1_r_valid),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_gemmAxi_r_payload_data     (_arb_io_masters_1_r_payload_data),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_gemmAxi_r_payload_resp     (_arb_io_masters_1_r_payload_resp),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_gemmAxi_r_payload_last     (_arb_io_masters_1_r_payload_last),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_dmaAxi_aw_valid            (_decoder_io_dmaAxi_aw_valid),
+    .io_dmaAxi_aw_ready            (_arb_io_masters_2_aw_ready),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_dmaAxi_aw_payload_addr     (_decoder_io_dmaAxi_aw_payload_addr),
+    .io_dmaAxi_w_valid             (_decoder_io_dmaAxi_w_valid),
+    .io_dmaAxi_w_ready             (_arb_io_masters_2_w_ready),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_dmaAxi_w_payload_data      (_decoder_io_dmaAxi_w_payload_data),
+    .io_dmaAxi_w_payload_last      (_decoder_io_dmaAxi_w_payload_last),
+    .io_dmaAxi_b_valid             (_arb_io_masters_2_b_valid),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_dmaAxi_b_payload_resp      (_arb_io_masters_2_b_payload_resp),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_dmaAxi_ar_valid            (_decoder_io_dmaAxi_ar_valid),
+    .io_dmaAxi_ar_ready            (_arb_io_masters_2_ar_ready),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_dmaAxi_ar_payload_addr     (_decoder_io_dmaAxi_ar_payload_addr),
+    .io_dmaAxi_r_valid             (_arb_io_masters_2_r_valid),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_dmaAxi_r_payload_data      (_arb_io_masters_2_r_payload_data),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_dmaAxi_r_payload_resp      (_arb_io_masters_2_r_payload_resp),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_dmaAxi_r_payload_last      (_arb_io_masters_2_r_payload_last),	// src/queen/scala/main/QueenTop.scala:66:29
     .io_idle                       (_decoder_io_idle)
-  );	// src/queen/scala/main/QueenTop.scala:51:33
-  Queen_QueenEndpointCtrl gemmCtrl (	// src/queen/scala/main/QueenTop.scala:52:34
+  );	// src/queen/scala/main/QueenTop.scala:52:33
+  Queen_QueenLoopReplay gemmLoop (	// src/queen/scala/main/QueenTop.scala:53:34
+    .clock                   (clock),
+    .reset                   (reset),
+    .io_in_ready             (_gemmLoop_io_in_ready),
+    .io_in_valid             (_decoder_io_gemm_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_0_valid      (_decoder_io_gemm_bits_0_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_0_bits_inst  (_decoder_io_gemm_bits_0_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_0_bits_rs1   (_decoder_io_gemm_bits_0_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_0_bits_rs2   (_decoder_io_gemm_bits_0_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_1_valid      (_decoder_io_gemm_bits_1_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_1_bits_inst  (_decoder_io_gemm_bits_1_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_1_bits_rs1   (_decoder_io_gemm_bits_1_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_1_bits_rs2   (_decoder_io_gemm_bits_1_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_2_valid      (_decoder_io_gemm_bits_2_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_2_bits_inst  (_decoder_io_gemm_bits_2_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_2_bits_rs1   (_decoder_io_gemm_bits_2_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_2_bits_rs2   (_decoder_io_gemm_bits_2_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_3_valid      (_decoder_io_gemm_bits_3_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_3_bits_inst  (_decoder_io_gemm_bits_3_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_3_bits_rs1   (_decoder_io_gemm_bits_3_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_3_bits_rs2   (_decoder_io_gemm_bits_3_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_out_ready            (_gemmSync_io_in_ready),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_out_valid            (_gemmLoop_io_out_valid),
+    .io_out_bits_0_valid     (_gemmLoop_io_out_bits_0_valid),
+    .io_out_bits_0_bits_inst (_gemmLoop_io_out_bits_0_bits_inst),
+    .io_out_bits_0_bits_rs1  (_gemmLoop_io_out_bits_0_bits_rs1),
+    .io_out_bits_0_bits_rs2  (_gemmLoop_io_out_bits_0_bits_rs2),
+    .io_out_bits_1_valid     (_gemmLoop_io_out_bits_1_valid),
+    .io_out_bits_1_bits_inst (_gemmLoop_io_out_bits_1_bits_inst),
+    .io_out_bits_1_bits_rs1  (_gemmLoop_io_out_bits_1_bits_rs1),
+    .io_out_bits_1_bits_rs2  (_gemmLoop_io_out_bits_1_bits_rs2),
+    .io_out_bits_2_valid     (_gemmLoop_io_out_bits_2_valid),
+    .io_out_bits_2_bits_inst (_gemmLoop_io_out_bits_2_bits_inst),
+    .io_out_bits_2_bits_rs1  (_gemmLoop_io_out_bits_2_bits_rs1),
+    .io_out_bits_2_bits_rs2  (_gemmLoop_io_out_bits_2_bits_rs2),
+    .io_out_bits_3_valid     (_gemmLoop_io_out_bits_3_valid),
+    .io_out_bits_3_bits_inst (_gemmLoop_io_out_bits_3_bits_inst),
+    .io_out_bits_3_bits_rs1  (_gemmLoop_io_out_bits_3_bits_rs1),
+    .io_out_bits_3_bits_rs2  (_gemmLoop_io_out_bits_3_bits_rs2),
+    .io_syncResp_valid       (_gemmSync_io_resp_valid & _gemmLoop_io_active),	// src/queen/scala/main/QueenTop.scala:53:34, :55:34, :90:56
+    .io_syncResp_bits_data   (_gemmSync_io_resp_bits_data),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_syncResp_bits_err    (_gemmSync_io_resp_bits_err),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_resp_valid           (_gemmLoop_io_resp_valid),
+    .io_resp_bits_data       (_gemmLoop_io_resp_bits_data),
+    .io_resp_bits_err        (_gemmLoop_io_resp_bits_err),
+    .io_devPending           (_gemmSync_io_devPending),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_abort                (_schedCtrl_io_loopAbort_0),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_wrErr                (_gemmLoop_io_wrErr),
+    .io_loopErr              (_gemmLoop_io_loopErr),
+    .io_loopErrCode          (_gemmLoop_io_loopErrCode),
+    .io_active               (_gemmLoop_io_active),
+    .io_state                (_gemmLoop_io_state),
+    .io_iterLeft             (_gemmLoop_io_iterLeft),
+    .io_flushing             (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:67:31
+    .io_idle                 (_gemmLoop_io_idle)
+  );	// src/queen/scala/main/QueenTop.scala:53:34
+  Queen_QueenLoopReplay_1 dmaLoop (	// src/queen/scala/main/QueenTop.scala:54:33
+    .clock                   (clock),
+    .reset                   (reset),
+    .io_in_ready             (_dmaLoop_io_in_ready),
+    .io_in_valid             (_decoder_io_dma_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_0_valid      (_decoder_io_dma_bits_0_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_0_bits_inst  (_decoder_io_dma_bits_0_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_0_bits_rs1   (_decoder_io_dma_bits_0_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_0_bits_rs2   (_decoder_io_dma_bits_0_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_1_valid      (_decoder_io_dma_bits_1_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_1_bits_inst  (_decoder_io_dma_bits_1_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_1_bits_rs1   (_decoder_io_dma_bits_1_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_1_bits_rs2   (_decoder_io_dma_bits_1_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_2_valid      (_decoder_io_dma_bits_2_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_2_bits_inst  (_decoder_io_dma_bits_2_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_2_bits_rs1   (_decoder_io_dma_bits_2_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_2_bits_rs2   (_decoder_io_dma_bits_2_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_3_valid      (_decoder_io_dma_bits_3_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_3_bits_inst  (_decoder_io_dma_bits_3_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_3_bits_rs1   (_decoder_io_dma_bits_3_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_3_bits_rs2   (_decoder_io_dma_bits_3_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_out_ready            (_dmaSync_io_in_ready),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_out_valid            (_dmaLoop_io_out_valid),
+    .io_out_bits_0_valid     (_dmaLoop_io_out_bits_0_valid),
+    .io_out_bits_0_bits_inst (_dmaLoop_io_out_bits_0_bits_inst),
+    .io_out_bits_0_bits_rs1  (_dmaLoop_io_out_bits_0_bits_rs1),
+    .io_out_bits_0_bits_rs2  (_dmaLoop_io_out_bits_0_bits_rs2),
+    .io_out_bits_1_valid     (_dmaLoop_io_out_bits_1_valid),
+    .io_out_bits_1_bits_inst (_dmaLoop_io_out_bits_1_bits_inst),
+    .io_out_bits_1_bits_rs1  (_dmaLoop_io_out_bits_1_bits_rs1),
+    .io_out_bits_1_bits_rs2  (_dmaLoop_io_out_bits_1_bits_rs2),
+    .io_out_bits_2_valid     (_dmaLoop_io_out_bits_2_valid),
+    .io_out_bits_2_bits_inst (_dmaLoop_io_out_bits_2_bits_inst),
+    .io_out_bits_2_bits_rs1  (_dmaLoop_io_out_bits_2_bits_rs1),
+    .io_out_bits_2_bits_rs2  (_dmaLoop_io_out_bits_2_bits_rs2),
+    .io_out_bits_3_valid     (_dmaLoop_io_out_bits_3_valid),
+    .io_out_bits_3_bits_inst (_dmaLoop_io_out_bits_3_bits_inst),
+    .io_out_bits_3_bits_rs1  (_dmaLoop_io_out_bits_3_bits_rs1),
+    .io_out_bits_3_bits_rs2  (_dmaLoop_io_out_bits_3_bits_rs2),
+    .io_syncResp_valid       (_dmaSync_io_resp_valid & _dmaLoop_io_active),	// src/queen/scala/main/QueenTop.scala:54:33, :56:33, :90:56
+    .io_syncResp_bits_data   (_dmaSync_io_resp_bits_data),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_syncResp_bits_err    (_dmaSync_io_resp_bits_err),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_resp_valid           (_dmaLoop_io_resp_valid),
+    .io_resp_bits_data       (_dmaLoop_io_resp_bits_data),
+    .io_resp_bits_err        (_dmaLoop_io_resp_bits_err),
+    .io_devPending           (_dmaSync_io_devPending),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_abort                (_schedCtrl_io_loopAbort_1),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_wrErr                (_dmaLoop_io_wrErr),
+    .io_loopErr              (_dmaLoop_io_loopErr),
+    .io_loopErrCode          (_dmaLoop_io_loopErrCode),
+    .io_active               (_dmaLoop_io_active),
+    .io_state                (_dmaLoop_io_state),
+    .io_iterLeft             (_dmaLoop_io_iterLeft),
+    .io_flushing             (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:67:31
+    .io_idle                 (_dmaLoop_io_idle)
+  );	// src/queen/scala/main/QueenTop.scala:54:33
+  Queen_QueenEndpointSync gemmSync (	// src/queen/scala/main/QueenTop.scala:55:34
+    .clock                   (clock),
+    .reset                   (reset),
+    .io_in_ready             (_gemmSync_io_in_ready),
+    .io_in_valid             (_gemmLoop_io_out_valid),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_0_valid      (_gemmLoop_io_out_bits_0_valid),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_0_bits_inst  (_gemmLoop_io_out_bits_0_bits_inst),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_0_bits_rs1   (_gemmLoop_io_out_bits_0_bits_rs1),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_0_bits_rs2   (_gemmLoop_io_out_bits_0_bits_rs2),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_1_valid      (_gemmLoop_io_out_bits_1_valid),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_1_bits_inst  (_gemmLoop_io_out_bits_1_bits_inst),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_1_bits_rs1   (_gemmLoop_io_out_bits_1_bits_rs1),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_1_bits_rs2   (_gemmLoop_io_out_bits_1_bits_rs2),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_2_valid      (_gemmLoop_io_out_bits_2_valid),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_2_bits_inst  (_gemmLoop_io_out_bits_2_bits_inst),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_2_bits_rs1   (_gemmLoop_io_out_bits_2_bits_rs1),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_2_bits_rs2   (_gemmLoop_io_out_bits_2_bits_rs2),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_3_valid      (_gemmLoop_io_out_bits_3_valid),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_3_bits_inst  (_gemmLoop_io_out_bits_3_bits_inst),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_3_bits_rs1   (_gemmLoop_io_out_bits_3_bits_rs1),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_in_bits_3_bits_rs2   (_gemmLoop_io_out_bits_3_bits_rs2),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_out_ready            (_gemmCtrl_io_in_ready),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_out_valid            (_gemmSync_io_out_valid),
+    .io_out_bits_0_valid     (_gemmSync_io_out_bits_0_valid),
+    .io_out_bits_0_bits_inst (_gemmSync_io_out_bits_0_bits_inst),
+    .io_out_bits_0_bits_rs1  (_gemmSync_io_out_bits_0_bits_rs1),
+    .io_out_bits_0_bits_rs2  (_gemmSync_io_out_bits_0_bits_rs2),
+    .io_out_bits_1_valid     (_gemmSync_io_out_bits_1_valid),
+    .io_out_bits_1_bits_inst (_gemmSync_io_out_bits_1_bits_inst),
+    .io_out_bits_1_bits_rs1  (_gemmSync_io_out_bits_1_bits_rs1),
+    .io_out_bits_1_bits_rs2  (_gemmSync_io_out_bits_1_bits_rs2),
+    .io_out_bits_2_valid     (_gemmSync_io_out_bits_2_valid),
+    .io_out_bits_2_bits_inst (_gemmSync_io_out_bits_2_bits_inst),
+    .io_out_bits_2_bits_rs1  (_gemmSync_io_out_bits_2_bits_rs1),
+    .io_out_bits_2_bits_rs2  (_gemmSync_io_out_bits_2_bits_rs2),
+    .io_out_bits_3_valid     (_gemmSync_io_out_bits_3_valid),
+    .io_out_bits_3_bits_inst (_gemmSync_io_out_bits_3_bits_inst),
+    .io_out_bits_3_bits_rs1  (_gemmSync_io_out_bits_3_bits_rs1),
+    .io_out_bits_3_bits_rs2  (_gemmSync_io_out_bits_3_bits_rs2),
+    .io_sw_valid             (_gemmSync_io_sw_valid),
+    .io_sw_isTimeline        (_gemmSync_io_sw_isTimeline),
+    .io_sw_index             (_gemmSync_io_sw_index),
+    .io_sw_clr               (_gemmSync_io_sw_clr),
+    .io_sw_assign            (_gemmSync_io_sw_assign),
+    .io_sw_data              (_gemmSync_io_sw_data),
+    .io_devResp_valid        (io_gemmResp_valid),
+    .io_devResp_bits_data    (io_gemmResp_bits_data),
+    .io_devResp_bits_err     (io_gemmResp_bits_err),
+    .io_resp_valid           (_gemmSync_io_resp_valid),
+    .io_resp_bits_data       (_gemmSync_io_resp_bits_data),
+    .io_resp_bits_err        (_gemmSync_io_resp_bits_err),
+    .io_devPending           (_gemmSync_io_devPending),
+    .io_memReq_ready         (_pollArb_io_in_0_ready),	// src/queen/scala/main/QueenTop.scala:129:33
+    .io_memReq_valid         (_gemmSync_io_memReq_valid),
+    .io_memReq_bits_op       (_gemmSync_io_memReq_bits_op),
+    .io_memReq_bits_address  (_gemmSync_io_memReq_bits_address),
+    .io_memReq_bits_operand  (_gemmSync_io_memReq_bits_operand),
+    .io_rdData_valid         (_mem_io_rdData_valid & ~_pollOwner_io_deq_bits),	// src/queen/scala/main/QueenTop.scala:65:29, :133:35, :137:{53,78}
+    .io_rdData_bits          (_mem_io_rdData_bits),	// src/queen/scala/main/QueenTop.scala:65:29
+    .io_memUsed              (_mem_io_used),	// src/queen/scala/main/QueenTop.scala:65:29
+    .io_pollInterval         (_schedCtrl_io_pollInterval_0),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_pollTimeout          (_schedCtrl_io_pollTimeout_0),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_addrErr              (_gemmSync_io_addrErr),
+    .io_timeout              (_gemmSync_io_timeout),
+    .io_flushing             (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:67:31
+    .io_idle                 (_gemmSync_io_idle)
+  );	// src/queen/scala/main/QueenTop.scala:55:34
+  Queen_QueenEndpointSync dmaSync (	// src/queen/scala/main/QueenTop.scala:56:33
+    .clock                   (clock),
+    .reset                   (reset),
+    .io_in_ready             (_dmaSync_io_in_ready),
+    .io_in_valid             (_dmaLoop_io_out_valid),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_0_valid      (_dmaLoop_io_out_bits_0_valid),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_0_bits_inst  (_dmaLoop_io_out_bits_0_bits_inst),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_0_bits_rs1   (_dmaLoop_io_out_bits_0_bits_rs1),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_0_bits_rs2   (_dmaLoop_io_out_bits_0_bits_rs2),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_1_valid      (_dmaLoop_io_out_bits_1_valid),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_1_bits_inst  (_dmaLoop_io_out_bits_1_bits_inst),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_1_bits_rs1   (_dmaLoop_io_out_bits_1_bits_rs1),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_1_bits_rs2   (_dmaLoop_io_out_bits_1_bits_rs2),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_2_valid      (_dmaLoop_io_out_bits_2_valid),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_2_bits_inst  (_dmaLoop_io_out_bits_2_bits_inst),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_2_bits_rs1   (_dmaLoop_io_out_bits_2_bits_rs1),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_2_bits_rs2   (_dmaLoop_io_out_bits_2_bits_rs2),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_3_valid      (_dmaLoop_io_out_bits_3_valid),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_3_bits_inst  (_dmaLoop_io_out_bits_3_bits_inst),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_3_bits_rs1   (_dmaLoop_io_out_bits_3_bits_rs1),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_in_bits_3_bits_rs2   (_dmaLoop_io_out_bits_3_bits_rs2),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_out_ready            (_dmaCtrl_io_in_ready),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_out_valid            (_dmaSync_io_out_valid),
+    .io_out_bits_0_valid     (_dmaSync_io_out_bits_0_valid),
+    .io_out_bits_0_bits_inst (_dmaSync_io_out_bits_0_bits_inst),
+    .io_out_bits_0_bits_rs1  (_dmaSync_io_out_bits_0_bits_rs1),
+    .io_out_bits_0_bits_rs2  (_dmaSync_io_out_bits_0_bits_rs2),
+    .io_out_bits_1_valid     (_dmaSync_io_out_bits_1_valid),
+    .io_out_bits_1_bits_inst (_dmaSync_io_out_bits_1_bits_inst),
+    .io_out_bits_1_bits_rs1  (_dmaSync_io_out_bits_1_bits_rs1),
+    .io_out_bits_1_bits_rs2  (_dmaSync_io_out_bits_1_bits_rs2),
+    .io_out_bits_2_valid     (_dmaSync_io_out_bits_2_valid),
+    .io_out_bits_2_bits_inst (_dmaSync_io_out_bits_2_bits_inst),
+    .io_out_bits_2_bits_rs1  (_dmaSync_io_out_bits_2_bits_rs1),
+    .io_out_bits_2_bits_rs2  (_dmaSync_io_out_bits_2_bits_rs2),
+    .io_out_bits_3_valid     (_dmaSync_io_out_bits_3_valid),
+    .io_out_bits_3_bits_inst (_dmaSync_io_out_bits_3_bits_inst),
+    .io_out_bits_3_bits_rs1  (_dmaSync_io_out_bits_3_bits_rs1),
+    .io_out_bits_3_bits_rs2  (_dmaSync_io_out_bits_3_bits_rs2),
+    .io_sw_valid             (_dmaSync_io_sw_valid),
+    .io_sw_isTimeline        (_dmaSync_io_sw_isTimeline),
+    .io_sw_index             (_dmaSync_io_sw_index),
+    .io_sw_clr               (_dmaSync_io_sw_clr),
+    .io_sw_assign            (_dmaSync_io_sw_assign),
+    .io_sw_data              (_dmaSync_io_sw_data),
+    .io_devResp_valid        (io_dmaResp_valid),
+    .io_devResp_bits_data    (io_dmaResp_bits_data),
+    .io_devResp_bits_err     (io_dmaResp_bits_err),
+    .io_resp_valid           (_dmaSync_io_resp_valid),
+    .io_resp_bits_data       (_dmaSync_io_resp_bits_data),
+    .io_resp_bits_err        (_dmaSync_io_resp_bits_err),
+    .io_devPending           (_dmaSync_io_devPending),
+    .io_memReq_ready         (_pollArb_io_in_1_ready),	// src/queen/scala/main/QueenTop.scala:129:33
+    .io_memReq_valid         (_dmaSync_io_memReq_valid),
+    .io_memReq_bits_op       (_dmaSync_io_memReq_bits_op),
+    .io_memReq_bits_address  (_dmaSync_io_memReq_bits_address),
+    .io_memReq_bits_operand  (_dmaSync_io_memReq_bits_operand),
+    .io_rdData_valid         (_mem_io_rdData_valid & _pollOwner_io_deq_bits),	// src/queen/scala/main/QueenTop.scala:65:29, :133:35, :139:52
+    .io_rdData_bits          (_mem_io_rdData_bits),	// src/queen/scala/main/QueenTop.scala:65:29
+    .io_memUsed              (_mem_io_used),	// src/queen/scala/main/QueenTop.scala:65:29
+    .io_pollInterval         (_schedCtrl_io_pollInterval_1),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_pollTimeout          (_schedCtrl_io_pollTimeout_1),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_addrErr              (_dmaSync_io_addrErr),
+    .io_timeout              (_dmaSync_io_timeout),
+    .io_flushing             (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:67:31
+    .io_idle                 (_dmaSync_io_idle)
+  );	// src/queen/scala/main/QueenTop.scala:56:33
+  Queen_QueenEndpointCtrl gemmCtrl (	// src/queen/scala/main/QueenTop.scala:57:34
     .clock                   (clock),
     .reset                   (reset),
     .io_in_ready             (_gemmCtrl_io_in_ready),
-    .io_in_valid             (_decoder_io_gemm_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_0_valid      (_decoder_io_gemm_bits_0_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_0_bits_inst  (_decoder_io_gemm_bits_0_bits_inst),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_0_bits_rs1   (_decoder_io_gemm_bits_0_bits_rs1),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_0_bits_rs2   (_decoder_io_gemm_bits_0_bits_rs2),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_1_valid      (_decoder_io_gemm_bits_1_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_1_bits_inst  (_decoder_io_gemm_bits_1_bits_inst),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_1_bits_rs1   (_decoder_io_gemm_bits_1_bits_rs1),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_1_bits_rs2   (_decoder_io_gemm_bits_1_bits_rs2),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_2_valid      (_decoder_io_gemm_bits_2_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_2_bits_inst  (_decoder_io_gemm_bits_2_bits_inst),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_2_bits_rs1   (_decoder_io_gemm_bits_2_bits_rs1),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_2_bits_rs2   (_decoder_io_gemm_bits_2_bits_rs2),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_3_valid      (_decoder_io_gemm_bits_3_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_3_bits_inst  (_decoder_io_gemm_bits_3_bits_inst),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_3_bits_rs1   (_decoder_io_gemm_bits_3_bits_rs1),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_3_bits_rs2   (_decoder_io_gemm_bits_3_bits_rs2),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_out_ready            (_gemmAdapter_io_in_ready),	// src/queen/scala/main/QueenTop.scala:54:37
+    .io_in_valid             (_gemmSync_io_out_valid),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_0_valid      (_gemmSync_io_out_bits_0_valid),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_0_bits_inst  (_gemmSync_io_out_bits_0_bits_inst),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_0_bits_rs1   (_gemmSync_io_out_bits_0_bits_rs1),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_0_bits_rs2   (_gemmSync_io_out_bits_0_bits_rs2),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_1_valid      (_gemmSync_io_out_bits_1_valid),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_1_bits_inst  (_gemmSync_io_out_bits_1_bits_inst),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_1_bits_rs1   (_gemmSync_io_out_bits_1_bits_rs1),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_1_bits_rs2   (_gemmSync_io_out_bits_1_bits_rs2),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_2_valid      (_gemmSync_io_out_bits_2_valid),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_2_bits_inst  (_gemmSync_io_out_bits_2_bits_inst),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_2_bits_rs1   (_gemmSync_io_out_bits_2_bits_rs1),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_2_bits_rs2   (_gemmSync_io_out_bits_2_bits_rs2),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_3_valid      (_gemmSync_io_out_bits_3_valid),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_3_bits_inst  (_gemmSync_io_out_bits_3_bits_inst),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_3_bits_rs1   (_gemmSync_io_out_bits_3_bits_rs1),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_bits_3_bits_rs2   (_gemmSync_io_out_bits_3_bits_rs2),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_out_ready            (_gemmAdapter_io_in_ready),	// src/queen/scala/main/QueenTop.scala:59:37
     .io_out_valid            (_gemmCtrl_io_out_valid),
     .io_out_bits_0_valid     (_gemmCtrl_io_out_bits_0_valid),
     .io_out_bits_0_bits_inst (_gemmCtrl_io_out_bits_0_bits_inst),
@@ -751,74 +1386,74 @@ module Queen_QueenTop(	// src/queen/scala/main/QueenTop.scala:12:7
     .io_out_bits_3_bits_inst (_gemmCtrl_io_out_bits_3_bits_inst),
     .io_out_bits_3_bits_rs1  (_gemmCtrl_io_out_bits_3_bits_rs1),
     .io_out_bits_3_bits_rs2  (_gemmCtrl_io_out_bits_3_bits_rs2),
-    .io_events_0             (_sync_io_events_0),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_1             (_sync_io_events_1),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_2             (_sync_io_events_2),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_3             (_sync_io_events_3),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_4             (_sync_io_events_4),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_5             (_sync_io_events_5),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_6             (_sync_io_events_6),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_7             (_sync_io_events_7),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_8             (_sync_io_events_8),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_9             (_sync_io_events_9),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_10            (_sync_io_events_10),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_11            (_sync_io_events_11),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_12            (_sync_io_events_12),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_13            (_sync_io_events_13),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_14            (_sync_io_events_14),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_15            (_sync_io_events_15),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_16            (_sync_io_events_16),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_17            (_sync_io_events_17),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_18            (_sync_io_events_18),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_19            (_sync_io_events_19),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_20            (_sync_io_events_20),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_21            (_sync_io_events_21),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_22            (_sync_io_events_22),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_23            (_sync_io_events_23),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_24            (_sync_io_events_24),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_25            (_sync_io_events_25),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_26            (_sync_io_events_26),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_27            (_sync_io_events_27),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_28            (_sync_io_events_28),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_29            (_sync_io_events_29),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_30            (_sync_io_events_30),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_31            (_sync_io_events_31),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_0          (_sync_io_timelines_0),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_1          (_sync_io_timelines_1),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_2          (_sync_io_timelines_2),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_3          (_sync_io_timelines_3),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_4          (_sync_io_timelines_4),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_5          (_sync_io_timelines_5),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_6          (_sync_io_timelines_6),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_7          (_sync_io_timelines_7),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_backendIdle          (_gemmAdapter_io_idle),	// src/queen/scala/main/QueenTop.scala:54:37
-    .io_flushing             (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:60:31
+    .io_events_0             (_sync_io_events_0),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_1             (_sync_io_events_1),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_2             (_sync_io_events_2),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_3             (_sync_io_events_3),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_4             (_sync_io_events_4),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_5             (_sync_io_events_5),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_6             (_sync_io_events_6),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_7             (_sync_io_events_7),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_8             (_sync_io_events_8),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_9             (_sync_io_events_9),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_10            (_sync_io_events_10),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_11            (_sync_io_events_11),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_12            (_sync_io_events_12),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_13            (_sync_io_events_13),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_14            (_sync_io_events_14),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_15            (_sync_io_events_15),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_16            (_sync_io_events_16),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_17            (_sync_io_events_17),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_18            (_sync_io_events_18),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_19            (_sync_io_events_19),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_20            (_sync_io_events_20),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_21            (_sync_io_events_21),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_22            (_sync_io_events_22),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_23            (_sync_io_events_23),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_24            (_sync_io_events_24),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_25            (_sync_io_events_25),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_26            (_sync_io_events_26),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_27            (_sync_io_events_27),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_28            (_sync_io_events_28),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_29            (_sync_io_events_29),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_30            (_sync_io_events_30),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_31            (_sync_io_events_31),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_0          (_sync_io_timelines_0),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_1          (_sync_io_timelines_1),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_2          (_sync_io_timelines_2),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_3          (_sync_io_timelines_3),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_4          (_sync_io_timelines_4),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_5          (_sync_io_timelines_5),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_6          (_sync_io_timelines_6),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_7          (_sync_io_timelines_7),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_backendIdle          (_gemmAdapter_io_idle),	// src/queen/scala/main/QueenTop.scala:59:37
+    .io_flushing             (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:67:31
     .io_trace_valid          (io_gemmTrace_valid),
     .io_trace_bits_swTag     (io_gemmTrace_bits_swTag),
     .io_idle                 (_gemmCtrl_io_idle)
-  );	// src/queen/scala/main/QueenTop.scala:52:34
-  Queen_QueenEndpointCtrl dmaCtrl (	// src/queen/scala/main/QueenTop.scala:53:33
+  );	// src/queen/scala/main/QueenTop.scala:57:34
+  Queen_QueenEndpointCtrl dmaCtrl (	// src/queen/scala/main/QueenTop.scala:58:33
     .clock                   (clock),
     .reset                   (reset),
     .io_in_ready             (_dmaCtrl_io_in_ready),
-    .io_in_valid             (_decoder_io_dma_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_0_valid      (_decoder_io_dma_bits_0_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_0_bits_inst  (_decoder_io_dma_bits_0_bits_inst),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_0_bits_rs1   (_decoder_io_dma_bits_0_bits_rs1),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_0_bits_rs2   (_decoder_io_dma_bits_0_bits_rs2),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_1_valid      (_decoder_io_dma_bits_1_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_1_bits_inst  (_decoder_io_dma_bits_1_bits_inst),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_1_bits_rs1   (_decoder_io_dma_bits_1_bits_rs1),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_1_bits_rs2   (_decoder_io_dma_bits_1_bits_rs2),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_2_valid      (_decoder_io_dma_bits_2_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_2_bits_inst  (_decoder_io_dma_bits_2_bits_inst),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_2_bits_rs1   (_decoder_io_dma_bits_2_bits_rs1),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_2_bits_rs2   (_decoder_io_dma_bits_2_bits_rs2),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_3_valid      (_decoder_io_dma_bits_3_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_3_bits_inst  (_decoder_io_dma_bits_3_bits_inst),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_3_bits_rs1   (_decoder_io_dma_bits_3_bits_rs1),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_3_bits_rs2   (_decoder_io_dma_bits_3_bits_rs2),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_out_ready            (_dmaAdapter_io_in_ready),	// src/queen/scala/main/QueenTop.scala:55:36
+    .io_in_valid             (_dmaSync_io_out_valid),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_0_valid      (_dmaSync_io_out_bits_0_valid),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_0_bits_inst  (_dmaSync_io_out_bits_0_bits_inst),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_0_bits_rs1   (_dmaSync_io_out_bits_0_bits_rs1),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_0_bits_rs2   (_dmaSync_io_out_bits_0_bits_rs2),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_1_valid      (_dmaSync_io_out_bits_1_valid),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_1_bits_inst  (_dmaSync_io_out_bits_1_bits_inst),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_1_bits_rs1   (_dmaSync_io_out_bits_1_bits_rs1),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_1_bits_rs2   (_dmaSync_io_out_bits_1_bits_rs2),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_2_valid      (_dmaSync_io_out_bits_2_valid),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_2_bits_inst  (_dmaSync_io_out_bits_2_bits_inst),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_2_bits_rs1   (_dmaSync_io_out_bits_2_bits_rs1),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_2_bits_rs2   (_dmaSync_io_out_bits_2_bits_rs2),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_3_valid      (_dmaSync_io_out_bits_3_valid),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_3_bits_inst  (_dmaSync_io_out_bits_3_bits_inst),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_3_bits_rs1   (_dmaSync_io_out_bits_3_bits_rs1),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_bits_3_bits_rs2   (_dmaSync_io_out_bits_3_bits_rs2),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_out_ready            (_dmaAdapter_io_in_ready),	// src/queen/scala/main/QueenTop.scala:60:36
     .io_out_valid            (_dmaCtrl_io_out_valid),
     .io_out_bits_0_valid     (_dmaCtrl_io_out_bits_0_valid),
     .io_out_bits_0_bits_inst (_dmaCtrl_io_out_bits_0_bits_inst),
@@ -836,73 +1471,73 @@ module Queen_QueenTop(	// src/queen/scala/main/QueenTop.scala:12:7
     .io_out_bits_3_bits_inst (_dmaCtrl_io_out_bits_3_bits_inst),
     .io_out_bits_3_bits_rs1  (_dmaCtrl_io_out_bits_3_bits_rs1),
     .io_out_bits_3_bits_rs2  (_dmaCtrl_io_out_bits_3_bits_rs2),
-    .io_events_0             (_sync_io_events_0),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_1             (_sync_io_events_1),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_2             (_sync_io_events_2),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_3             (_sync_io_events_3),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_4             (_sync_io_events_4),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_5             (_sync_io_events_5),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_6             (_sync_io_events_6),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_7             (_sync_io_events_7),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_8             (_sync_io_events_8),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_9             (_sync_io_events_9),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_10            (_sync_io_events_10),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_11            (_sync_io_events_11),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_12            (_sync_io_events_12),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_13            (_sync_io_events_13),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_14            (_sync_io_events_14),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_15            (_sync_io_events_15),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_16            (_sync_io_events_16),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_17            (_sync_io_events_17),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_18            (_sync_io_events_18),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_19            (_sync_io_events_19),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_20            (_sync_io_events_20),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_21            (_sync_io_events_21),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_22            (_sync_io_events_22),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_23            (_sync_io_events_23),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_24            (_sync_io_events_24),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_25            (_sync_io_events_25),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_26            (_sync_io_events_26),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_27            (_sync_io_events_27),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_28            (_sync_io_events_28),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_29            (_sync_io_events_29),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_30            (_sync_io_events_30),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_31            (_sync_io_events_31),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_0          (_sync_io_timelines_0),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_1          (_sync_io_timelines_1),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_2          (_sync_io_timelines_2),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_3          (_sync_io_timelines_3),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_4          (_sync_io_timelines_4),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_5          (_sync_io_timelines_5),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_6          (_sync_io_timelines_6),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_7          (_sync_io_timelines_7),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_backendIdle          (_dmaAdapter_io_idle),	// src/queen/scala/main/QueenTop.scala:55:36
-    .io_flushing             (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:60:31
+    .io_events_0             (_sync_io_events_0),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_1             (_sync_io_events_1),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_2             (_sync_io_events_2),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_3             (_sync_io_events_3),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_4             (_sync_io_events_4),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_5             (_sync_io_events_5),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_6             (_sync_io_events_6),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_7             (_sync_io_events_7),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_8             (_sync_io_events_8),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_9             (_sync_io_events_9),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_10            (_sync_io_events_10),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_11            (_sync_io_events_11),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_12            (_sync_io_events_12),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_13            (_sync_io_events_13),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_14            (_sync_io_events_14),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_15            (_sync_io_events_15),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_16            (_sync_io_events_16),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_17            (_sync_io_events_17),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_18            (_sync_io_events_18),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_19            (_sync_io_events_19),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_20            (_sync_io_events_20),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_21            (_sync_io_events_21),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_22            (_sync_io_events_22),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_23            (_sync_io_events_23),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_24            (_sync_io_events_24),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_25            (_sync_io_events_25),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_26            (_sync_io_events_26),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_27            (_sync_io_events_27),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_28            (_sync_io_events_28),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_29            (_sync_io_events_29),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_30            (_sync_io_events_30),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_31            (_sync_io_events_31),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_0          (_sync_io_timelines_0),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_1          (_sync_io_timelines_1),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_2          (_sync_io_timelines_2),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_3          (_sync_io_timelines_3),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_4          (_sync_io_timelines_4),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_5          (_sync_io_timelines_5),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_6          (_sync_io_timelines_6),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_7          (_sync_io_timelines_7),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_backendIdle          (_dmaAdapter_io_idle),	// src/queen/scala/main/QueenTop.scala:60:36
+    .io_flushing             (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:67:31
     .io_trace_valid          (io_dmaTrace_valid),
     .io_trace_bits_swTag     (io_dmaTrace_bits_swTag),
     .io_idle                 (_dmaCtrl_io_idle)
-  );	// src/queen/scala/main/QueenTop.scala:53:33
-  Queen_QueenDsaAdapter gemmAdapter (	// src/queen/scala/main/QueenTop.scala:54:37
+  );	// src/queen/scala/main/QueenTop.scala:58:33
+  Queen_QueenDsaAdapter gemmAdapter (	// src/queen/scala/main/QueenTop.scala:59:37
     .clock                       (clock),
     .reset                       (reset),
     .io_in_ready                 (_gemmAdapter_io_in_ready),
-    .io_in_valid                 (_gemmCtrl_io_out_valid),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_0_valid          (_gemmCtrl_io_out_bits_0_valid),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_0_bits_inst      (_gemmCtrl_io_out_bits_0_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_0_bits_rs1       (_gemmCtrl_io_out_bits_0_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_0_bits_rs2       (_gemmCtrl_io_out_bits_0_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_1_valid          (_gemmCtrl_io_out_bits_1_valid),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_1_bits_inst      (_gemmCtrl_io_out_bits_1_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_1_bits_rs1       (_gemmCtrl_io_out_bits_1_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_1_bits_rs2       (_gemmCtrl_io_out_bits_1_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_2_valid          (_gemmCtrl_io_out_bits_2_valid),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_2_bits_inst      (_gemmCtrl_io_out_bits_2_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_2_bits_rs1       (_gemmCtrl_io_out_bits_2_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_2_bits_rs2       (_gemmCtrl_io_out_bits_2_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_3_valid          (_gemmCtrl_io_out_bits_3_valid),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_3_bits_inst      (_gemmCtrl_io_out_bits_3_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_3_bits_rs1       (_gemmCtrl_io_out_bits_3_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:34
-    .io_in_bits_3_bits_rs2       (_gemmCtrl_io_out_bits_3_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:34
+    .io_in_valid                 (_gemmCtrl_io_out_valid),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_0_valid          (_gemmCtrl_io_out_bits_0_valid),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_0_bits_inst      (_gemmCtrl_io_out_bits_0_bits_inst),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_0_bits_rs1       (_gemmCtrl_io_out_bits_0_bits_rs1),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_0_bits_rs2       (_gemmCtrl_io_out_bits_0_bits_rs2),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_1_valid          (_gemmCtrl_io_out_bits_1_valid),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_1_bits_inst      (_gemmCtrl_io_out_bits_1_bits_inst),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_1_bits_rs1       (_gemmCtrl_io_out_bits_1_bits_rs1),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_1_bits_rs2       (_gemmCtrl_io_out_bits_1_bits_rs2),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_2_valid          (_gemmCtrl_io_out_bits_2_valid),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_2_bits_inst      (_gemmCtrl_io_out_bits_2_bits_inst),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_2_bits_rs1       (_gemmCtrl_io_out_bits_2_bits_rs1),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_2_bits_rs2       (_gemmCtrl_io_out_bits_2_bits_rs2),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_3_valid          (_gemmCtrl_io_out_bits_3_valid),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_3_bits_inst      (_gemmCtrl_io_out_bits_3_bits_inst),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_3_bits_rs1       (_gemmCtrl_io_out_bits_3_bits_rs1),	// src/queen/scala/main/QueenTop.scala:57:34
+    .io_in_bits_3_bits_rs2       (_gemmCtrl_io_out_bits_3_bits_rs2),	// src/queen/scala/main/QueenTop.scala:57:34
     .io_out_ready                (io_gemm_ready),
     .io_out_valid                (io_gemm_valid),
     .io_out_bits_0_valid         (io_gemm_bits_0_valid),
@@ -934,30 +1569,30 @@ module Queen_QueenTop(	// src/queen/scala/main/QueenTop.scala:12:7
     .io_out_bits_3_bits_data1    (io_gemm_bits_3_bits_data1),
     .io_out_bits_3_bits_swTag    (io_gemm_bits_3_bits_swTag),
     .io_deviceIdle               (io_gemmDeviceIdle),
-    .io_flushing                 (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:60:31
+    .io_flushing                 (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:67:31
     .io_idle                     (_gemmAdapter_io_idle)
-  );	// src/queen/scala/main/QueenTop.scala:54:37
-  Queen_QueenDsaAdapter dmaAdapter (	// src/queen/scala/main/QueenTop.scala:55:36
+  );	// src/queen/scala/main/QueenTop.scala:59:37
+  Queen_QueenDsaAdapter dmaAdapter (	// src/queen/scala/main/QueenTop.scala:60:36
     .clock                       (clock),
     .reset                       (reset),
     .io_in_ready                 (_dmaAdapter_io_in_ready),
-    .io_in_valid                 (_dmaCtrl_io_out_valid),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_0_valid          (_dmaCtrl_io_out_bits_0_valid),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_0_bits_inst      (_dmaCtrl_io_out_bits_0_bits_inst),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_0_bits_rs1       (_dmaCtrl_io_out_bits_0_bits_rs1),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_0_bits_rs2       (_dmaCtrl_io_out_bits_0_bits_rs2),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_1_valid          (_dmaCtrl_io_out_bits_1_valid),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_1_bits_inst      (_dmaCtrl_io_out_bits_1_bits_inst),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_1_bits_rs1       (_dmaCtrl_io_out_bits_1_bits_rs1),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_1_bits_rs2       (_dmaCtrl_io_out_bits_1_bits_rs2),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_2_valid          (_dmaCtrl_io_out_bits_2_valid),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_2_bits_inst      (_dmaCtrl_io_out_bits_2_bits_inst),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_2_bits_rs1       (_dmaCtrl_io_out_bits_2_bits_rs1),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_2_bits_rs2       (_dmaCtrl_io_out_bits_2_bits_rs2),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_3_valid          (_dmaCtrl_io_out_bits_3_valid),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_3_bits_inst      (_dmaCtrl_io_out_bits_3_bits_inst),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_3_bits_rs1       (_dmaCtrl_io_out_bits_3_bits_rs1),	// src/queen/scala/main/QueenTop.scala:53:33
-    .io_in_bits_3_bits_rs2       (_dmaCtrl_io_out_bits_3_bits_rs2),	// src/queen/scala/main/QueenTop.scala:53:33
+    .io_in_valid                 (_dmaCtrl_io_out_valid),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_0_valid          (_dmaCtrl_io_out_bits_0_valid),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_0_bits_inst      (_dmaCtrl_io_out_bits_0_bits_inst),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_0_bits_rs1       (_dmaCtrl_io_out_bits_0_bits_rs1),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_0_bits_rs2       (_dmaCtrl_io_out_bits_0_bits_rs2),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_1_valid          (_dmaCtrl_io_out_bits_1_valid),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_1_bits_inst      (_dmaCtrl_io_out_bits_1_bits_inst),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_1_bits_rs1       (_dmaCtrl_io_out_bits_1_bits_rs1),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_1_bits_rs2       (_dmaCtrl_io_out_bits_1_bits_rs2),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_2_valid          (_dmaCtrl_io_out_bits_2_valid),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_2_bits_inst      (_dmaCtrl_io_out_bits_2_bits_inst),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_2_bits_rs1       (_dmaCtrl_io_out_bits_2_bits_rs1),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_2_bits_rs2       (_dmaCtrl_io_out_bits_2_bits_rs2),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_3_valid          (_dmaCtrl_io_out_bits_3_valid),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_3_bits_inst      (_dmaCtrl_io_out_bits_3_bits_inst),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_3_bits_rs1       (_dmaCtrl_io_out_bits_3_bits_rs1),	// src/queen/scala/main/QueenTop.scala:58:33
+    .io_in_bits_3_bits_rs2       (_dmaCtrl_io_out_bits_3_bits_rs2),	// src/queen/scala/main/QueenTop.scala:58:33
     .io_out_ready                (io_dma_ready),
     .io_out_valid                (io_dma_valid),
     .io_out_bits_0_valid         (io_dma_bits_0_valid),
@@ -989,30 +1624,30 @@ module Queen_QueenTop(	// src/queen/scala/main/QueenTop.scala:12:7
     .io_out_bits_3_bits_data1    (io_dma_bits_3_bits_data1),
     .io_out_bits_3_bits_swTag    (io_dma_bits_3_bits_swTag),
     .io_deviceIdle               (io_dmaDeviceIdle),
-    .io_flushing                 (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:60:31
+    .io_flushing                 (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:67:31
     .io_idle                     (_dmaAdapter_io_idle)
-  );	// src/queen/scala/main/QueenTop.scala:55:36
-  Queen_QueenSchedCtrl schedCtrl (	// src/queen/scala/main/QueenTop.scala:56:35
+  );	// src/queen/scala/main/QueenTop.scala:60:36
+  Queen_QueenSchedCtrl schedCtrl (	// src/queen/scala/main/QueenTop.scala:61:35
     .clock                  (clock),
     .reset                  (reset),
     .io_in_ready            (_schedCtrl_io_in_ready),
-    .io_in_valid            (_decoder_io_scheduler_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_0_valid     (_decoder_io_scheduler_bits_0_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_0_bits_inst (_decoder_io_scheduler_bits_0_bits_inst),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_0_bits_rs1  (_decoder_io_scheduler_bits_0_bits_rs1),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_0_bits_rs2  (_decoder_io_scheduler_bits_0_bits_rs2),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_1_valid     (_decoder_io_scheduler_bits_1_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_1_bits_inst (_decoder_io_scheduler_bits_1_bits_inst),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_1_bits_rs1  (_decoder_io_scheduler_bits_1_bits_rs1),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_1_bits_rs2  (_decoder_io_scheduler_bits_1_bits_rs2),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_2_valid     (_decoder_io_scheduler_bits_2_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_2_bits_inst (_decoder_io_scheduler_bits_2_bits_inst),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_2_bits_rs1  (_decoder_io_scheduler_bits_2_bits_rs1),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_2_bits_rs2  (_decoder_io_scheduler_bits_2_bits_rs2),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_3_valid     (_decoder_io_scheduler_bits_3_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_3_bits_inst (_decoder_io_scheduler_bits_3_bits_inst),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_3_bits_rs1  (_decoder_io_scheduler_bits_3_bits_rs1),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_in_bits_3_bits_rs2  (_decoder_io_scheduler_bits_3_bits_rs2),	// src/queen/scala/main/QueenTop.scala:51:33
+    .io_in_valid            (_decoder_io_scheduler_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_0_valid     (_decoder_io_scheduler_bits_0_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_0_bits_inst (_decoder_io_scheduler_bits_0_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_0_bits_rs1  (_decoder_io_scheduler_bits_0_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_0_bits_rs2  (_decoder_io_scheduler_bits_0_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_1_valid     (_decoder_io_scheduler_bits_1_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_1_bits_inst (_decoder_io_scheduler_bits_1_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_1_bits_rs1  (_decoder_io_scheduler_bits_1_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_1_bits_rs2  (_decoder_io_scheduler_bits_1_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_2_valid     (_decoder_io_scheduler_bits_2_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_2_bits_inst (_decoder_io_scheduler_bits_2_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_2_bits_rs1  (_decoder_io_scheduler_bits_2_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_2_bits_rs2  (_decoder_io_scheduler_bits_2_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_3_valid     (_decoder_io_scheduler_bits_3_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_3_bits_inst (_decoder_io_scheduler_bits_3_bits_inst),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_3_bits_rs1  (_decoder_io_scheduler_bits_3_bits_rs1),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_in_bits_3_bits_rs2  (_decoder_io_scheduler_bits_3_bits_rs2),	// src/queen/scala/main/QueenTop.scala:52:33
     .io_sw_valid            (_schedCtrl_io_sw_valid),
     .io_sw_isTimeline       (_schedCtrl_io_sw_isTimeline),
     .io_sw_index            (_schedCtrl_io_sw_index),
@@ -1028,94 +1663,118 @@ module Queen_QueenTop(	// src/queen/scala/main/QueenTop.scala:12:7
     .io_wrErr_3             (_schedCtrl_io_wrErr_3),
     .io_faultClear          (_schedCtrl_io_faultClear),
     .io_flushTrig           (_schedCtrl_io_flushTrig),
-    .io_memReq_ready        (_mem_io_req_ready),	// src/queen/scala/main/QueenTop.scala:59:29
-    .io_memReq_valid        (_schedCtrl_io_memReq_valid),
-    .io_memReq_bits_op      (_schedCtrl_io_memReq_bits_op),
-    .io_memReq_bits_address (_schedCtrl_io_memReq_bits_address),
-    .io_memReq_bits_operand (_schedCtrl_io_memReq_bits_operand),
-    .io_rdData_valid        (_mem_io_rdData_valid),	// src/queen/scala/main/QueenTop.scala:59:29
-    .io_rdData_bits         (_mem_io_rdData_bits),	// src/queen/scala/main/QueenTop.scala:59:29
-    .io_memUsed             (_mem_io_used),	// src/queen/scala/main/QueenTop.scala:59:29
-    .io_addrErr             (_schedCtrl_io_addrErr),
-    .io_timeout             (_schedCtrl_io_timeout),
     .io_trace_valid         (io_schedTrace_valid),
     .io_trace_bits_swTag    (io_schedTrace_bits_swTag),
-    .io_events_0            (_sync_io_events_0),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_1            (_sync_io_events_1),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_2            (_sync_io_events_2),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_3            (_sync_io_events_3),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_4            (_sync_io_events_4),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_5            (_sync_io_events_5),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_6            (_sync_io_events_6),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_7            (_sync_io_events_7),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_8            (_sync_io_events_8),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_9            (_sync_io_events_9),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_10           (_sync_io_events_10),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_11           (_sync_io_events_11),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_12           (_sync_io_events_12),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_13           (_sync_io_events_13),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_14           (_sync_io_events_14),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_15           (_sync_io_events_15),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_16           (_sync_io_events_16),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_17           (_sync_io_events_17),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_18           (_sync_io_events_18),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_19           (_sync_io_events_19),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_20           (_sync_io_events_20),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_21           (_sync_io_events_21),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_22           (_sync_io_events_22),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_23           (_sync_io_events_23),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_24           (_sync_io_events_24),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_25           (_sync_io_events_25),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_26           (_sync_io_events_26),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_27           (_sync_io_events_27),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_28           (_sync_io_events_28),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_29           (_sync_io_events_29),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_30           (_sync_io_events_30),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_events_31           (_sync_io_events_31),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_0         (_sync_io_timelines_0),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_1         (_sync_io_timelines_1),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_2         (_sync_io_timelines_2),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_3         (_sync_io_timelines_3),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_4         (_sync_io_timelines_4),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_5         (_sync_io_timelines_5),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_6         (_sync_io_timelines_6),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_timelines_7         (_sync_io_timelines_7),	// src/queen/scala/main/QueenTop.scala:57:30
-    .io_faultValid          (faultValid),	// src/queen/scala/main/QueenTop.scala:142:37
-    .io_faultKind           (faultKind),	// src/queen/scala/main/QueenTop.scala:143:36
-    .io_faultEndpoint       (faultEndpoint),	// src/queen/scala/main/QueenTop.scala:144:40
-    .io_faultCode           (faultCode),	// src/queen/scala/main/QueenTop.scala:145:36
-    .io_idleIn              (dispatchIdle),	// src/queen/scala/main/QueenTop.scala:107:48, :108:{26,49,68}
-    .io_flushing            (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:60:31
-    .io_idle                (_schedCtrl_io_idle)
-  );	// src/queen/scala/main/QueenTop.scala:56:35
-  Queen_QueenSyncState sync (	// src/queen/scala/main/QueenTop.scala:57:30
+    .io_events_0            (_sync_io_events_0),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_1            (_sync_io_events_1),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_2            (_sync_io_events_2),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_3            (_sync_io_events_3),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_4            (_sync_io_events_4),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_5            (_sync_io_events_5),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_6            (_sync_io_events_6),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_7            (_sync_io_events_7),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_8            (_sync_io_events_8),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_9            (_sync_io_events_9),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_10           (_sync_io_events_10),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_11           (_sync_io_events_11),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_12           (_sync_io_events_12),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_13           (_sync_io_events_13),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_14           (_sync_io_events_14),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_15           (_sync_io_events_15),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_16           (_sync_io_events_16),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_17           (_sync_io_events_17),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_18           (_sync_io_events_18),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_19           (_sync_io_events_19),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_20           (_sync_io_events_20),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_21           (_sync_io_events_21),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_22           (_sync_io_events_22),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_23           (_sync_io_events_23),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_24           (_sync_io_events_24),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_25           (_sync_io_events_25),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_26           (_sync_io_events_26),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_27           (_sync_io_events_27),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_28           (_sync_io_events_28),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_29           (_sync_io_events_29),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_30           (_sync_io_events_30),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_events_31           (_sync_io_events_31),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_0         (_sync_io_timelines_0),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_1         (_sync_io_timelines_1),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_2         (_sync_io_timelines_2),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_3         (_sync_io_timelines_3),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_4         (_sync_io_timelines_4),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_5         (_sync_io_timelines_5),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_6         (_sync_io_timelines_6),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_timelines_7         (_sync_io_timelines_7),	// src/queen/scala/main/QueenTop.scala:62:30
+    .io_faultValid          (faultValid),	// src/queen/scala/main/QueenTop.scala:206:37
+    .io_faultKind           (faultKind),	// src/queen/scala/main/QueenTop.scala:207:36
+    .io_faultEndpoint       (faultEndpoint),	// src/queen/scala/main/QueenTop.scala:208:40
+    .io_faultCode           (faultCode),	// src/queen/scala/main/QueenTop.scala:209:36
+    .io_flushing            (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:67:31
+    .io_idle                (_schedCtrl_io_idle),
+    .io_qBase_0             (_schedCtrl_io_qBase_0),
+    .io_qBase_1             (_schedCtrl_io_qBase_1),
+    .io_qCap_0              (_schedCtrl_io_qCap_0),
+    .io_qCap_1              (_schedCtrl_io_qCap_1),
+    .io_qWptr_0             (_decoder_io_qWptr_0),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_qWptr_1             (_decoder_io_qWptr_1),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_qRptr_0             (_decoder_io_qRptr_0),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_qRptr_1             (_decoder_io_qRptr_1),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_qState_0            (_decoder_io_qState_0),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_qState_1            (_decoder_io_qState_1),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_qPackTimeout        (_schedCtrl_io_qPackTimeout),
+    .io_pollInterval_0      (_schedCtrl_io_pollInterval_0),
+    .io_pollInterval_1      (_schedCtrl_io_pollInterval_1),
+    .io_pollTimeout_0       (_schedCtrl_io_pollTimeout_0),
+    .io_pollTimeout_1       (_schedCtrl_io_pollTimeout_1),
+    .io_loopState           (_gemmLoop_io_state | _dmaLoop_io_state),	// src/queen/scala/main/QueenTop.scala:53:34, :54:33, :112:49
+    .io_loopLeft_0          (_gemmLoop_io_iterLeft),	// src/queen/scala/main/QueenTop.scala:53:34
+    .io_loopLeft_1          (_dmaLoop_io_iterLeft),	// src/queen/scala/main/QueenTop.scala:54:33
+    .io_loopAbort_0         (_schedCtrl_io_loopAbort_0),
+    .io_loopAbort_1         (_schedCtrl_io_loopAbort_1)
+  );	// src/queen/scala/main/QueenTop.scala:61:35
+  Queen_QueenSyncState sync (	// src/queen/scala/main/QueenTop.scala:62:30
     .clock                                    (clock),
     .reset                                    (reset),
-    .io_completion_0_valid                    (gemmCompValid),	// src/queen/scala/main/QueenTop.scala:126:57
+    .io_completion_0_valid                    (gemmCompValid),	// src/queen/scala/main/QueenTop.scala:186:57
     .io_completion_0_bits_hwSignal_enable     (io_gemmCompletion_bits_hwSignal_enable),
     .io_completion_0_bits_hwSignal_isTimeline
       (io_gemmCompletion_bits_hwSignal_isTimeline),
     .io_completion_0_bits_hwSignal_group      (io_gemmCompletion_bits_hwSignal_group),
     .io_completion_0_bits_hwSignal_mask       (io_gemmCompletion_bits_hwSignal_mask),
     .io_completion_0_bits_hwSignal_timeline   (io_gemmCompletion_bits_hwSignal_timeline),
-    .io_completion_1_valid                    (dmaCompValid),	// src/queen/scala/main/QueenTop.scala:127:55
+    .io_completion_1_valid                    (dmaCompValid),	// src/queen/scala/main/QueenTop.scala:187:55
     .io_completion_1_bits_hwSignal_enable     (io_dmaCompletion_bits_hwSignal_enable),
     .io_completion_1_bits_hwSignal_isTimeline (io_dmaCompletion_bits_hwSignal_isTimeline),
     .io_completion_1_bits_hwSignal_group      (io_dmaCompletion_bits_hwSignal_group),
     .io_completion_1_bits_hwSignal_mask       (io_dmaCompletion_bits_hwSignal_mask),
     .io_completion_1_bits_hwSignal_timeline   (io_dmaCompletion_bits_hwSignal_timeline),
-    .io_completion_2_valid                    (vpuCompValid),	// src/queen/scala/main/QueenTop.scala:128:55
+    .io_completion_2_valid                    (vpuCompValid),	// src/queen/scala/main/QueenTop.scala:188:55
     .io_completion_2_bits_hwSignal_enable     (io_vpuCompletion_bits_hwSignal_enable),
     .io_completion_2_bits_hwSignal_isTimeline (io_vpuCompletion_bits_hwSignal_isTimeline),
     .io_completion_2_bits_hwSignal_group      (io_vpuCompletion_bits_hwSignal_group),
     .io_completion_2_bits_hwSignal_mask       (io_vpuCompletion_bits_hwSignal_mask),
     .io_completion_2_bits_hwSignal_timeline   (io_vpuCompletion_bits_hwSignal_timeline),
-    .io_sw_valid                              (_schedCtrl_io_sw_valid),	// src/queen/scala/main/QueenTop.scala:56:35
-    .io_sw_isTimeline                         (_schedCtrl_io_sw_isTimeline),	// src/queen/scala/main/QueenTop.scala:56:35
-    .io_sw_index                              (_schedCtrl_io_sw_index),	// src/queen/scala/main/QueenTop.scala:56:35
-    .io_sw_clr                                (_schedCtrl_io_sw_clr),	// src/queen/scala/main/QueenTop.scala:56:35
-    .io_sw_assign                             (_schedCtrl_io_sw_assign),	// src/queen/scala/main/QueenTop.scala:56:35
-    .io_sw_data                               (_schedCtrl_io_sw_data),	// src/queen/scala/main/QueenTop.scala:56:35
+    .io_sw_0_valid                            (_gemmSync_io_sw_valid),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_sw_0_isTimeline                       (_gemmSync_io_sw_isTimeline),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_sw_0_index                            (_gemmSync_io_sw_index),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_sw_0_clr                              (_gemmSync_io_sw_clr),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_sw_0_assign                           (_gemmSync_io_sw_assign),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_sw_0_data                             (_gemmSync_io_sw_data),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_sw_1_valid                            (_dmaSync_io_sw_valid),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_sw_1_isTimeline                       (_dmaSync_io_sw_isTimeline),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_sw_1_index                            (_dmaSync_io_sw_index),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_sw_1_clr                              (_dmaSync_io_sw_clr),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_sw_1_assign                           (_dmaSync_io_sw_assign),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_sw_1_data                             (_dmaSync_io_sw_data),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_sw_2_valid                            (_schedCtrl_io_sw_valid),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_sw_2_isTimeline                       (_schedCtrl_io_sw_isTimeline),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_sw_2_index                            (_schedCtrl_io_sw_index),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_sw_2_clr                              (_schedCtrl_io_sw_clr),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_sw_2_assign                           (_schedCtrl_io_sw_assign),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_sw_2_data                             (_schedCtrl_io_sw_data),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_remote_valid                          (_eventSlave_io_set_valid),	// src/queen/scala/main/QueenTop.scala:63:36
+    .io_remote_bits_group                     (_eventSlave_io_set_bits_group),	// src/queen/scala/main/QueenTop.scala:63:36
+    .io_remote_bits_mask                      (_eventSlave_io_set_bits_mask),	// src/queen/scala/main/QueenTop.scala:63:36
     .io_events_0                              (_sync_io_events_0),
     .io_events_1                              (_sync_io_events_1),
     .io_events_2                              (_sync_io_events_2),
@@ -1156,149 +1815,290 @@ module Queen_QueenTop(	// src/queen/scala/main/QueenTop.scala:12:7
     .io_timelines_5                           (_sync_io_timelines_5),
     .io_timelines_6                           (_sync_io_timelines_6),
     .io_timelines_7                           (_sync_io_timelines_7),
-    .io_rollback                              (_sync_io_rollback),
-    .io_rollbackId                            (_sync_io_rollbackId),
-    .io_clear                                 (_flush_io_clearState)	// src/queen/scala/main/QueenTop.scala:60:31
-  );	// src/queen/scala/main/QueenTop.scala:57:30
-  Queen_QueenQrdTracker qrd (	// src/queen/scala/main/QueenTop.scala:58:29
+    .io_timelineErr                           (_sync_io_timelineErr),
+    .io_timelineErrId                         (_sync_io_timelineErrId),
+    .io_clear                                 (_flush_io_clearState)	// src/queen/scala/main/QueenTop.scala:67:31
+  );	// src/queen/scala/main/QueenTop.scala:62:30
+  Queen_QueenEventSlave eventSlave (	// src/queen/scala/main/QueenTop.scala:63:36
+    .io_apb_PADDR      (io_eventApb_PADDR),
+    .io_apb_PSEL       (io_eventApb_PSEL),
+    .io_apb_PENABLE    (io_eventApb_PENABLE),
+    .io_apb_PWRITE     (io_eventApb_PWRITE),
+    .io_apb_PSTRB      (io_eventApb_PSTRB),
+    .io_apb_PWDATA     (io_eventApb_PWDATA),
+    .io_apb_PSLVERR    (io_eventApb_PSLVERR),
+    .io_set_valid      (_eventSlave_io_set_valid),
+    .io_set_bits_group (_eventSlave_io_set_bits_group),
+    .io_set_bits_mask  (_eventSlave_io_set_bits_mask)
+  );	// src/queen/scala/main/QueenTop.scala:63:36
+  Queen_QueenQrdTracker qrd (	// src/queen/scala/main/QueenTop.scala:64:29
     .clock                   (clock),
     .reset                   (reset),
-    .io_alloc_0_valid        (_decoder_io_qrdAlloc_0_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_alloc_0_bits_rdIndex (_decoder_io_qrdAlloc_0_bits_rdIndex),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_alloc_0_bits_source  (_decoder_io_qrdAlloc_0_bits_source),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_alloc_0_bits_dummy   (_decoder_io_qrdAlloc_0_bits_dummy),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_alloc_1_valid        (_decoder_io_qrdAlloc_1_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_alloc_1_bits_rdIndex (_decoder_io_qrdAlloc_1_bits_rdIndex),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_alloc_1_bits_source  (_decoder_io_qrdAlloc_1_bits_source),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_alloc_1_bits_dummy   (_decoder_io_qrdAlloc_1_bits_dummy),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_alloc_2_valid        (_decoder_io_qrdAlloc_2_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_alloc_2_bits_rdIndex (_decoder_io_qrdAlloc_2_bits_rdIndex),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_alloc_2_bits_source  (_decoder_io_qrdAlloc_2_bits_source),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_alloc_2_bits_dummy   (_decoder_io_qrdAlloc_2_bits_dummy),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_alloc_3_valid        (_decoder_io_qrdAlloc_3_valid),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_alloc_3_bits_rdIndex (_decoder_io_qrdAlloc_3_bits_rdIndex),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_alloc_3_bits_source  (_decoder_io_qrdAlloc_3_bits_source),	// src/queen/scala/main/QueenTop.scala:51:33
-    .io_alloc_3_bits_dummy   (_decoder_io_qrdAlloc_3_bits_dummy),	// src/queen/scala/main/QueenTop.scala:51:33
+    .io_alloc_0_valid        (_decoder_io_qrdAlloc_0_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_alloc_0_bits_rdIndex (_decoder_io_qrdAlloc_0_bits_rdIndex),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_alloc_0_bits_source  (_decoder_io_qrdAlloc_0_bits_source),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_alloc_0_bits_dummy   (_decoder_io_qrdAlloc_0_bits_dummy),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_alloc_1_valid        (_decoder_io_qrdAlloc_1_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_alloc_1_bits_rdIndex (_decoder_io_qrdAlloc_1_bits_rdIndex),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_alloc_1_bits_source  (_decoder_io_qrdAlloc_1_bits_source),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_alloc_1_bits_dummy   (_decoder_io_qrdAlloc_1_bits_dummy),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_alloc_2_valid        (_decoder_io_qrdAlloc_2_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_alloc_2_bits_rdIndex (_decoder_io_qrdAlloc_2_bits_rdIndex),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_alloc_2_bits_source  (_decoder_io_qrdAlloc_2_bits_source),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_alloc_2_bits_dummy   (_decoder_io_qrdAlloc_2_bits_dummy),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_alloc_3_valid        (_decoder_io_qrdAlloc_3_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_alloc_3_bits_rdIndex (_decoder_io_qrdAlloc_3_bits_rdIndex),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_alloc_3_bits_source  (_decoder_io_qrdAlloc_3_bits_source),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_alloc_3_bits_dummy   (_decoder_io_qrdAlloc_3_bits_dummy),	// src/queen/scala/main/QueenTop.scala:52:33
     .io_used                 (_qrd_io_used),
-    .io_resp_0_valid         (io_gemmResp_valid),
-    .io_resp_0_bits_data     (io_gemmResp_bits_data),
-    .io_resp_0_bits_err      (io_gemmResp_bits_err),
-    .io_resp_1_valid         (io_dmaResp_valid),
-    .io_resp_1_bits_data     (io_dmaResp_bits_data),
-    .io_resp_1_bits_err      (io_dmaResp_bits_err),
-    .io_resp_2_valid         (_schedCtrl_io_resp_valid),	// src/queen/scala/main/QueenTop.scala:56:35
-    .io_resp_2_bits_data     (_schedCtrl_io_resp_bits_data),	// src/queen/scala/main/QueenTop.scala:56:35
-    .io_resp_2_bits_err      (_schedCtrl_io_resp_bits_err),	// src/queen/scala/main/QueenTop.scala:56:35
+    .io_resp_0_valid
+      (_gemmLoop_io_resp_valid | _gemmSync_io_resp_valid & ~_gemmLoop_io_active),	// src/queen/scala/main/QueenTop.scala:53:34, :55:34, :93:{52,77,80}
+    .io_resp_0_bits_data
+      (_gemmLoop_io_resp_valid
+         ? _gemmLoop_io_resp_bits_data
+         : _gemmSync_io_resp_bits_data),	// src/queen/scala/main/QueenTop.scala:53:34, :55:34, :94:35
+    .io_resp_0_bits_err
+      (_gemmLoop_io_resp_valid ? _gemmLoop_io_resp_bits_err : _gemmSync_io_resp_bits_err),	// src/queen/scala/main/QueenTop.scala:53:34, :55:34, :94:35
+    .io_resp_1_valid
+      (_dmaLoop_io_resp_valid | _dmaSync_io_resp_valid & ~_dmaLoop_io_active),	// src/queen/scala/main/QueenTop.scala:54:33, :56:33, :93:{52,77,80}
+    .io_resp_1_bits_data
+      (_dmaLoop_io_resp_valid ? _dmaLoop_io_resp_bits_data : _dmaSync_io_resp_bits_data),	// src/queen/scala/main/QueenTop.scala:54:33, :56:33, :94:35
+    .io_resp_1_bits_err
+      (_dmaLoop_io_resp_valid ? _dmaLoop_io_resp_bits_err : _dmaSync_io_resp_bits_err),	// src/queen/scala/main/QueenTop.scala:54:33, :56:33, :94:35
+    .io_resp_2_valid         (_schedCtrl_io_resp_valid),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_resp_2_bits_data     (_schedCtrl_io_resp_bits_data),	// src/queen/scala/main/QueenTop.scala:61:35
+    .io_resp_2_bits_err      (_schedCtrl_io_resp_bits_err),	// src/queen/scala/main/QueenTop.scala:61:35
     .io_asyncRd_ready        (io_asyncRd_ready),
     .io_asyncRd_valid        (io_asyncRd_valid),
     .io_asyncRd_bits_addr    (io_asyncRd_bits_addr),
     .io_asyncRd_bits_data    (io_asyncRd_bits_data),
     .io_rdError_valid        (_qrd_io_rdError_valid),
     .io_rdError_bits         (_qrd_io_rdError_bits),
-    .io_markDummy            (_flush_io_start),	// src/queen/scala/main/QueenTop.scala:60:31
-    .io_flushing             (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:60:31
+    .io_markDummy            (_flush_io_start),	// src/queen/scala/main/QueenTop.scala:67:31
+    .io_flushing             (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:67:31
     .io_idle                 (_qrd_io_idle)
-  );	// src/queen/scala/main/QueenTop.scala:58:29
-  Queen_QueenMemMaster mem (	// src/queen/scala/main/QueenTop.scala:59:29
+  );	// src/queen/scala/main/QueenTop.scala:64:29
+  Queen_QueenMemMaster mem (	// src/queen/scala/main/QueenTop.scala:65:29
     .clock                  (clock),
     .reset                  (reset),
     .io_req_ready           (_mem_io_req_ready),
-    .io_req_valid           (_schedCtrl_io_memReq_valid),	// src/queen/scala/main/QueenTop.scala:56:35
-    .io_req_bits_op         (_schedCtrl_io_memReq_bits_op),	// src/queen/scala/main/QueenTop.scala:56:35
-    .io_req_bits_address    (_schedCtrl_io_memReq_bits_address),	// src/queen/scala/main/QueenTop.scala:56:35
-    .io_req_bits_operand    (_schedCtrl_io_memReq_bits_operand),	// src/queen/scala/main/QueenTop.scala:56:35
-    .io_memReq_ready        (io_memReq_ready),
-    .io_memReq_valid        (io_memReq_valid),
-    .io_memReq_bits_op      (io_memReq_bits_op),
-    .io_memReq_bits_address (io_memReq_bits_address),
-    .io_memReq_bits_operand (io_memReq_bits_operand),
-    .io_memResp_valid       (io_memResp_valid),
-    .io_memResp_bits_data   (io_memResp_bits_data),
-    .io_memResp_bits_error  (io_memResp_bits_error),
+    .io_req_valid           (_pollArb_io_out_valid),	// src/queen/scala/main/QueenTop.scala:129:33
+    .io_req_bits_op         (_pollArb_io_out_bits_op),	// src/queen/scala/main/QueenTop.scala:129:33
+    .io_req_bits_address    (_pollArb_io_out_bits_address),	// src/queen/scala/main/QueenTop.scala:129:33
+    .io_req_bits_operand    (_pollArb_io_out_bits_operand),	// src/queen/scala/main/QueenTop.scala:129:33
+    .io_axi_aw_valid        (_mem_io_axi_aw_valid),
+    .io_axi_aw_ready        (_arb_io_masters_0_aw_ready),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_axi_aw_payload_addr (_mem_io_axi_aw_payload_addr),
+    .io_axi_w_valid         (_mem_io_axi_w_valid),
+    .io_axi_w_ready         (_arb_io_masters_0_w_ready),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_axi_w_payload_data  (_mem_io_axi_w_payload_data),
+    .io_axi_w_payload_strb  (_mem_io_axi_w_payload_strb),
+    .io_axi_b_valid         (_arb_io_masters_0_b_valid),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_axi_b_payload_id    (_arb_io_masters_0_b_payload_id),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_axi_b_payload_resp  (_arb_io_masters_0_b_payload_resp),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_axi_ar_valid        (_mem_io_axi_ar_valid),
+    .io_axi_ar_ready        (_arb_io_masters_0_ar_ready),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_axi_ar_payload_addr (_mem_io_axi_ar_payload_addr),
+    .io_axi_r_valid         (_arb_io_masters_0_r_valid),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_axi_r_payload_data  (_arb_io_masters_0_r_payload_data),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_axi_r_payload_id    (_arb_io_masters_0_r_payload_id),	// src/queen/scala/main/QueenTop.scala:66:29
+    .io_axi_r_payload_resp  (_arb_io_masters_0_r_payload_resp),	// src/queen/scala/main/QueenTop.scala:66:29
     .io_rdData_valid        (_mem_io_rdData_valid),
     .io_rdData_bits         (_mem_io_rdData_bits),
     .io_err                 (_mem_io_err),
-    .io_drop                (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:60:31
+    .io_drop                (_flush_io_flushing),	// src/queen/scala/main/QueenTop.scala:67:31
     .io_used                (_mem_io_used),
+    .io_retire              (_mem_io_retire),
     .io_idle                (_mem_io_idle)
-  );	// src/queen/scala/main/QueenTop.scala:59:29
-  Queen_QueenFlushCtrl flush (	// src/queen/scala/main/QueenTop.scala:60:31
+  );	// src/queen/scala/main/QueenTop.scala:65:29
+  Queen_QueenMemArbiter arb (	// src/queen/scala/main/QueenTop.scala:66:29
+    .clock                        (clock),
+    .reset                        (reset),
+    .io_masters_0_aw_valid        (_mem_io_axi_aw_valid),	// src/queen/scala/main/QueenTop.scala:65:29
+    .io_masters_0_aw_ready        (_arb_io_masters_0_aw_ready),
+    .io_masters_0_aw_payload_addr (_mem_io_axi_aw_payload_addr),	// src/queen/scala/main/QueenTop.scala:65:29
+    .io_masters_0_w_valid         (_mem_io_axi_w_valid),	// src/queen/scala/main/QueenTop.scala:65:29
+    .io_masters_0_w_ready         (_arb_io_masters_0_w_ready),
+    .io_masters_0_w_payload_data  (_mem_io_axi_w_payload_data),	// src/queen/scala/main/QueenTop.scala:65:29
+    .io_masters_0_w_payload_strb  (_mem_io_axi_w_payload_strb),	// src/queen/scala/main/QueenTop.scala:65:29
+    .io_masters_0_b_valid         (_arb_io_masters_0_b_valid),
+    .io_masters_0_b_payload_id    (_arb_io_masters_0_b_payload_id),
+    .io_masters_0_b_payload_resp  (_arb_io_masters_0_b_payload_resp),
+    .io_masters_0_ar_valid        (_mem_io_axi_ar_valid),	// src/queen/scala/main/QueenTop.scala:65:29
+    .io_masters_0_ar_ready        (_arb_io_masters_0_ar_ready),
+    .io_masters_0_ar_payload_addr (_mem_io_axi_ar_payload_addr),	// src/queen/scala/main/QueenTop.scala:65:29
+    .io_masters_0_r_valid         (_arb_io_masters_0_r_valid),
+    .io_masters_0_r_payload_data  (_arb_io_masters_0_r_payload_data),
+    .io_masters_0_r_payload_id    (_arb_io_masters_0_r_payload_id),
+    .io_masters_0_r_payload_resp  (_arb_io_masters_0_r_payload_resp),
+    .io_masters_1_aw_valid        (_decoder_io_gemmAxi_aw_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_masters_1_aw_ready        (_arb_io_masters_1_aw_ready),
+    .io_masters_1_aw_payload_addr (_decoder_io_gemmAxi_aw_payload_addr),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_masters_1_w_valid         (_decoder_io_gemmAxi_w_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_masters_1_w_ready         (_arb_io_masters_1_w_ready),
+    .io_masters_1_w_payload_data  (_decoder_io_gemmAxi_w_payload_data),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_masters_1_w_payload_last  (_decoder_io_gemmAxi_w_payload_last),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_masters_1_b_valid         (_arb_io_masters_1_b_valid),
+    .io_masters_1_b_payload_resp  (_arb_io_masters_1_b_payload_resp),
+    .io_masters_1_ar_valid        (_decoder_io_gemmAxi_ar_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_masters_1_ar_ready        (_arb_io_masters_1_ar_ready),
+    .io_masters_1_ar_payload_addr (_decoder_io_gemmAxi_ar_payload_addr),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_masters_1_r_valid         (_arb_io_masters_1_r_valid),
+    .io_masters_1_r_payload_data  (_arb_io_masters_1_r_payload_data),
+    .io_masters_1_r_payload_resp  (_arb_io_masters_1_r_payload_resp),
+    .io_masters_1_r_payload_last  (_arb_io_masters_1_r_payload_last),
+    .io_masters_2_aw_valid        (_decoder_io_dmaAxi_aw_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_masters_2_aw_ready        (_arb_io_masters_2_aw_ready),
+    .io_masters_2_aw_payload_addr (_decoder_io_dmaAxi_aw_payload_addr),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_masters_2_w_valid         (_decoder_io_dmaAxi_w_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_masters_2_w_ready         (_arb_io_masters_2_w_ready),
+    .io_masters_2_w_payload_data  (_decoder_io_dmaAxi_w_payload_data),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_masters_2_w_payload_last  (_decoder_io_dmaAxi_w_payload_last),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_masters_2_b_valid         (_arb_io_masters_2_b_valid),
+    .io_masters_2_b_payload_resp  (_arb_io_masters_2_b_payload_resp),
+    .io_masters_2_ar_valid        (_decoder_io_dmaAxi_ar_valid),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_masters_2_ar_ready        (_arb_io_masters_2_ar_ready),
+    .io_masters_2_ar_payload_addr (_decoder_io_dmaAxi_ar_payload_addr),	// src/queen/scala/main/QueenTop.scala:52:33
+    .io_masters_2_r_valid         (_arb_io_masters_2_r_valid),
+    .io_masters_2_r_payload_data  (_arb_io_masters_2_r_payload_data),
+    .io_masters_2_r_payload_resp  (_arb_io_masters_2_r_payload_resp),
+    .io_masters_2_r_payload_last  (_arb_io_masters_2_r_payload_last),
+    .io_out_aw_valid              (io_memAxi_aw_valid),
+    .io_out_aw_ready              (io_memAxi_aw_ready),
+    .io_out_aw_payload_addr       (io_memAxi_aw_payload_addr),
+    .io_out_aw_payload_id         (io_memAxi_aw_payload_id),
+    .io_out_aw_payload_size       (io_memAxi_aw_payload_size),
+    .io_out_w_valid               (io_memAxi_w_valid),
+    .io_out_w_ready               (io_memAxi_w_ready),
+    .io_out_w_payload_data        (io_memAxi_w_payload_data),
+    .io_out_w_payload_strb        (io_memAxi_w_payload_strb),
+    .io_out_w_payload_last        (io_memAxi_w_payload_last),
+    .io_out_b_valid               (io_memAxi_b_valid),
+    .io_out_b_payload_id          (io_memAxi_b_payload_id),
+    .io_out_b_payload_resp        (io_memAxi_b_payload_resp),
+    .io_out_ar_valid              (io_memAxi_ar_valid),
+    .io_out_ar_ready              (io_memAxi_ar_ready),
+    .io_out_ar_payload_addr       (io_memAxi_ar_payload_addr),
+    .io_out_ar_payload_id         (io_memAxi_ar_payload_id),
+    .io_out_ar_payload_size       (io_memAxi_ar_payload_size),
+    .io_out_r_valid               (io_memAxi_r_valid),
+    .io_out_r_payload_data        (io_memAxi_r_payload_data),
+    .io_out_r_payload_id          (io_memAxi_r_payload_id),
+    .io_out_r_payload_resp        (io_memAxi_r_payload_resp),
+    .io_out_r_payload_last        (io_memAxi_r_payload_last)
+  );	// src/queen/scala/main/QueenTop.scala:66:29
+  Queen_QueenFlushCtrl flush (	// src/queen/scala/main/QueenTop.scala:67:31
     .clock         (clock),
     .reset         (reset),
-    .io_trig       (_schedCtrl_io_flushTrig),	// src/queen/scala/main/QueenTop.scala:56:35
+    .io_trig       (_schedCtrl_io_flushTrig),	// src/queen/scala/main/QueenTop.scala:61:35
     .io_cpuReq     (io_flushReq),
     .io_cpuAck     (io_flushAck),
     .io_devReq_0   (io_gemmFlushReq),
     .io_devReq_1   (io_dmaFlushReq),
     .io_devAck_0   (io_gemmFlushAck),
     .io_devAck_1   (io_dmaFlushAck),
-    .io_drained    (_flush_io_drained_T & _qrd_io_idle & _mem_io_idle),	// src/queen/scala/main/QueenTop.scala:58:29, :59:29, :110:29, :119:{59,74}
+    .io_drained    (_flush_io_drained_T & _qrd_io_idle & _mem_io_idle),	// src/queen/scala/main/QueenTop.scala:64:29, :65:29, :167:48, :168:{26,46,66,89}, :169:{25,44,63}, :170:29, :179:{59,74}
     .io_disturb
       (_decoder_io_inst_0_ready & io_inst_0_valid | _decoder_io_inst_1_ready
        & io_inst_1_valid | _decoder_io_inst_2_ready & io_inst_2_valid
        | _decoder_io_inst_3_ready & io_inst_3_valid | io_gemmCompletion_valid
-       | io_dmaCompletion_valid | io_vpuCompletion_valid | io_memResp_valid),	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenTop.scala:51:33, :121:{54,60}, :122:{33,59,85}
+       | io_dmaCompletion_valid | io_vpuCompletion_valid | io_memAxi_b_valid
+       | io_memAxi_r_valid),	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenTop.scala:52:33, :181:{54,60}, :182:{33,59,85}, :183:26
     .io_flushing   (_flush_io_flushing),
     .io_start      (_flush_io_start),
     .io_clearState (_flush_io_clearState),
     .io_idle       (_flush_io_idle)
-  );	// src/queen/scala/main/QueenTop.scala:60:31
-  assign io_inst_0_ready = _decoder_io_inst_0_ready;	// src/queen/scala/main/QueenTop.scala:12:7, :51:33
-  assign io_inst_1_ready = _decoder_io_inst_1_ready;	// src/queen/scala/main/QueenTop.scala:12:7, :51:33
-  assign io_inst_2_ready = _decoder_io_inst_2_ready;	// src/queen/scala/main/QueenTop.scala:12:7, :51:33
-  assign io_inst_3_ready = _decoder_io_inst_3_ready;	// src/queen/scala/main/QueenTop.scala:12:7, :51:33
+  );	// src/queen/scala/main/QueenTop.scala:67:31
+  Queen_RRArbiter2_QueenMemReq pollArb (	// src/queen/scala/main/QueenTop.scala:129:33
+    .clock                (clock),
+    .io_in_0_ready        (_pollArb_io_in_0_ready),
+    .io_in_0_valid        (_gemmSync_io_memReq_valid),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_0_bits_op      (_gemmSync_io_memReq_bits_op),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_0_bits_address (_gemmSync_io_memReq_bits_address),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_0_bits_operand (_gemmSync_io_memReq_bits_operand),	// src/queen/scala/main/QueenTop.scala:55:34
+    .io_in_1_ready        (_pollArb_io_in_1_ready),
+    .io_in_1_valid        (_dmaSync_io_memReq_valid),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_1_bits_op      (_dmaSync_io_memReq_bits_op),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_1_bits_address (_dmaSync_io_memReq_bits_address),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_in_1_bits_operand (_dmaSync_io_memReq_bits_operand),	// src/queen/scala/main/QueenTop.scala:56:33
+    .io_out_ready         (_mem_io_req_ready),	// src/queen/scala/main/QueenTop.scala:65:29
+    .io_out_valid         (_pollArb_io_out_valid),
+    .io_out_bits_op       (_pollArb_io_out_bits_op),
+    .io_out_bits_address  (_pollArb_io_out_bits_address),
+    .io_out_bits_operand  (_pollArb_io_out_bits_operand),
+    .io_chosen            (_pollArb_io_chosen)
+  );	// src/queen/scala/main/QueenTop.scala:129:33
+  Queen_Queue8_UInt1 pollOwner (	// src/queen/scala/main/QueenTop.scala:133:35
+    .clock        (clock),
+    .reset        (reset),
+    .io_enq_valid (_mem_io_req_ready & _pollArb_io_out_valid),	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/main/QueenTop.scala:65:29, :129:33
+    .io_enq_bits  (_pollArb_io_chosen),	// src/queen/scala/main/QueenTop.scala:129:33
+    .io_deq_ready (_mem_io_retire),	// src/queen/scala/main/QueenTop.scala:65:29
+    .io_deq_bits  (_pollOwner_io_deq_bits)
+  );	// src/queen/scala/main/QueenTop.scala:133:35
+  assign io_inst_0_ready = _decoder_io_inst_0_ready;	// src/queen/scala/main/QueenTop.scala:12:7, :52:33
+  assign io_inst_1_ready = _decoder_io_inst_1_ready;	// src/queen/scala/main/QueenTop.scala:12:7, :52:33
+  assign io_inst_2_ready = _decoder_io_inst_2_ready;	// src/queen/scala/main/QueenTop.scala:12:7, :52:33
+  assign io_inst_3_ready = _decoder_io_inst_3_ready;	// src/queen/scala/main/QueenTop.scala:12:7, :52:33
   assign io_gemmResp_ready = 1'h1;	// src/queen/scala/main/QueenTop.scala:12:7
   assign io_dmaResp_ready = 1'h1;	// src/queen/scala/main/QueenTop.scala:12:7
-  assign io_gemmTrace_bits_hwTag = 32'h0;	// src/queen/scala/main/QueenTop.scala:12:7, :52:34, :53:33, :56:35
-  assign io_dmaTrace_bits_hwTag = 32'h0;	// src/queen/scala/main/QueenTop.scala:12:7, :52:34, :53:33, :56:35
-  assign io_schedTrace_bits_hwTag = 32'h0;	// src/queen/scala/main/QueenTop.scala:12:7, :52:34, :53:33, :56:35
-  assign io_memResp_ready = 1'h1;	// src/queen/scala/main/QueenTop.scala:12:7
-  assign io_idle = _flush_io_drained_T & _qrd_io_idle & _mem_io_idle & _flush_io_idle;	// src/queen/scala/main/QueenTop.scala:12:7, :58:29, :59:29, :60:31, :110:{29,50,65,80}
-  assign io_events_0 = _sync_io_events_0;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_1 = _sync_io_events_1;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_2 = _sync_io_events_2;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_3 = _sync_io_events_3;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_4 = _sync_io_events_4;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_5 = _sync_io_events_5;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_6 = _sync_io_events_6;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_7 = _sync_io_events_7;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_8 = _sync_io_events_8;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_9 = _sync_io_events_9;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_10 = _sync_io_events_10;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_11 = _sync_io_events_11;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_12 = _sync_io_events_12;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_13 = _sync_io_events_13;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_14 = _sync_io_events_14;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_15 = _sync_io_events_15;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_16 = _sync_io_events_16;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_17 = _sync_io_events_17;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_18 = _sync_io_events_18;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_19 = _sync_io_events_19;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_20 = _sync_io_events_20;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_21 = _sync_io_events_21;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_22 = _sync_io_events_22;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_23 = _sync_io_events_23;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_24 = _sync_io_events_24;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_25 = _sync_io_events_25;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_26 = _sync_io_events_26;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_27 = _sync_io_events_27;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_28 = _sync_io_events_28;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_29 = _sync_io_events_29;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_30 = _sync_io_events_30;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_events_31 = _sync_io_events_31;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_timelines_0 = _sync_io_timelines_0;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_timelines_1 = _sync_io_timelines_1;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_timelines_2 = _sync_io_timelines_2;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_timelines_3 = _sync_io_timelines_3;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_timelines_4 = _sync_io_timelines_4;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_timelines_5 = _sync_io_timelines_5;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_timelines_6 = _sync_io_timelines_6;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_timelines_7 = _sync_io_timelines_7;	// src/queen/scala/main/QueenTop.scala:12:7, :57:30
-  assign io_faultValid = faultValid;	// src/queen/scala/main/QueenTop.scala:12:7, :142:37
-  assign io_faultKind = faultKind;	// src/queen/scala/main/QueenTop.scala:12:7, :143:36
-  assign io_faultEndpoint = faultEndpoint;	// src/queen/scala/main/QueenTop.scala:12:7, :144:40
-  assign io_faultCode = faultCode;	// src/queen/scala/main/QueenTop.scala:12:7, :145:36
-  assign io_faultIrq = faultValid;	// src/queen/scala/main/QueenTop.scala:12:7, :142:37
-  assign io_irq = faultValid;	// src/queen/scala/main/QueenTop.scala:12:7, :142:37
+  assign io_gemmTrace_bits_hwTag = 32'h0;	// src/queen/scala/main/QueenTop.scala:12:7, :57:34, :58:33, :61:35, :63:36
+  assign io_dmaTrace_bits_hwTag = 32'h0;	// src/queen/scala/main/QueenTop.scala:12:7, :57:34, :58:33, :61:35, :63:36
+  assign io_schedTrace_bits_hwTag = 32'h0;	// src/queen/scala/main/QueenTop.scala:12:7, :57:34, :58:33, :61:35, :63:36
+  assign io_memAxi_aw_payload_len = 8'h0;	// src/queen/scala/main/QueenTop.scala:12:7
+  assign io_memAxi_aw_payload_burst = 2'h1;	// src/queen/scala/main/QueenTop.scala:12:7
+  assign io_memAxi_b_ready = 1'h1;	// src/queen/scala/main/QueenTop.scala:12:7
+  assign io_memAxi_ar_payload_len = 8'h0;	// src/queen/scala/main/QueenTop.scala:12:7
+  assign io_memAxi_ar_payload_burst = 2'h1;	// src/queen/scala/main/QueenTop.scala:12:7
+  assign io_memAxi_r_ready = 1'h1;	// src/queen/scala/main/QueenTop.scala:12:7
+  assign io_eventApb_PREADY = 1'h1;	// src/queen/scala/main/QueenTop.scala:12:7
+  assign io_eventApb_PRDATA = 32'h0;	// src/queen/scala/main/QueenTop.scala:12:7, :57:34, :58:33, :61:35, :63:36
+  assign io_idle = _flush_io_drained_T & _qrd_io_idle & _mem_io_idle & _flush_io_idle;	// src/queen/scala/main/QueenTop.scala:12:7, :64:29, :65:29, :67:31, :167:48, :168:{26,46,66,89}, :169:{25,44,63}, :170:{29,50,65,80}
+  assign io_events_0 = _sync_io_events_0;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_1 = _sync_io_events_1;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_2 = _sync_io_events_2;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_3 = _sync_io_events_3;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_4 = _sync_io_events_4;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_5 = _sync_io_events_5;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_6 = _sync_io_events_6;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_7 = _sync_io_events_7;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_8 = _sync_io_events_8;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_9 = _sync_io_events_9;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_10 = _sync_io_events_10;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_11 = _sync_io_events_11;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_12 = _sync_io_events_12;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_13 = _sync_io_events_13;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_14 = _sync_io_events_14;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_15 = _sync_io_events_15;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_16 = _sync_io_events_16;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_17 = _sync_io_events_17;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_18 = _sync_io_events_18;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_19 = _sync_io_events_19;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_20 = _sync_io_events_20;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_21 = _sync_io_events_21;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_22 = _sync_io_events_22;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_23 = _sync_io_events_23;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_24 = _sync_io_events_24;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_25 = _sync_io_events_25;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_26 = _sync_io_events_26;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_27 = _sync_io_events_27;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_28 = _sync_io_events_28;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_29 = _sync_io_events_29;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_30 = _sync_io_events_30;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_events_31 = _sync_io_events_31;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_timelines_0 = _sync_io_timelines_0;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_timelines_1 = _sync_io_timelines_1;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_timelines_2 = _sync_io_timelines_2;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_timelines_3 = _sync_io_timelines_3;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_timelines_4 = _sync_io_timelines_4;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_timelines_5 = _sync_io_timelines_5;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_timelines_6 = _sync_io_timelines_6;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_timelines_7 = _sync_io_timelines_7;	// src/queen/scala/main/QueenTop.scala:12:7, :62:30
+  assign io_faultValid = faultValid;	// src/queen/scala/main/QueenTop.scala:12:7, :206:37
+  assign io_faultKind = faultKind;	// src/queen/scala/main/QueenTop.scala:12:7, :207:36
+  assign io_faultEndpoint = faultEndpoint;	// src/queen/scala/main/QueenTop.scala:12:7, :208:40
+  assign io_faultCode = faultCode;	// src/queen/scala/main/QueenTop.scala:12:7, :209:36
+  assign io_faultIrq = faultValid;	// src/queen/scala/main/QueenTop.scala:12:7, :206:37
+  assign io_irq = faultValid;	// src/queen/scala/main/QueenTop.scala:12:7, :206:37
 endmodule
 

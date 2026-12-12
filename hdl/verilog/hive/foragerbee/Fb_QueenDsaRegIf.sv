@@ -76,7 +76,6 @@ module Fb_QueenDsaRegIf(	// src/queen/scala/common/QueenDsaRegIf.scala:55:7
   input  [31:0] io_cmd_bits_3_bits_data0,	// src/queen/scala/common/QueenDsaRegIf.scala:60:16
                 io_cmd_bits_3_bits_data1,	// src/queen/scala/common/QueenDsaRegIf.scala:60:16
                 io_cmd_bits_3_bits_swTag,	// src/queen/scala/common/QueenDsaRegIf.scala:60:16
-  input         io_resp_ready,	// src/queen/scala/common/QueenDsaRegIf.scala:60:16
   output        io_resp_valid,	// src/queen/scala/common/QueenDsaRegIf.scala:60:16
   output [31:0] io_resp_bits_data,	// src/queen/scala/common/QueenDsaRegIf.scala:60:16
   output        io_resp_bits_err,	// src/queen/scala/common/QueenDsaRegIf.scala:60:16
@@ -232,10 +231,7 @@ module Fb_QueenDsaRegIf(	// src/queen/scala/common/QueenDsaRegIf.scala:55:7
      isRun_2_layerCapture,
      isRun_1_layerCapture,
      isRun_0_layerCapture};	// src/queen/scala/common/QueenDsaRegIf.scala:93:55, :95:32
-  wire [3:0]        _hasRd_T =
-    {isRd_3_layerCapture, isRd_2_layerCapture, isRd_1_layerCapture, isRd_0_layerCapture};	// src/queen/scala/common/QueenDsaRegIf.scala:94:54, :96:30
-  wire              io_cmd_ready_0 =
-    (|_hasRun_T) ? io_startReady : ~(|_hasRd_T) | io_resp_ready;	// src/queen/scala/common/QueenDsaRegIf.scala:95:{32,39}, :96:{30,37}, :98:{24,51}
+  wire              io_cmd_ready_0 = ~(|_hasRun_T) | io_startReady;	// src/queen/scala/common/QueenDsaRegIf.scala:95:{32,39}, :98:24
   wire              accept = io_cmd_ready_0 & io_cmd_valid;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/common/QueenDsaRegIf.scala:98:24
   wire              _wrOk_T = io_cmd_bits_0_bits_reg0Addr < 10'h23;	// src/queen/scala/common/QueenDsaRegIf.scala:118:11
   wire              _wrOk_T_1 = io_cmd_bits_0_bits_reg0Addr == 10'h60;	// src/queen/scala/common/QueenDsaRegIf.scala:118:35, :133:36
@@ -1271,7 +1267,12 @@ module Fb_QueenDsaRegIf(	// src/queen/scala/common/QueenDsaRegIf.scala:55:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
   assign io_cmd_ready = io_cmd_ready_0;	// src/queen/scala/common/QueenDsaRegIf.scala:55:7, :98:24
-  assign io_resp_valid = accept & (|_hasRd_T);	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/common/QueenDsaRegIf.scala:55:7, :96:{30,37}, :188:29
+  assign io_resp_valid =
+    accept
+    & (|{isRd_3_layerCapture,
+         isRd_2_layerCapture,
+         isRd_1_layerCapture,
+         isRd_0_layerCapture});	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/queen/scala/common/QueenDsaRegIf.scala:55:7, :94:54, :96:{30,37}, :188:29
   assign io_resp_bits_data =
     _io_resp_bits_err_T
       ? _GEN[rdAddr[5:0]]

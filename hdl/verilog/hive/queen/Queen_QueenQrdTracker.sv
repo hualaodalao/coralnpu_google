@@ -222,8 +222,7 @@ module Queen_QueenQrdTracker(	// src/queen/scala/main/QueenQrdTracker.scala:20:7
      {_fifos_1_io_deq_valid},
      {_fifos_0_io_deq_valid}};	// src/queen/scala/main/QueenQrdTracker.scala:60:43, :76:54
   wire             headReady = (|count) & (_GEN_4 | _GEN_7[io_rdError_bits_0]);	// src/queen/scala/main/QueenQrdTracker.scala:42:32, :70:35, :75:31, :76:{39,54}
-  wire             writeBack = (|io_asyncRd_bits_addr_0) & ~headResp_err;	// src/queen/scala/main/QueenQrdTracker.scala:75:31, :77:{42,50,53}
-  wire             pop = headReady & (~writeBack | io_asyncRd_ready);	// src/queen/scala/main/QueenQrdTracker.scala:76:39, :77:50, :84:{33,37,48}
+  wire             pop = headReady & (~(|io_asyncRd_bits_addr_0) | io_asyncRd_ready);	// src/queen/scala/main/QueenQrdTracker.scala:75:31, :76:39, :77:42, :84:{33,37,48}
   always @(posedge clock) begin	// src/queen/scala/main/QueenQrdTracker.scala:20:7
     automatic logic [1:0] _GEN_8 = _GEN + _GEN_0;	// src/queen/scala/main/QueenQrdTracker.scala:48:72
     automatic logic       _GEN_9;	// src/queen/scala/main/QueenQrdTracker.scala:37:30, :51:33, :52:47
@@ -883,9 +882,10 @@ module Queen_QueenQrdTracker(	// src/queen/scala/main/QueenQrdTracker.scala:20:7
     .io_deq_bits_err  (_fifos_2_io_deq_bits_err)
   );	// src/queen/scala/main/QueenQrdTracker.scala:60:43
   assign io_used = count;	// src/queen/scala/main/QueenQrdTracker.scala:20:7, :42:32
-  assign io_asyncRd_valid = headReady & writeBack;	// src/queen/scala/main/QueenQrdTracker.scala:20:7, :76:39, :77:50, :79:35
+  assign io_asyncRd_valid = headReady & (|io_asyncRd_bits_addr_0);	// src/queen/scala/main/QueenQrdTracker.scala:20:7, :75:31, :76:39, :77:42, :79:35
   assign io_asyncRd_bits_addr = io_asyncRd_bits_addr_0;	// src/queen/scala/main/QueenQrdTracker.scala:20:7, :75:31
-  assign io_asyncRd_bits_data = _GEN_4 ? 32'hDEADBEEF : _GEN_5[io_rdError_bits_0];	// src/queen/scala/main/QueenQrdTracker.scala:20:7, :74:20, :75:31
+  assign io_asyncRd_bits_data =
+    headResp_err | _GEN_4 ? 32'hDEADBEEF : _GEN_5[io_rdError_bits_0];	// src/queen/scala/main/QueenQrdTracker.scala:20:7, :74:20, :75:31, :81:32
   assign io_rdError_valid = pop & headResp_err & ~io_flushing;	// src/queen/scala/main/QueenQrdTracker.scala:20:7, :62:54, :75:31, :84:33, :85:{29,45}
   assign io_rdError_bits = io_rdError_bits_0;	// src/queen/scala/main/QueenQrdTracker.scala:20:7, :75:31
   assign io_idle =

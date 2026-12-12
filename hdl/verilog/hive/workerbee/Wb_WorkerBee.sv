@@ -152,6 +152,14 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
                  io_deviceIdle,	// src/workerbee/scala/main/WorkerBee.scala:9:14
   input          io_flushReq,	// src/workerbee/scala/main/WorkerBee.scala:9:14
   output         io_flushAck,	// src/workerbee/scala/main/WorkerBee.scala:9:14
+  input  [11:0]  io_apb_PADDR,	// src/workerbee/scala/main/WorkerBee.scala:9:14
+  input          io_apb_PSEL,	// src/workerbee/scala/main/WorkerBee.scala:9:14
+                 io_apb_PENABLE,	// src/workerbee/scala/main/WorkerBee.scala:9:14
+  output         io_apb_PREADY,	// src/workerbee/scala/main/WorkerBee.scala:9:14
+  input          io_apb_PWRITE,	// src/workerbee/scala/main/WorkerBee.scala:9:14
+  input  [31:0]  io_apb_PWDATA,	// src/workerbee/scala/main/WorkerBee.scala:9:14
+  output [31:0]  io_apb_PRDATA,	// src/workerbee/scala/main/WorkerBee.scala:9:14
+  output         io_apb_PSLVERR,	// src/workerbee/scala/main/WorkerBee.scala:9:14
                  io_perf_dmaA,	// src/workerbee/scala/main/WorkerBee.scala:9:14
                  io_perf_dmaB,	// src/workerbee/scala/main/WorkerBee.scala:9:14
                  io_perf_dmaC,	// src/workerbee/scala/main/WorkerBee.scala:9:14
@@ -168,528 +176,539 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
                  io_perf_rdSelLast	// src/workerbee/scala/main/WorkerBee.scala:9:14
 );
 
-  wire            scratchpad_io_scaleBPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:588:45
-  wire            scratchpad_io_scaleAPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:584:45
-  wire            dmaErrors_7;	// src/workerbee/scala/main/WorkerBee.scala:501:36
-  wire            dmaErrors_6;	// src/workerbee/scala/main/WorkerBee.scala:500:36
-  wire            dmaErrors_3;	// src/workerbee/scala/main/WorkerBee.scala:499:{36,50}
-  wire            scratchpad_io_aPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:337:34
-  wire            cvt_io_in_valid;	// src/workerbee/scala/main/WorkerBee.scala:303:{47,73}
-  wire            scratchpad_io_bPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:290:34
-  wire            _cScaleFifo_io_push_ready;	// src/workerbee/scala/main/WorkerBee.scala:607:28
-  wire            _cScaleFifo_io_pop_valid;	// src/workerbee/scala/main/WorkerBee.scala:607:28
-  wire [7:0]      _cScaleFifo_io_pop_payload;	// src/workerbee/scala/main/WorkerBee.scala:607:28
-  wire            _cDmaScale_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:90:45
-  wire            _cDmaScale_io_dmaExtWrIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:90:45
-  wire            _cDmaScale_io_bufPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:90:45
-  wire            _bDmaScale_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:89:45
-  wire            _bDmaScale_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:89:45
-  wire            _bDmaScale_io_bufPush_valid;	// src/workerbee/scala/main/WorkerBee.scala:89:45
-  wire [31:0]     _bDmaScale_io_bufPush_payload;	// src/workerbee/scala/main/WorkerBee.scala:89:45
-  wire            _aDmaScale_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:88:45
-  wire            _aDmaScale_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:88:45
-  wire [31:0]     _aDmaScale_io_dmaExtRdIF_req_payload_addr;	// src/workerbee/scala/main/WorkerBee.scala:88:45
-  wire            _aDmaScale_io_bufPush_valid;	// src/workerbee/scala/main/WorkerBee.scala:88:45
-  wire [31:0]     _aDmaScale_io_bufPush_payload;	// src/workerbee/scala/main/WorkerBee.scala:88:45
-  wire            _osSeq_io_aIn_ready;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_scaleAIn_ready;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_bIn_ready;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_scaleBIn_ready;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_advance;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_aOut;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_aScaleByte;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_aTokenValid;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_aLast;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_0;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_1;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_2;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_3;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_4;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_5;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_6;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_7;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_8;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_9;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_10;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_11;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_12;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_13;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_14;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [15:0]     _osSeq_io_bOut_15;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_0;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_1;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_2;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_3;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_4;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_5;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_6;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_7;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_8;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_9;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_10;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_11;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_12;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_13;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_14;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [7:0]      _osSeq_io_scaleBByte_15;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_0;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_1;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_2;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_3;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_4;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_5;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_6;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_7;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_8;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_9;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_10;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_11;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_12;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_13;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_14;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_headValid_15;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire            _osSeq_io_resultsReady;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [1:0]      _osSeq_io_phase;	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  wire [39:0]     _wbComb_io_cOut_0;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_cOut_1;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_cOut_2;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_cOut_3;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_cOut_4;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_cOut_5;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_cOut_6;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_cOut_7;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_cOut_8;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_cOut_9;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_cOut_10;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_cOut_11;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_cOut_12;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_cOut_13;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_cOut_14;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_cOut_15;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_validOut;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_0;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_1;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_2;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_3;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_4;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_5;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_6;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_7;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_8;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_9;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_10;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_11;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_12;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_13;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_14;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire [39:0]     _wbComb_io_osPsum_15;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_0;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_1;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_2;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_3;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_4;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_5;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_6;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_7;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_8;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_9;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_10;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_11;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_12;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_13;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_14;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osConsume_15;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_0;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_1;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_2;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_3;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_4;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_5;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_6;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_7;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_8;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_9;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_10;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_11;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_12;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_13;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_14;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _wbComb_io_osDone_15;	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  wire            _cvt_io_in_ready;	// src/workerbee/scala/main/WorkerBee.scala:85:26
-  wire            _cvt_io_out_valid;	// src/workerbee/scala/main/WorkerBee.scala:85:26
-  wire [511:0]    _cvt_io_out_bits;	// src/workerbee/scala/main/WorkerBee.scala:85:26
-  wire            _cvt_io_scaleOut_valid;	// src/workerbee/scala/main/WorkerBee.scala:85:26
-  wire [7:0]      _cvt_io_scaleOut_bits;	// src/workerbee/scala/main/WorkerBee.scala:85:26
-  wire            _executor_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_done;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_cStoreGate;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_cPeek;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_aPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_bPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_cPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_cPush_valid;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [639:0]    _executor_io_cPush_payload;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_flushA;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_flushB;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_flushC;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_scaleAPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_scaleBPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_0;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_1;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_2;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_3;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_4;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_5;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_6;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_7;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_8;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_9;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_10;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_11;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_12;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_13;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_14;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleAIn_15;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_0;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_1;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_2;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_3;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_4;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_5;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_6;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_7;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_8;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_9;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_10;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_11;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_12;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_13;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_14;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [7:0]      _executor_io_wbScaleBIn_15;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_biasIn_ready;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_biasFetchReq;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_biasFetchNt;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_rqMIn_ready;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_rqMFetchReq;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_rqMFetchNt;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_0;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_1;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_2;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_3;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_4;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_5;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_6;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_7;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_8;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_9;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_10;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_11;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_12;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_13;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_14;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [31:0]     _executor_io_rqMOut_15;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_0;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_1;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_2;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_3;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_4;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_5;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_6;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_7;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_8;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_9;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_10;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_11;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_12;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_13;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_14;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbAIn_15;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_0;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_1;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_2;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_3;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_4;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_5;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_6;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_7;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_8;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_9;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_10;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_11;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_12;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_13;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_14;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_wbPsumIn_15;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_wbLoadH;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_wbLoadV;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_wbLoadVLock;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_wbLoadW;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_wbLoadWLock;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_0;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_1;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_2;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_3;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_4;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_5;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_6;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_7;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_8;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_9;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_10;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_11;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_12;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_13;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_14;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_wbWIn_15;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_wbWrSel;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_wbRdSelIn;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_wbValidIn;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_wbClear;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_progress;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_osActive;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_osStart;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [15:0]     _executor_io_osKTiles;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_osMxMode;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_osScaleOne;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [2:0]      _executor_io_osScaleAStep;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [2:0]      _executor_io_osScaleBStep;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [5:0]      _executor_io_osScaleABlk;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [5:0]      _executor_io_osScaleBBlk;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_osScaleBAligned;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_0;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_1;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_2;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_3;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_4;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_5;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_6;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_7;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_8;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_9;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_10;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_11;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_12;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_13;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_14;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire [39:0]     _executor_io_osSeed_15;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_osSeedEn;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_perf_stallA;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _executor_io_perf_stallB;	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  wire            _cDma_io_doneBlock;	// src/workerbee/scala/main/WorkerBee.scala:83:26
-  wire            _cDma_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:83:26
-  wire            _cDma_io_dmaExtWrIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:83:26
-  wire            _cDma_io_bufPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:83:26
-  wire [15:0]     _cDma_io_nCntOut;	// src/workerbee/scala/main/WorkerBee.scala:83:26
-  wire            _bDma_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:82:26
-  wire            _bDma_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:82:26
-  wire            _bDma_io_bufPush_valid;	// src/workerbee/scala/main/WorkerBee.scala:82:26
-  wire [255:0]    _bDma_io_bufPush_payload;	// src/workerbee/scala/main/WorkerBee.scala:82:26
-  wire [127:0]    _bDma_io_stretchSrc;	// src/workerbee/scala/main/WorkerBee.scala:82:26
-  wire            _aDma_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:81:26
-  wire            _aDma_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:81:26
-  wire            _aDma_io_bufPush_valid;	// src/workerbee/scala/main/WorkerBee.scala:81:26
-  wire [255:0]    _aDma_io_bufPush_payload;	// src/workerbee/scala/main/WorkerBee.scala:81:26
-  wire            _scratchpad_io_aPop_valid;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire [255:0]    _scratchpad_io_aPop_payload;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire [6:0]      _scratchpad_io_aOccupancy;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire            _scratchpad_io_bPush_ready;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire            _scratchpad_io_bPop_valid;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire [255:0]    _scratchpad_io_bPop_payload;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire [6:0]      _scratchpad_io_bOccupancy;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire            _scratchpad_io_cPush_ready;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire            _scratchpad_io_cPop_valid;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire [639:0]    _scratchpad_io_cPop_payload;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire [6:0]      _scratchpad_io_cOccupancy;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire            _scratchpad_io_scaleAPop_valid;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire [31:0]     _scratchpad_io_scaleAPop_payload;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire            _scratchpad_io_scaleBPush_ready;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire            _scratchpad_io_scaleBPop_valid;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire [31:0]     _scratchpad_io_scaleBPop_payload;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire [6:0]      _scratchpad_io_scaleBOccupancy;	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  wire            _calcConfig_io_startOut;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire            _calcConfig_io_errPluse;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [3:0]      _calcConfig_io_errCode;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [15:0]     _calcConfig_io_calcConfig_nTile;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [15:0]     _calcConfig_io_calcConfig_kTile;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [31:0]     _calcConfig_io_calcConfig_aRowAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [31:0]     _calcConfig_io_calcConfig_bRowAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [31:0]     _calcConfig_io_calcConfig_cRowAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [31:0]     _calcConfig_io_calcConfig_aColTileAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [31:0]     _calcConfig_io_calcConfig_cColTileAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [31:0]     _calcConfig_io_calcConfig_bColTileAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [31:0]     _calcConfig_io_calcConfig_scaleARowAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [31:0]     _calcConfig_io_calcConfig_scaleAColTileAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [31:0]     _calcConfig_io_calcConfig_scaleBRowAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [31:0]     _calcConfig_io_calcConfig_scaleBColTileAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [31:0]     _calcConfig_io_calcConfig_scaleCRowAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [31:0]     _calcConfig_io_calcConfig_scaleCColTileAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [31:0]     _calcConfig_io_calcConfig_cBeatAddrStep;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [3:0]      _calcConfig_io_calcConfig_cDmaBufBeatTar;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [3:0]      _calcConfig_io_calcConfig_cDmaDmaBeatTar;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire            _calcConfig_io_calcConfig_isAX2;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire            _calcConfig_io_calcConfig_isBX2;	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  wire [31:0]     _regIf_io_cfgRegs_0;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [31:0]     _regIf_io_cfgRegs_1;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [31:0]     _regIf_io_cfgRegs_2;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [31:0]     _regIf_io_cfgRegs_3;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [31:0]     _regIf_io_cfgRegs_4;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [31:0]     _regIf_io_cfgRegs_5;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [31:0]     _regIf_io_cfgRegs_6;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [31:0]     _regIf_io_cfgRegs_7;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [31:0]     _regIf_io_cfgRegs_8;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [31:0]     _regIf_io_cfgRegs_9;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [31:0]     _regIf_io_cfgRegs_10;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [31:0]     _regIf_io_cfgRegs_11;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire            _regIf_io_start;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [31:0]     _regIf_io_startSwTag;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire            _regIf_io_hwSignal_enable;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire            _regIf_io_hwSignal_isTimeline;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [4:0]      _regIf_io_hwSignal_group;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [31:0]     _regIf_io_hwSignal_mask;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [2:0]      _regIf_io_hwSignal_timeline;	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  wire [7:0][6:0] _GEN = '{7'h4C, 7'h48, 7'h44, 7'h40, 7'h3C, 7'h38, 7'h30, 7'h0};	// src/workerbee/scala/main/WorkerBee.scala:203:10
-  reg             inFlight;	// src/workerbee/scala/main/WorkerBee.scala:100:33
-  reg  [31:0]     swTagCtx;	// src/workerbee/scala/main/WorkerBee.scala:101:33
-  reg             hwSigCtx_enable;	// src/workerbee/scala/main/WorkerBee.scala:102:33
-  reg             hwSigCtx_isTimeline;	// src/workerbee/scala/main/WorkerBee.scala:102:33
-  reg  [4:0]      hwSigCtx_group;	// src/workerbee/scala/main/WorkerBee.scala:102:33
-  reg  [31:0]     hwSigCtx_mask;	// src/workerbee/scala/main/WorkerBee.scala:102:33
-  reg  [2:0]      hwSigCtx_timeline;	// src/workerbee/scala/main/WorkerBee.scala:102:33
-  reg  [3:0]      errorCodeReg;	// src/workerbee/scala/main/WorkerBee.scala:103:37
-  reg             flushing;	// src/workerbee/scala/main/WorkerBee.scala:105:33
-  reg             flushAckReg;	// src/workerbee/scala/main/WorkerBee.scala:106:36
-  wire            io_completion_valid_0 = _executor_io_done | _calcConfig_io_errPluse;	// src/workerbee/scala/main/WorkerBee.scala:79:26, :84:26, :113:18
-  reg             tracingSt;	// src/workerbee/scala/main/WorkerBee.scala:142:26
-  reg  [7:0]      tracingTagReg;	// src/workerbee/scala/main/WorkerBee.scala:144:26
-  wire            _GEN_0 = ~tracingSt & _regIf_io_start;	// src/workerbee/scala/main/WorkerBee.scala:38:21, :142:26, :149:{18,26}, :150:23, :151:19
-  wire            _aDmaScale_io_start_T = _regIf_io_cfgRegs_5[3:0] == 4'h3;	// src/workerbee/scala/main/WbEnum.scala:9:43, src/workerbee/scala/main/WorkerBee.scala:38:21, :53:24
-  wire            _aDmaScale_io_start_T_1 = _regIf_io_cfgRegs_5[3:0] == 4'h4;	// src/workerbee/scala/main/WbEnum.scala:9:59, src/workerbee/scala/main/WorkerBee.scala:38:21, :53:24
-  wire            _bDmaScale_io_start_T_3 = _regIf_io_cfgRegs_5[7:4] == 4'h5;	// src/workerbee/scala/main/WbEnum.scala:10:43, src/workerbee/scala/main/WorkerBee.scala:38:21, :54:24
+  wire            scratchpad_io_scaleBPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:625:45
+  wire            scratchpad_io_scaleAPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:621:45
+  wire            dmaErrors_7;	// src/workerbee/scala/main/WorkerBee.scala:538:36
+  wire            dmaErrors_6;	// src/workerbee/scala/main/WorkerBee.scala:537:36
+  wire            dmaErrors_3;	// src/workerbee/scala/main/WorkerBee.scala:536:{36,50}
+  wire            scratchpad_io_aPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:374:34
+  wire            cvt_io_in_valid;	// src/workerbee/scala/main/WorkerBee.scala:340:{47,73}
+  wire            scratchpad_io_bPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:327:34
+  wire            _cScaleFifo_io_push_ready;	// src/workerbee/scala/main/WorkerBee.scala:644:28
+  wire            _cScaleFifo_io_pop_valid;	// src/workerbee/scala/main/WorkerBee.scala:644:28
+  wire [7:0]      _cScaleFifo_io_pop_payload;	// src/workerbee/scala/main/WorkerBee.scala:644:28
+  wire            _cDmaScale_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:127:45
+  wire            _cDmaScale_io_dmaExtWrIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:127:45
+  wire            _cDmaScale_io_bufPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:127:45
+  wire            _bDmaScale_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:126:45
+  wire            _bDmaScale_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:126:45
+  wire            _bDmaScale_io_bufPush_valid;	// src/workerbee/scala/main/WorkerBee.scala:126:45
+  wire [31:0]     _bDmaScale_io_bufPush_payload;	// src/workerbee/scala/main/WorkerBee.scala:126:45
+  wire            _aDmaScale_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:125:45
+  wire            _aDmaScale_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:125:45
+  wire [31:0]     _aDmaScale_io_dmaExtRdIF_req_payload_addr;	// src/workerbee/scala/main/WorkerBee.scala:125:45
+  wire            _aDmaScale_io_bufPush_valid;	// src/workerbee/scala/main/WorkerBee.scala:125:45
+  wire [31:0]     _aDmaScale_io_bufPush_payload;	// src/workerbee/scala/main/WorkerBee.scala:125:45
+  wire            _osSeq_io_aIn_ready;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_scaleAIn_ready;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_bIn_ready;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_scaleBIn_ready;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_advance;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_aOut;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_aScaleByte;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_aTokenValid;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_aLast;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_0;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_1;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_2;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_3;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_4;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_5;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_6;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_7;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_8;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_9;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_10;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_11;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_12;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_13;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_14;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [15:0]     _osSeq_io_bOut_15;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_0;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_1;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_2;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_3;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_4;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_5;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_6;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_7;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_8;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_9;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_10;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_11;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_12;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_13;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_14;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [7:0]      _osSeq_io_scaleBByte_15;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_0;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_1;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_2;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_3;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_4;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_5;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_6;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_7;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_8;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_9;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_10;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_11;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_12;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_13;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_14;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_headValid_15;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire            _osSeq_io_resultsReady;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [1:0]      _osSeq_io_phase;	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  wire [39:0]     _wbComb_io_cOut_0;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_cOut_1;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_cOut_2;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_cOut_3;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_cOut_4;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_cOut_5;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_cOut_6;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_cOut_7;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_cOut_8;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_cOut_9;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_cOut_10;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_cOut_11;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_cOut_12;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_cOut_13;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_cOut_14;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_cOut_15;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_validOut;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_0;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_1;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_2;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_3;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_4;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_5;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_6;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_7;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_8;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_9;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_10;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_11;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_12;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_13;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_14;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire [39:0]     _wbComb_io_osPsum_15;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_0;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_1;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_2;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_3;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_4;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_5;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_6;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_7;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_8;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_9;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_10;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_11;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_12;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_13;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_14;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osConsume_15;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_0;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_1;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_2;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_3;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_4;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_5;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_6;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_7;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_8;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_9;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_10;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_11;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_12;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_13;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_14;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _wbComb_io_osDone_15;	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  wire            _cvt_io_in_ready;	// src/workerbee/scala/main/WorkerBee.scala:122:26
+  wire            _cvt_io_out_valid;	// src/workerbee/scala/main/WorkerBee.scala:122:26
+  wire [511:0]    _cvt_io_out_bits;	// src/workerbee/scala/main/WorkerBee.scala:122:26
+  wire            _cvt_io_scaleOut_valid;	// src/workerbee/scala/main/WorkerBee.scala:122:26
+  wire [7:0]      _cvt_io_scaleOut_bits;	// src/workerbee/scala/main/WorkerBee.scala:122:26
+  wire            _executor_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_done;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_cStoreGate;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_cPeek;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_aPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_bPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_cPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_cPush_valid;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [639:0]    _executor_io_cPush_payload;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_flushA;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_flushB;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_flushC;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_scaleAPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_scaleBPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_0;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_1;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_2;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_3;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_4;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_5;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_6;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_7;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_8;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_9;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_10;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_11;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_12;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_13;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_14;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleAIn_15;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_0;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_1;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_2;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_3;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_4;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_5;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_6;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_7;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_8;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_9;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_10;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_11;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_12;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_13;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_14;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [7:0]      _executor_io_wbScaleBIn_15;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_biasIn_ready;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_biasFetchReq;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_biasFetchNt;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_rqMIn_ready;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_rqMFetchReq;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_rqMFetchNt;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_0;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_1;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_2;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_3;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_4;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_5;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_6;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_7;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_8;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_9;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_10;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_11;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_12;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_13;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_14;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [31:0]     _executor_io_rqMOut_15;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_0;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_1;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_2;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_3;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_4;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_5;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_6;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_7;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_8;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_9;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_10;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_11;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_12;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_13;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_14;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbAIn_15;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_0;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_1;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_2;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_3;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_4;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_5;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_6;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_7;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_8;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_9;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_10;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_11;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_12;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_13;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_14;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_wbPsumIn_15;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_wbLoadH;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_wbLoadV;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_wbLoadVLock;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_wbLoadW;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_wbLoadWLock;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_0;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_1;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_2;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_3;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_4;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_5;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_6;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_7;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_8;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_9;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_10;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_11;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_12;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_13;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_14;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_wbWIn_15;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_wbWrSel;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_wbRdSelIn;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_wbValidIn;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_wbClear;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_progress;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_osActive;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_osStart;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [15:0]     _executor_io_osKTiles;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_osMxMode;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_osScaleOne;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [2:0]      _executor_io_osScaleAStep;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [2:0]      _executor_io_osScaleBStep;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [5:0]      _executor_io_osScaleABlk;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [5:0]      _executor_io_osScaleBBlk;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_osScaleBAligned;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_0;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_1;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_2;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_3;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_4;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_5;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_6;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_7;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_8;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_9;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_10;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_11;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_12;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_13;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_14;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire [39:0]     _executor_io_osSeed_15;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_osSeedEn;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_perf_stallA;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _executor_io_perf_stallB;	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  wire            _cDma_io_doneBlock;	// src/workerbee/scala/main/WorkerBee.scala:120:26
+  wire            _cDma_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:120:26
+  wire            _cDma_io_dmaExtWrIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:120:26
+  wire            _cDma_io_bufPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:120:26
+  wire [15:0]     _cDma_io_nCntOut;	// src/workerbee/scala/main/WorkerBee.scala:120:26
+  wire            _bDma_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:119:26
+  wire            _bDma_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:119:26
+  wire            _bDma_io_bufPush_valid;	// src/workerbee/scala/main/WorkerBee.scala:119:26
+  wire [255:0]    _bDma_io_bufPush_payload;	// src/workerbee/scala/main/WorkerBee.scala:119:26
+  wire [127:0]    _bDma_io_stretchSrc;	// src/workerbee/scala/main/WorkerBee.scala:119:26
+  wire            _aDma_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:118:26
+  wire            _aDma_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:118:26
+  wire            _aDma_io_bufPush_valid;	// src/workerbee/scala/main/WorkerBee.scala:118:26
+  wire [255:0]    _aDma_io_bufPush_payload;	// src/workerbee/scala/main/WorkerBee.scala:118:26
+  wire            _scratchpad_io_aPop_valid;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire [255:0]    _scratchpad_io_aPop_payload;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire [6:0]      _scratchpad_io_aOccupancy;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire            _scratchpad_io_bPush_ready;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire            _scratchpad_io_bPop_valid;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire [255:0]    _scratchpad_io_bPop_payload;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire [6:0]      _scratchpad_io_bOccupancy;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire            _scratchpad_io_cPush_ready;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire            _scratchpad_io_cPop_valid;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire [639:0]    _scratchpad_io_cPop_payload;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire [6:0]      _scratchpad_io_cOccupancy;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire            _scratchpad_io_scaleAPop_valid;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire [31:0]     _scratchpad_io_scaleAPop_payload;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire            _scratchpad_io_scaleBPush_ready;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire            _scratchpad_io_scaleBPop_valid;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire [31:0]     _scratchpad_io_scaleBPop_payload;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire [6:0]      _scratchpad_io_scaleBOccupancy;	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  wire            _calcConfig_io_startOut;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire            _calcConfig_io_errPluse;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [3:0]      _calcConfig_io_errCode;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [15:0]     _calcConfig_io_calcConfig_nTile;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [15:0]     _calcConfig_io_calcConfig_kTile;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [31:0]     _calcConfig_io_calcConfig_aRowAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [31:0]     _calcConfig_io_calcConfig_bRowAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [31:0]     _calcConfig_io_calcConfig_cRowAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [31:0]     _calcConfig_io_calcConfig_aColTileAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [31:0]     _calcConfig_io_calcConfig_cColTileAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [31:0]     _calcConfig_io_calcConfig_bColTileAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [31:0]     _calcConfig_io_calcConfig_scaleARowAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [31:0]     _calcConfig_io_calcConfig_scaleAColTileAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [31:0]     _calcConfig_io_calcConfig_scaleBRowAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [31:0]     _calcConfig_io_calcConfig_scaleBColTileAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [31:0]     _calcConfig_io_calcConfig_scaleCRowAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [31:0]     _calcConfig_io_calcConfig_scaleCColTileAddressOffset;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [31:0]     _calcConfig_io_calcConfig_cBeatAddrStep;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [3:0]      _calcConfig_io_calcConfig_cDmaBufBeatTar;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire [3:0]      _calcConfig_io_calcConfig_cDmaDmaBeatTar;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire            _calcConfig_io_calcConfig_isAX2;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire            _calcConfig_io_calcConfig_isBX2;	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  wire            _regIf_io_cmd_ready;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire            _regIf_io_resp_valid;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [31:0]     _regIf_io_resp_bits_data;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire            _regIf_io_resp_bits_err;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire            _regIf_io_wrErr_0;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire            _regIf_io_wrErr_1;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire            _regIf_io_wrErr_2;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire            _regIf_io_wrErr_3;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [31:0]     _regIf_io_cfgRegs_0;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [31:0]     _regIf_io_cfgRegs_1;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [31:0]     _regIf_io_cfgRegs_2;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [31:0]     _regIf_io_cfgRegs_3;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [31:0]     _regIf_io_cfgRegs_4;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [31:0]     _regIf_io_cfgRegs_5;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [31:0]     _regIf_io_cfgRegs_6;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [31:0]     _regIf_io_cfgRegs_7;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [31:0]     _regIf_io_cfgRegs_8;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [31:0]     _regIf_io_cfgRegs_9;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [31:0]     _regIf_io_cfgRegs_10;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [31:0]     _regIf_io_cfgRegs_11;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire            _regIf_io_start;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [31:0]     _regIf_io_startSwTag;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire            _regIf_io_hwSignal_enable;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire            _regIf_io_hwSignal_isTimeline;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [4:0]      _regIf_io_hwSignal_group;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [31:0]     _regIf_io_hwSignal_mask;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [2:0]      _regIf_io_hwSignal_timeline;	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  wire [7:0][6:0] _GEN = '{7'h4C, 7'h48, 7'h44, 7'h40, 7'h3C, 7'h38, 7'h30, 7'h0};	// src/workerbee/scala/main/WorkerBee.scala:240:10
+  wire            apbReq = io_apb_PSEL & io_apb_PENABLE;	// src/workerbee/scala/main/WorkerBee.scala:45:36
+  wire            apbIsRun = io_apb_PWRITE & io_apb_PADDR == 12'hFFC;	// src/workerbee/scala/main/WorkerBee.scala:47:{40,56}
+  wire            apbAccept = apbReq & ~io_cmd_valid & _regIf_io_cmd_ready;	// src/workerbee/scala/main/WorkerBee.scala:40:21, :45:36, :76:{34,37,47}
+  reg             inFlight;	// src/workerbee/scala/main/WorkerBee.scala:137:33
+  reg  [31:0]     swTagCtx;	// src/workerbee/scala/main/WorkerBee.scala:138:33
+  reg             hwSigCtx_enable;	// src/workerbee/scala/main/WorkerBee.scala:139:33
+  reg             hwSigCtx_isTimeline;	// src/workerbee/scala/main/WorkerBee.scala:139:33
+  reg  [4:0]      hwSigCtx_group;	// src/workerbee/scala/main/WorkerBee.scala:139:33
+  reg  [31:0]     hwSigCtx_mask;	// src/workerbee/scala/main/WorkerBee.scala:139:33
+  reg  [2:0]      hwSigCtx_timeline;	// src/workerbee/scala/main/WorkerBee.scala:139:33
+  reg  [3:0]      errorCodeReg;	// src/workerbee/scala/main/WorkerBee.scala:140:37
+  reg             flushing;	// src/workerbee/scala/main/WorkerBee.scala:142:33
+  reg             flushAckReg;	// src/workerbee/scala/main/WorkerBee.scala:143:36
+  wire            io_completion_valid_0 = _executor_io_done | _calcConfig_io_errPluse;	// src/workerbee/scala/main/WorkerBee.scala:116:26, :121:26, :150:18
+  reg             tracingSt;	// src/workerbee/scala/main/WorkerBee.scala:179:26
+  reg  [7:0]      tracingTagReg;	// src/workerbee/scala/main/WorkerBee.scala:181:26
+  wire            _GEN_0 = ~tracingSt & _regIf_io_start;	// src/workerbee/scala/main/WorkerBee.scala:40:21, :179:26, :186:{18,26}, :187:23, :188:19
+  wire            _aDmaScale_io_start_T = _regIf_io_cfgRegs_5[3:0] == 4'h3;	// src/workerbee/scala/main/WbEnum.scala:9:43, src/workerbee/scala/main/WorkerBee.scala:40:21, :90:24
+  wire            _aDmaScale_io_start_T_1 = _regIf_io_cfgRegs_5[3:0] == 4'h4;	// src/workerbee/scala/main/WbEnum.scala:9:59, src/workerbee/scala/main/WorkerBee.scala:40:21, :90:24
+  wire            _bDmaScale_io_start_T_3 = _regIf_io_cfgRegs_5[7:4] == 4'h5;	// src/workerbee/scala/main/WbEnum.scala:10:43, src/workerbee/scala/main/WorkerBee.scala:40:21, :91:24
   wire            w4a8Mix =
-    (_aDmaScale_io_start_T | _aDmaScale_io_start_T_1) & _bDmaScale_io_start_T_3;	// src/workerbee/scala/main/WbEnum.scala:9:{43,54,59}, :10:43, src/workerbee/scala/main/WorkerBee.scala:172:36
+    (_aDmaScale_io_start_T | _aDmaScale_io_start_T_1) & _bDmaScale_io_start_T_3;	// src/workerbee/scala/main/WbEnum.scala:9:{43,54,59}, :10:43, src/workerbee/scala/main/WorkerBee.scala:209:36
   wire            intW4a8Mix =
-    _regIf_io_cfgRegs_5[3:0] == 4'h8 & _regIf_io_cfgRegs_5[7:4] == 4'h9;	// src/workerbee/scala/main/WorkerBee.scala:38:21, :53:24, :54:24, :179:{18,38,54}
+    _regIf_io_cfgRegs_5[3:0] == 4'h8 & _regIf_io_cfgRegs_5[7:4] == 4'h9;	// src/workerbee/scala/main/WorkerBee.scala:40:21, :90:24, :91:24, :216:{18,38,54}
   assign scratchpad_io_bPop_ready =
-    _executor_io_osActive ? _osSeq_io_bIn_ready : _executor_io_bPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:84:26, :87:24, :290:34
-  reg  [15:0]     blkLatchCnt;	// src/workerbee/scala/main/WorkerBee.scala:293:36
-  wire            _io_perf_epilogue_T = _cvt_io_in_ready & cvt_io_in_valid;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/workerbee/scala/main/WorkerBee.scala:85:26, :303:{47,73}
-  wire            _cvt_io_in_valid_T_1 = blkLatchCnt != _regIf_io_cfgRegs_0[15:0];	// src/workerbee/scala/main/WorkerBee.scala:38:21, :47:21, :293:36, :296:42, :297:78
+    _executor_io_osActive ? _osSeq_io_bIn_ready : _executor_io_bPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:121:26, :124:24, :327:34
+  reg  [15:0]     blkLatchCnt;	// src/workerbee/scala/main/WorkerBee.scala:330:36
+  wire            _io_perf_epilogue_T = _cvt_io_in_ready & cvt_io_in_valid;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/workerbee/scala/main/WorkerBee.scala:122:26, :340:{47,73}
+  wire            _cvt_io_in_valid_T_1 = blkLatchCnt != _regIf_io_cfgRegs_0[15:0];	// src/workerbee/scala/main/WorkerBee.scala:40:21, :84:21, :330:36, :333:42, :334:78
   assign cvt_io_in_valid =
-    _scratchpad_io_cPop_valid & _executor_io_cStoreGate & _cvt_io_in_valid_T_1;	// src/workerbee/scala/main/WorkerBee.scala:80:26, :84:26, :296:42, :297:78, :303:{47,73}
+    _scratchpad_io_cPop_valid & _executor_io_cStoreGate & _cvt_io_in_valid_T_1;	// src/workerbee/scala/main/WorkerBee.scala:117:26, :121:26, :333:42, :334:78, :340:{47,73}
   wire [20:0]     _cNRemain_T_1 =
-    {5'h0, _regIf_io_cfgRegs_1[15:0]} - {1'h0, _cDma_io_nCntOut, 4'h0};	// src/workerbee/scala/main/WorkerBee.scala:38:21, :48:21, :83:26, :310:36
+    {5'h0, _regIf_io_cfgRegs_1[15:0]} - {1'h0, _cDma_io_nCntOut, 4'h0};	// src/workerbee/scala/main/WorkerBee.scala:40:21, :85:21, :120:26, :347:36
   assign scratchpad_io_aPop_ready =
-    _executor_io_osActive ? _osSeq_io_aIn_ready : _executor_io_aPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:84:26, :87:24, :337:34
+    _executor_io_osActive ? _osSeq_io_aIn_ready : _executor_io_aPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:121:26, :124:24, :374:34
   wire [3:0]      _wbComb_io_bFmtIn_bFmtChain_T =
-    intW4a8Mix ? 4'h8 : _regIf_io_cfgRegs_5[7:4];	// src/workerbee/scala/main/WorkerBee.scala:38:21, :54:24, :179:{18,38}, :374:42
+    intW4a8Mix ? 4'h8 : _regIf_io_cfgRegs_5[7:4];	// src/workerbee/scala/main/WorkerBee.scala:40:21, :91:24, :216:{18,38}, :411:42
   wire [3:0]      wbComb_io_bFmtIn_bFmtChain =
-    w4a8Mix ? 4'h3 : _wbComb_io_bFmtIn_bFmtChain_T;	// src/workerbee/scala/main/WbEnum.scala:9:43, src/workerbee/scala/main/WorkerBee.scala:172:36, :374:{10,42}
-  reg  [1:0]      biasFState;	// src/workerbee/scala/main/WorkerBee.scala:456:30
-  reg  [15:0]     biasFNt;	// src/workerbee/scala/main/WorkerBee.scala:457:30
-  reg  [4:0]      biasFSent;	// src/workerbee/scala/main/WorkerBee.scala:458:30
-  reg  [4:0]      biasFRcvd;	// src/workerbee/scala/main/WorkerBee.scala:459:30
-  reg  [6:0]      biasPortInfl;	// src/workerbee/scala/main/WorkerBee.scala:460:31
-  reg             biasFPhaseBias;	// src/workerbee/scala/main/WorkerBee.scala:461:33
-  reg             biasFPhaseM;	// src/workerbee/scala/main/WorkerBee.scala:462:33
-  wire            biasSteal_layerCapture = |biasFState;	// src/workerbee/scala/main/WorkerBee.scala:456:30, :469:32
-  wire            rspToBias = biasFState == 2'h2;	// src/workerbee/scala/main/WorkerBee.scala:456:30, :470:32
-  wire [31:0]     _GEN_1 = {10'h0, biasFNt, 6'h0};	// src/workerbee/scala/main/WorkerBee.scala:457:30, :473:{41,51}
-  wire [31:0]     _GEN_2 = {25'h0, biasFSent, 2'h0};	// src/workerbee/scala/main/WorkerBee.scala:458:30, :473:72
+    w4a8Mix ? 4'h3 : _wbComb_io_bFmtIn_bFmtChain_T;	// src/workerbee/scala/main/WbEnum.scala:9:43, src/workerbee/scala/main/WorkerBee.scala:209:36, :411:{10,42}
+  reg  [1:0]      biasFState;	// src/workerbee/scala/main/WorkerBee.scala:493:30
+  reg  [15:0]     biasFNt;	// src/workerbee/scala/main/WorkerBee.scala:494:30
+  reg  [4:0]      biasFSent;	// src/workerbee/scala/main/WorkerBee.scala:495:30
+  reg  [4:0]      biasFRcvd;	// src/workerbee/scala/main/WorkerBee.scala:496:30
+  reg  [6:0]      biasPortInfl;	// src/workerbee/scala/main/WorkerBee.scala:497:31
+  reg             biasFPhaseBias;	// src/workerbee/scala/main/WorkerBee.scala:498:33
+  reg             biasFPhaseM;	// src/workerbee/scala/main/WorkerBee.scala:499:33
+  wire            biasSteal_layerCapture = |biasFState;	// src/workerbee/scala/main/WorkerBee.scala:493:30, :506:32
+  wire            rspToBias = biasFState == 2'h2;	// src/workerbee/scala/main/WorkerBee.scala:57:8, :493:30, :507:32
+  wire [31:0]     _GEN_1 = {10'h0, biasFNt, 6'h0};	// src/workerbee/scala/main/WorkerBee.scala:494:30, :510:{41,51}
+  wire [31:0]     _GEN_2 = {25'h0, biasFSent, 2'h0};	// src/workerbee/scala/main/WorkerBee.scala:495:30, :510:72
   wire            io_perf_scaleA_0 =
     biasSteal_layerCapture
       ? (rspToBias | (&biasFState)) & ~(biasFSent[4])
-      : _aDmaScale_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:88:45, :456:30, :458:30, :469:32, :470:32, :471:32, :472:{52,85,98}, :476:29
-  wire            _dmaErrors_3_T = biasFState != 2'h2;	// src/workerbee/scala/main/WorkerBee.scala:456:30, :470:32, :482:46
-  wire            executor_io_biasIn_valid = io_dmaScaleA_rsp_valid & rspToBias;	// src/workerbee/scala/main/WorkerBee.scala:470:32, :484:55
-  wire            executor_io_rqMIn_valid = io_dmaScaleA_rsp_valid & (&biasFState);	// src/workerbee/scala/main/WorkerBee.scala:456:30, :471:32, :486:54
+      : _aDmaScale_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:125:45, :493:30, :495:30, :506:32, :507:32, :508:32, :509:{52,85,98}, :513:29
+  wire            _dmaErrors_3_T = biasFState != 2'h2;	// src/workerbee/scala/main/WorkerBee.scala:57:8, :493:30, :507:32, :519:46
+  wire            executor_io_biasIn_valid = io_dmaScaleA_rsp_valid & rspToBias;	// src/workerbee/scala/main/WorkerBee.scala:507:32, :521:55
+  wire            executor_io_rqMIn_valid = io_dmaScaleA_rsp_valid & (&biasFState);	// src/workerbee/scala/main/WorkerBee.scala:493:30, :508:32, :523:54
   wire            io_dmaScaleA_rsp_ready_0 =
-    rspToBias ? _executor_io_biasIn_ready : ~(&biasFState) | _executor_io_rqMIn_ready;	// src/workerbee/scala/main/WorkerBee.scala:84:26, :456:30, :470:32, :471:32, :488:29, :489:30
-  wire            _scalePortError_T = io_dmaScaleA_rsp_valid & io_dmaScaleA_rsp_ready_0;	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:488:29
-  wire            scalePortError = _scalePortError_T & io_dmaScaleA_rsp_payload_err;	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:498:43
-  assign dmaErrors_3 = scalePortError & _dmaErrors_3_T & ~(&biasFState);	// src/workerbee/scala/main/WorkerBee.scala:456:30, :470:32, :471:32, :482:{46,60}, :498:43, :499:{36,50}
-  assign dmaErrors_6 = scalePortError & rspToBias;	// src/workerbee/scala/main/WorkerBee.scala:470:32, :498:43, :500:36
-  assign dmaErrors_7 = scalePortError & (&biasFState);	// src/workerbee/scala/main/WorkerBee.scala:456:30, :471:32, :498:43, :501:36
-  wire            _layerCapture = _executor_io_biasFetchReq | _executor_io_rqMFetchReq;	// src/workerbee/scala/main/WorkerBee.scala:84:26, :504:44
+    rspToBias ? _executor_io_biasIn_ready : ~(&biasFState) | _executor_io_rqMIn_ready;	// src/workerbee/scala/main/WorkerBee.scala:121:26, :493:30, :507:32, :508:32, :525:29, :526:30
+  wire            _scalePortError_T = io_dmaScaleA_rsp_valid & io_dmaScaleA_rsp_ready_0;	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:525:29
+  wire            scalePortError = _scalePortError_T & io_dmaScaleA_rsp_payload_err;	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:535:43
+  assign dmaErrors_3 = scalePortError & _dmaErrors_3_T & ~(&biasFState);	// src/workerbee/scala/main/WorkerBee.scala:493:30, :507:32, :508:32, :519:{46,60}, :535:43, :536:{36,50}
+  assign dmaErrors_6 = scalePortError & rspToBias;	// src/workerbee/scala/main/WorkerBee.scala:507:32, :535:43, :537:36
+  assign dmaErrors_7 = scalePortError & (&biasFState);	// src/workerbee/scala/main/WorkerBee.scala:493:30, :508:32, :535:43, :538:36
+  wire            _layerCapture = _executor_io_biasFetchReq | _executor_io_rqMFetchReq;	// src/workerbee/scala/main/WorkerBee.scala:121:26, :541:44
   assign scratchpad_io_scaleAPop_ready =
-    _executor_io_osActive ? _osSeq_io_scaleAIn_ready : _executor_io_scaleAPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:84:26, :87:24, :584:45
+    _executor_io_osActive ? _osSeq_io_scaleAIn_ready : _executor_io_scaleAPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:121:26, :124:24, :621:45
   assign scratchpad_io_scaleBPop_ready =
-    _executor_io_osActive ? _osSeq_io_scaleBIn_ready : _executor_io_scaleBPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:84:26, :87:24, :588:45
+    _executor_io_osActive ? _osSeq_io_scaleBIn_ready : _executor_io_scaleBPop_ready;	// src/workerbee/scala/main/WorkerBee.scala:121:26, :124:24, :625:45
   wire            io_deviceIdle_0 =
     ~_executor_io_busy & ~inFlight & ~_executor_io_osActive & ~_aDma_io_busy
     & ~_bDma_io_busy & ~_cDma_io_busy & _scratchpad_io_aOccupancy == 7'h0
     & _scratchpad_io_bOccupancy == 7'h0 & _scratchpad_io_cOccupancy == 7'h0
     & ~biasSteal_layerCapture & biasPortInfl == 7'h0 & ~_cDmaScale_io_busy
-    & ~_aDmaScale_io_busy & ~_bDmaScale_io_busy & _scratchpad_io_scaleBOccupancy == 7'h0;	// src/workerbee/scala/main/WorkerBee.scala:80:26, :81:26, :82:26, :83:26, :84:26, :88:45, :89:45, :90:45, :100:33, :115:26, :200:22, :401:23, :460:31, :469:32, :540:34, :632:{20,38,51,76}, :633:{5,19,22,36,39,53}, :634:{30,38,66,74}, :635:{30,38,41,62,79}, :637:{7,30,33,56,59,82}, :638:43
-  wire            osRun = _osSeq_io_phase == 2'h1;	// src/workerbee/scala/main/WorkerBee.scala:87:24, :657:30
+    & ~_aDmaScale_io_busy & ~_bDmaScale_io_busy & _scratchpad_io_scaleBOccupancy == 7'h0;	// src/workerbee/scala/main/WorkerBee.scala:117:26, :118:26, :119:26, :120:26, :121:26, :125:45, :126:45, :127:45, :137:33, :152:26, :237:22, :438:23, :497:31, :506:32, :577:34, :669:{20,38,51,76}, :670:{5,19,22,36,39,53}, :671:{30,38,66,74}, :672:{30,38,41,62,79}, :674:{7,30,33,56,59,82}, :675:43
+  wire            osRun = _osSeq_io_phase == 2'h1;	// src/workerbee/scala/main/WorkerBee.scala:124:24, :694:30
   always @(posedge clock) begin	// src/workerbee/scala/main/WorkerBee.scala:4:7
     if (reset) begin	// src/workerbee/scala/main/WorkerBee.scala:4:7
-      inFlight <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:100:33
-      swTagCtx <= 32'h0;	// src/workerbee/scala/main/WorkerBee.scala:101:33
-      hwSigCtx_enable <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:102:33
-      hwSigCtx_isTimeline <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:102:33
-      hwSigCtx_group <= 5'h0;	// src/workerbee/scala/main/WorkerBee.scala:102:33
-      hwSigCtx_mask <= 32'h0;	// src/workerbee/scala/main/WorkerBee.scala:102:33
-      hwSigCtx_timeline <= 3'h0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :102:33
-      errorCodeReg <= 4'h0;	// src/workerbee/scala/main/WorkerBee.scala:103:37
-      flushing <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:105:33
-      flushAckReg <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:106:36
-      tracingSt <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:142:26
-      blkLatchCnt <= 16'h0;	// src/workerbee/scala/main/WorkerBee.scala:293:36
-      biasFState <= 2'h0;	// src/workerbee/scala/main/WorkerBee.scala:456:30
-      biasFNt <= 16'h0;	// src/workerbee/scala/main/WorkerBee.scala:457:30
-      biasFSent <= 5'h0;	// src/workerbee/scala/main/WorkerBee.scala:458:30
-      biasFRcvd <= 5'h0;	// src/workerbee/scala/main/WorkerBee.scala:459:30
-      biasPortInfl <= 7'h0;	// src/workerbee/scala/main/WorkerBee.scala:200:22, :460:31
-      biasFPhaseBias <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:461:33
-      biasFPhaseM <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:462:33
+      inFlight <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:137:33
+      swTagCtx <= 32'h0;	// src/workerbee/scala/main/WorkerBee.scala:138:33
+      hwSigCtx_enable <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:139:33
+      hwSigCtx_isTimeline <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:139:33
+      hwSigCtx_group <= 5'h0;	// src/workerbee/scala/main/WorkerBee.scala:139:33
+      hwSigCtx_mask <= 32'h0;	// src/workerbee/scala/main/WorkerBee.scala:139:33
+      hwSigCtx_timeline <= 3'h0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :139:33
+      errorCodeReg <= 4'h0;	// src/workerbee/scala/main/WorkerBee.scala:140:37
+      flushing <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:142:33
+      flushAckReg <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:143:36
+      tracingSt <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:179:26
+      blkLatchCnt <= 16'h0;	// src/workerbee/scala/main/WorkerBee.scala:330:36
+      biasFState <= 2'h0;	// src/workerbee/scala/main/WorkerBee.scala:493:30
+      biasFNt <= 16'h0;	// src/workerbee/scala/main/WorkerBee.scala:494:30
+      biasFSent <= 5'h0;	// src/workerbee/scala/main/WorkerBee.scala:495:30
+      biasFRcvd <= 5'h0;	// src/workerbee/scala/main/WorkerBee.scala:496:30
+      biasPortInfl <= 7'h0;	// src/workerbee/scala/main/WorkerBee.scala:237:22, :497:31
+      biasFPhaseBias <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:498:33
+      biasFPhaseM <= 1'h0;	// src/workerbee/scala/main/WorkerBee.scala:499:33
     end
     else begin	// src/workerbee/scala/main/WorkerBee.scala:4:7
       automatic logic            _GEN_3;	// src/utils/Stream/Stream.scala:43:26
-      automatic logic            _GEN_4;	// src/workerbee/scala/main/WorkerBee.scala:526:24
-      automatic logic [3:0][1:0] _GEN_5;	// src/workerbee/scala/main/WorkerBee.scala:470:32, :507:24, :509:75, :519:36, :526:42
-      automatic logic [3:0][4:0] _GEN_6;	// src/workerbee/scala/main/WorkerBee.scala:458:30, :470:32, :507:24, :509:75, :526:42
-      automatic logic [3:0][4:0] _GEN_7;	// src/workerbee/scala/main/WorkerBee.scala:459:30, :470:32, :507:24, :509:75, :526:42
-      _GEN_3 = io_perf_scaleA_0 & io_dmaScaleA_req_ready;	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:476:29
-      _GEN_4 = biasFRcvd == 5'h10;	// src/workerbee/scala/main/WorkerBee.scala:310:54, :459:30, :526:24
-      inFlight <= ~io_completion_valid_0 & (_regIf_io_start | inFlight);	// src/workerbee/scala/main/WorkerBee.scala:38:21, :100:33, :107:20, :108:14, :113:{18,34,45}
-      if (_regIf_io_start) begin	// src/workerbee/scala/main/WorkerBee.scala:38:21
-        swTagCtx <= _regIf_io_startSwTag;	// src/workerbee/scala/main/WorkerBee.scala:38:21, :101:33
-        hwSigCtx_enable <= _regIf_io_hwSignal_enable;	// src/workerbee/scala/main/WorkerBee.scala:38:21, :102:33
-        hwSigCtx_isTimeline <= _regIf_io_hwSignal_isTimeline;	// src/workerbee/scala/main/WorkerBee.scala:38:21, :102:33
-        hwSigCtx_group <= _regIf_io_hwSignal_group;	// src/workerbee/scala/main/WorkerBee.scala:38:21, :102:33
-        hwSigCtx_mask <= _regIf_io_hwSignal_mask;	// src/workerbee/scala/main/WorkerBee.scala:38:21, :102:33
-        hwSigCtx_timeline <= _regIf_io_hwSignal_timeline;	// src/workerbee/scala/main/WorkerBee.scala:38:21, :102:33
+      automatic logic            _GEN_4;	// src/workerbee/scala/main/WorkerBee.scala:563:24
+      automatic logic [3:0][1:0] _GEN_5;	// src/workerbee/scala/main/WorkerBee.scala:507:32, :544:24, :546:75, :556:36, :563:42
+      automatic logic [3:0][4:0] _GEN_6;	// src/workerbee/scala/main/WorkerBee.scala:495:30, :507:32, :544:24, :546:75, :563:42
+      automatic logic [3:0][4:0] _GEN_7;	// src/workerbee/scala/main/WorkerBee.scala:496:30, :507:32, :544:24, :546:75, :563:42
+      _GEN_3 = io_perf_scaleA_0 & io_dmaScaleA_req_ready;	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:513:29
+      _GEN_4 = biasFRcvd == 5'h10;	// src/workerbee/scala/main/WorkerBee.scala:347:54, :496:30, :563:24
+      inFlight <= ~io_completion_valid_0 & (_regIf_io_start | inFlight);	// src/workerbee/scala/main/WorkerBee.scala:40:21, :137:33, :144:20, :145:14, :150:{18,34,45}
+      if (_regIf_io_start) begin	// src/workerbee/scala/main/WorkerBee.scala:40:21
+        swTagCtx <= _regIf_io_startSwTag;	// src/workerbee/scala/main/WorkerBee.scala:40:21, :138:33
+        hwSigCtx_enable <= _regIf_io_hwSignal_enable;	// src/workerbee/scala/main/WorkerBee.scala:40:21, :139:33
+        hwSigCtx_isTimeline <= _regIf_io_hwSignal_isTimeline;	// src/workerbee/scala/main/WorkerBee.scala:40:21, :139:33
+        hwSigCtx_group <= _regIf_io_hwSignal_group;	// src/workerbee/scala/main/WorkerBee.scala:40:21, :139:33
+        hwSigCtx_mask <= _regIf_io_hwSignal_mask;	// src/workerbee/scala/main/WorkerBee.scala:40:21, :139:33
+        hwSigCtx_timeline <= _regIf_io_hwSignal_timeline;	// src/workerbee/scala/main/WorkerBee.scala:40:21, :139:33
       end
-      if (_calcConfig_io_errPluse)	// src/workerbee/scala/main/WorkerBee.scala:79:26
-        errorCodeReg <= _calcConfig_io_errCode;	// src/workerbee/scala/main/WorkerBee.scala:79:26, :103:37
-      else if (_regIf_io_start)	// src/workerbee/scala/main/WorkerBee.scala:38:21
-        errorCodeReg <= 4'h0;	// src/workerbee/scala/main/WorkerBee.scala:103:37
-      flushing <= io_flushReq & (io_flushReq & ~flushAckReg | flushing);	// src/workerbee/scala/main/WorkerBee.scala:105:33, :106:36, :644:{20,23,37,48}, :646:{22,33}
+      if (_calcConfig_io_errPluse)	// src/workerbee/scala/main/WorkerBee.scala:116:26
+        errorCodeReg <= _calcConfig_io_errCode;	// src/workerbee/scala/main/WorkerBee.scala:116:26, :140:37
+      else if (_regIf_io_start)	// src/workerbee/scala/main/WorkerBee.scala:40:21
+        errorCodeReg <= 4'h0;	// src/workerbee/scala/main/WorkerBee.scala:140:37
+      flushing <= io_flushReq & (io_flushReq & ~flushAckReg | flushing);	// src/workerbee/scala/main/WorkerBee.scala:142:33, :143:36, :681:{20,23,37,48}, :683:{22,33}
       flushAckReg <=
-        io_flushReq & (flushing & io_deviceIdle_0 & ~flushAckReg | flushAckReg);	// src/workerbee/scala/main/WorkerBee.scala:105:33, :106:36, :632:{38,51,76}, :633:{19,36,53}, :634:{38,74}, :635:{38,62,79}, :637:{30,56,82}, :644:23, :645:{17,34,51,65}, :646:{22,57}
-      tracingSt <= _GEN_0 | tracingSt;	// src/workerbee/scala/main/WorkerBee.scala:142:26, :149:26, :150:23, :151:19
-      if (_cDma_io_doneBlock | _regIf_io_start)	// src/workerbee/scala/main/WorkerBee.scala:38:21, :83:26, :295:26
-        blkLatchCnt <= 16'h0;	// src/workerbee/scala/main/WorkerBee.scala:293:36
+        io_flushReq & (flushing & io_deviceIdle_0 & ~flushAckReg | flushAckReg);	// src/workerbee/scala/main/WorkerBee.scala:142:33, :143:36, :669:{38,51,76}, :670:{19,36,53}, :671:{38,74}, :672:{38,62,79}, :674:{30,56,82}, :681:23, :682:{17,34,51,65}, :683:{22,57}
+      tracingSt <= _GEN_0 | tracingSt;	// src/workerbee/scala/main/WorkerBee.scala:179:26, :186:26, :187:23, :188:19
+      if (_cDma_io_doneBlock | _regIf_io_start)	// src/workerbee/scala/main/WorkerBee.scala:40:21, :120:26, :332:26
+        blkLatchCnt <= 16'h0;	// src/workerbee/scala/main/WorkerBee.scala:330:36
       else if (_io_perf_epilogue_T)	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
-        blkLatchCnt <= blkLatchCnt + 16'h1;	// src/workerbee/scala/main/WorkerBee.scala:293:36, :294:53
+        blkLatchCnt <= blkLatchCnt + 16'h1;	// src/workerbee/scala/main/WorkerBee.scala:330:36, :331:53
       _GEN_5 =
         {{(&biasFState) & _GEN_4 ? 2'h0 : biasFState},
          {_GEN_4 ? {2{biasFPhaseM}} : biasFState},
          {(|biasPortInfl) ? biasFState : {1'h1, ~biasFPhaseBias}},
-         {_layerCapture ? 2'h1 : biasFState}};	// src/workerbee/scala/main/WorkerBee.scala:456:30, :460:31, :461:33, :462:33, :470:32, :471:32, :495:70, :504:44, :507:24, :509:75, :515:25, :519:36, :520:{22,28}, :526:{24,42}, :529:{22,28}, :535:{42,55}, :657:30
-      biasFState <= _GEN_5[biasFState];	// src/workerbee/scala/main/WorkerBee.scala:456:30, :470:32, :507:24, :509:75, :519:36, :526:42
-      if (biasFState == 2'h0 & _layerCapture) begin	// src/workerbee/scala/main/WorkerBee.scala:456:30, :457:30, :504:44, :507:24, :509:75, :510:25
+         {_layerCapture ? 2'h1 : biasFState}};	// src/workerbee/scala/main/WorkerBee.scala:493:30, :497:31, :498:33, :499:33, :507:32, :508:32, :532:70, :541:44, :544:24, :546:75, :552:25, :556:36, :557:{22,28}, :563:{24,42}, :566:{22,28}, :572:{42,55}, :694:30
+      biasFState <= _GEN_5[biasFState];	// src/workerbee/scala/main/WorkerBee.scala:493:30, :507:32, :544:24, :546:75, :556:36, :563:42
+      if (biasFState == 2'h0 & _layerCapture) begin	// src/workerbee/scala/main/WorkerBee.scala:493:30, :494:30, :541:44, :544:24, :546:75, :547:25
         biasFNt <=
-          _executor_io_biasFetchReq ? _executor_io_biasFetchNt : _executor_io_rqMFetchNt;	// src/workerbee/scala/main/WorkerBee.scala:84:26, :457:30, :510:31
-        biasFPhaseBias <= _executor_io_biasFetchReq;	// src/workerbee/scala/main/WorkerBee.scala:84:26, :461:33
-        biasFPhaseM <= _executor_io_rqMFetchReq;	// src/workerbee/scala/main/WorkerBee.scala:84:26, :462:33
+          _executor_io_biasFetchReq ? _executor_io_biasFetchNt : _executor_io_rqMFetchNt;	// src/workerbee/scala/main/WorkerBee.scala:121:26, :494:30, :547:31
+        biasFPhaseBias <= _executor_io_biasFetchReq;	// src/workerbee/scala/main/WorkerBee.scala:121:26, :498:33
+        biasFPhaseM <= _executor_io_rqMFetchReq;	// src/workerbee/scala/main/WorkerBee.scala:121:26, :499:33
       end
       _GEN_6 =
         {{(&biasFState) & _GEN_3 ? biasFSent + 5'h1 : biasFSent},
          {_GEN_4 ? 5'h0 : _GEN_3 ? biasFSent + 5'h1 : biasFSent},
          {biasFSent},
-         {_layerCapture ? 5'h0 : biasFSent}};	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:456:30, :458:30, :470:32, :471:32, :504:44, :507:24, :509:75, :511:25, :524:{32,44,57}, :526:{24,42}, :527:21, :533:{32,44,57}
-      biasFSent <= _GEN_6[biasFState];	// src/workerbee/scala/main/WorkerBee.scala:456:30, :458:30, :470:32, :507:24, :509:75, :526:42
+         {_layerCapture ? 5'h0 : biasFSent}};	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:493:30, :495:30, :507:32, :508:32, :541:44, :544:24, :546:75, :548:25, :561:{32,44,57}, :563:{24,42}, :564:21, :570:{32,44,57}
+      biasFSent <= _GEN_6[biasFState];	// src/workerbee/scala/main/WorkerBee.scala:493:30, :495:30, :507:32, :544:24, :546:75, :563:42
       _GEN_7 =
         {{executor_io_rqMIn_valid & _executor_io_rqMIn_ready
             ? biasFRcvd + 5'h1
@@ -700,15 +719,15 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
                 ? biasFRcvd + 5'h1
                 : biasFRcvd},
          {biasFRcvd},
-         {_layerCapture ? 5'h0 : biasFRcvd}};	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:84:26, :459:30, :470:32, :484:55, :486:54, :504:44, :507:24, :509:75, :512:25, :525:{43,55,68}, :526:{24,42}, :528:21, :534:{42,54,67}
-      biasFRcvd <= _GEN_7[biasFState];	// src/workerbee/scala/main/WorkerBee.scala:456:30, :459:30, :470:32, :507:24, :509:75, :526:42
-      if (_GEN_3 & ~_scalePortError_T)	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:493:{27,30}
-        biasPortInfl <= biasPortInfl + 7'h1;	// src/workerbee/scala/main/WorkerBee.scala:460:31, :494:36
-      else if (~_GEN_3 & _scalePortError_T & (|biasPortInfl))	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:460:31, :495:{16,34,54,70}
-        biasPortInfl <= biasPortInfl - 7'h1;	// src/workerbee/scala/main/WorkerBee.scala:460:31, :496:36
+         {_layerCapture ? 5'h0 : biasFRcvd}};	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:121:26, :496:30, :507:32, :521:55, :523:54, :541:44, :544:24, :546:75, :549:25, :562:{43,55,68}, :563:{24,42}, :565:21, :571:{42,54,67}
+      biasFRcvd <= _GEN_7[biasFState];	// src/workerbee/scala/main/WorkerBee.scala:493:30, :496:30, :507:32, :544:24, :546:75, :563:42
+      if (_GEN_3 & ~_scalePortError_T)	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:530:{27,30}
+        biasPortInfl <= biasPortInfl + 7'h1;	// src/workerbee/scala/main/WorkerBee.scala:497:31, :531:36
+      else if (~_GEN_3 & _scalePortError_T & (|biasPortInfl))	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:497:31, :532:{16,34,54,70}
+        biasPortInfl <= biasPortInfl - 7'h1;	// src/workerbee/scala/main/WorkerBee.scala:497:31, :533:36
     end
-    if (_GEN_0)	// src/workerbee/scala/main/WorkerBee.scala:142:26, :149:26, :150:23, :151:19
-      tracingTagReg <= _regIf_io_startSwTag[7:0];	// src/workerbee/scala/main/WorkerBee.scala:38:21, :144:26, :153:45
+    if (_GEN_0)	// src/workerbee/scala/main/WorkerBee.scala:179:26, :186:26, :187:23, :188:19
+      tracingTagReg <= _regIf_io_startSwTag[7:0];	// src/workerbee/scala/main/WorkerBee.scala:40:21, :181:26, :190:45
   end // always @(posedge)
   `ifdef ENABLE_INITIAL_REG_	// src/workerbee/scala/main/WorkerBee.scala:4:7
     `ifdef FIRRTL_BEFORE_INITIAL	// src/workerbee/scala/main/WorkerBee.scala:4:7
@@ -723,73 +742,82 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
         for (logic [2:0] i = 3'h0; i < 3'h6; i += 3'h1) begin
           _RANDOM[i] = `RANDOM;	// src/workerbee/scala/main/WorkerBee.scala:4:7
         end	// src/workerbee/scala/main/WorkerBee.scala:4:7
-        inFlight = _RANDOM[3'h0][0];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :100:33
-        swTagCtx = {_RANDOM[3'h0][31:1], _RANDOM[3'h1][0]};	// src/workerbee/scala/main/WorkerBee.scala:4:7, :100:33, :101:33
-        hwSigCtx_enable = _RANDOM[3'h1][1];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :101:33, :102:33
-        hwSigCtx_isTimeline = _RANDOM[3'h1][2];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :101:33, :102:33
-        hwSigCtx_group = _RANDOM[3'h1][7:3];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :101:33, :102:33
-        hwSigCtx_mask = {_RANDOM[3'h1][31:8], _RANDOM[3'h2][7:0]};	// src/workerbee/scala/main/WorkerBee.scala:4:7, :101:33, :102:33
-        hwSigCtx_timeline = _RANDOM[3'h2][10:8];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :102:33
-        errorCodeReg = _RANDOM[3'h2][14:11];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :102:33, :103:37
-        flushing = _RANDOM[3'h2][15];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :102:33, :105:33
-        flushAckReg = _RANDOM[3'h2][16];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :102:33, :106:36
-        tracingSt = _RANDOM[3'h2][17];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :102:33, :142:26
-        tracingTagReg = _RANDOM[3'h3][25:18];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :144:26
-        blkLatchCnt = {_RANDOM[3'h3][31:26], _RANDOM[3'h4][9:0]};	// src/workerbee/scala/main/WorkerBee.scala:4:7, :144:26, :293:36
-        biasFState = _RANDOM[3'h4][11:10];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :293:36, :456:30
-        biasFNt = _RANDOM[3'h4][27:12];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :293:36, :457:30
-        biasFSent = {_RANDOM[3'h4][31:28], _RANDOM[3'h5][0]};	// src/workerbee/scala/main/WorkerBee.scala:4:7, :293:36, :458:30
-        biasFRcvd = _RANDOM[3'h5][5:1];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :458:30, :459:30
-        biasPortInfl = _RANDOM[3'h5][12:6];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :458:30, :460:31
-        biasFPhaseBias = _RANDOM[3'h5][13];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :458:30, :461:33
-        biasFPhaseM = _RANDOM[3'h5][14];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :458:30, :462:33
+        inFlight = _RANDOM[3'h0][0];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :137:33
+        swTagCtx = {_RANDOM[3'h0][31:1], _RANDOM[3'h1][0]};	// src/workerbee/scala/main/WorkerBee.scala:4:7, :137:33, :138:33
+        hwSigCtx_enable = _RANDOM[3'h1][1];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :138:33, :139:33
+        hwSigCtx_isTimeline = _RANDOM[3'h1][2];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :138:33, :139:33
+        hwSigCtx_group = _RANDOM[3'h1][7:3];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :138:33, :139:33
+        hwSigCtx_mask = {_RANDOM[3'h1][31:8], _RANDOM[3'h2][7:0]};	// src/workerbee/scala/main/WorkerBee.scala:4:7, :138:33, :139:33
+        hwSigCtx_timeline = _RANDOM[3'h2][10:8];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :139:33
+        errorCodeReg = _RANDOM[3'h2][14:11];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :139:33, :140:37
+        flushing = _RANDOM[3'h2][15];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :139:33, :142:33
+        flushAckReg = _RANDOM[3'h2][16];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :139:33, :143:36
+        tracingSt = _RANDOM[3'h2][17];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :139:33, :179:26
+        tracingTagReg = _RANDOM[3'h3][25:18];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :181:26
+        blkLatchCnt = {_RANDOM[3'h3][31:26], _RANDOM[3'h4][9:0]};	// src/workerbee/scala/main/WorkerBee.scala:4:7, :181:26, :330:36
+        biasFState = _RANDOM[3'h4][11:10];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :330:36, :493:30
+        biasFNt = _RANDOM[3'h4][27:12];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :330:36, :494:30
+        biasFSent = {_RANDOM[3'h4][31:28], _RANDOM[3'h5][0]};	// src/workerbee/scala/main/WorkerBee.scala:4:7, :330:36, :495:30
+        biasFRcvd = _RANDOM[3'h5][5:1];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :495:30, :496:30
+        biasPortInfl = _RANDOM[3'h5][12:6];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :495:30, :497:31
+        biasFPhaseBias = _RANDOM[3'h5][13];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :495:30, :498:33
+        biasFPhaseM = _RANDOM[3'h5][14];	// src/workerbee/scala/main/WorkerBee.scala:4:7, :495:30, :499:33
       `endif // RANDOMIZE_REG_INIT
     end // initial
     `ifdef FIRRTL_AFTER_INITIAL	// src/workerbee/scala/main/WorkerBee.scala:4:7
       `FIRRTL_AFTER_INITIAL	// src/workerbee/scala/main/WorkerBee.scala:4:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  Wb_QueenDsaRegIf regIf (	// src/workerbee/scala/main/WorkerBee.scala:38:21
+  Wb_QueenDsaRegIf regIf (	// src/workerbee/scala/main/WorkerBee.scala:40:21
     .clock                       (clock),
     .reset                       (reset),
-    .io_cmd_ready                (io_cmd_ready),
-    .io_cmd_valid                (io_cmd_valid),
-    .io_cmd_bits_0_valid         (io_cmd_bits_0_valid),
-    .io_cmd_bits_0_bits_op       (io_cmd_bits_0_bits_op),
-    .io_cmd_bits_0_bits_reg0Addr (io_cmd_bits_0_bits_reg0Addr),
-    .io_cmd_bits_0_bits_reg1Addr (io_cmd_bits_0_bits_reg1Addr),
-    .io_cmd_bits_0_bits_data0    (io_cmd_bits_0_bits_data0),
-    .io_cmd_bits_0_bits_data1    (io_cmd_bits_0_bits_data1),
-    .io_cmd_bits_0_bits_swTag    (io_cmd_bits_0_bits_swTag),
-    .io_cmd_bits_1_valid         (io_cmd_bits_1_valid),
-    .io_cmd_bits_1_bits_op       (io_cmd_bits_1_bits_op),
-    .io_cmd_bits_1_bits_reg0Addr (io_cmd_bits_1_bits_reg0Addr),
-    .io_cmd_bits_1_bits_reg1Addr (io_cmd_bits_1_bits_reg1Addr),
-    .io_cmd_bits_1_bits_data0    (io_cmd_bits_1_bits_data0),
-    .io_cmd_bits_1_bits_data1    (io_cmd_bits_1_bits_data1),
-    .io_cmd_bits_1_bits_swTag    (io_cmd_bits_1_bits_swTag),
-    .io_cmd_bits_2_valid         (io_cmd_bits_2_valid),
-    .io_cmd_bits_2_bits_op       (io_cmd_bits_2_bits_op),
-    .io_cmd_bits_2_bits_reg0Addr (io_cmd_bits_2_bits_reg0Addr),
-    .io_cmd_bits_2_bits_reg1Addr (io_cmd_bits_2_bits_reg1Addr),
-    .io_cmd_bits_2_bits_data0    (io_cmd_bits_2_bits_data0),
-    .io_cmd_bits_2_bits_data1    (io_cmd_bits_2_bits_data1),
-    .io_cmd_bits_2_bits_swTag    (io_cmd_bits_2_bits_swTag),
-    .io_cmd_bits_3_valid         (io_cmd_bits_3_valid),
-    .io_cmd_bits_3_bits_op       (io_cmd_bits_3_bits_op),
-    .io_cmd_bits_3_bits_reg0Addr (io_cmd_bits_3_bits_reg0Addr),
-    .io_cmd_bits_3_bits_reg1Addr (io_cmd_bits_3_bits_reg1Addr),
-    .io_cmd_bits_3_bits_data0    (io_cmd_bits_3_bits_data0),
-    .io_cmd_bits_3_bits_data1    (io_cmd_bits_3_bits_data1),
-    .io_cmd_bits_3_bits_swTag    (io_cmd_bits_3_bits_swTag),
-    .io_resp_ready               (io_resp_ready),
-    .io_resp_valid               (io_resp_valid),
-    .io_resp_bits_data           (io_resp_bits_data),
-    .io_resp_bits_err            (io_resp_bits_err),
-    .io_wrErr_0                  (io_wrErr_0),
-    .io_wrErr_1                  (io_wrErr_1),
-    .io_wrErr_2                  (io_wrErr_2),
-    .io_wrErr_3                  (io_wrErr_3),
+    .io_cmd_ready                (_regIf_io_cmd_ready),
+    .io_cmd_valid                (io_cmd_valid | apbReq),	// src/workerbee/scala/main/WorkerBee.scala:45:36, :66:38
+    .io_cmd_bits_0_valid
+      (io_cmd_valid ? io_cmd_bits_0_valid : ~(|(io_apb_PADDR[1:0]))),	// src/workerbee/scala/main/WorkerBee.scala:46:{40,47}, :67:27
+    .io_cmd_bits_0_bits_op
+      (io_cmd_valid ? io_cmd_bits_0_bits_op : apbIsRun ? 2'h3 : {~io_apb_PWRITE, 1'h0}),	// src/workerbee/scala/main/WorkerBee.scala:47:40, :56:28, :57:8, :67:27
+    .io_cmd_bits_0_bits_reg0Addr
+      (io_cmd_valid
+         ? io_cmd_bits_0_bits_reg0Addr
+         : apbIsRun ? 10'h0 : io_apb_PADDR[11:2]),	// src/workerbee/scala/main/WorkerBee.scala:47:40, :48:36, :58:34, :67:27
+    .io_cmd_bits_0_bits_reg1Addr (io_cmd_valid ? io_cmd_bits_0_bits_reg1Addr : 10'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_0_bits_data0
+      (io_cmd_valid
+         ? io_cmd_bits_0_bits_data0
+         : io_apb_PWRITE & ~apbIsRun ? io_apb_PWDATA : 32'h0),	// src/workerbee/scala/main/WorkerBee.scala:47:40, :60:{31,46,49}, :67:27
+    .io_cmd_bits_0_bits_data1    (io_cmd_valid ? io_cmd_bits_0_bits_data1 : 32'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_0_bits_swTag
+      (io_cmd_valid ? io_cmd_bits_0_bits_swTag : apbIsRun ? io_apb_PWDATA : 32'h0),	// src/workerbee/scala/main/WorkerBee.scala:47:40, :62:31, :67:27
+    .io_cmd_bits_1_valid         (io_cmd_valid & io_cmd_bits_1_valid),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_1_bits_op       (io_cmd_valid ? io_cmd_bits_1_bits_op : 2'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_1_bits_reg0Addr (io_cmd_valid ? io_cmd_bits_1_bits_reg0Addr : 10'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_1_bits_reg1Addr (io_cmd_valid ? io_cmd_bits_1_bits_reg1Addr : 10'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_1_bits_data0    (io_cmd_valid ? io_cmd_bits_1_bits_data0 : 32'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_1_bits_data1    (io_cmd_valid ? io_cmd_bits_1_bits_data1 : 32'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_1_bits_swTag    (io_cmd_valid ? io_cmd_bits_1_bits_swTag : 32'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_2_valid         (io_cmd_valid & io_cmd_bits_2_valid),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_2_bits_op       (io_cmd_valid ? io_cmd_bits_2_bits_op : 2'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_2_bits_reg0Addr (io_cmd_valid ? io_cmd_bits_2_bits_reg0Addr : 10'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_2_bits_reg1Addr (io_cmd_valid ? io_cmd_bits_2_bits_reg1Addr : 10'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_2_bits_data0    (io_cmd_valid ? io_cmd_bits_2_bits_data0 : 32'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_2_bits_data1    (io_cmd_valid ? io_cmd_bits_2_bits_data1 : 32'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_2_bits_swTag    (io_cmd_valid ? io_cmd_bits_2_bits_swTag : 32'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_3_valid         (io_cmd_valid & io_cmd_bits_3_valid),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_3_bits_op       (io_cmd_valid ? io_cmd_bits_3_bits_op : 2'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_3_bits_reg0Addr (io_cmd_valid ? io_cmd_bits_3_bits_reg0Addr : 10'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_3_bits_reg1Addr (io_cmd_valid ? io_cmd_bits_3_bits_reg1Addr : 10'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_3_bits_data0    (io_cmd_valid ? io_cmd_bits_3_bits_data0 : 32'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_3_bits_data1    (io_cmd_valid ? io_cmd_bits_3_bits_data1 : 32'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_cmd_bits_3_bits_swTag    (io_cmd_valid ? io_cmd_bits_3_bits_swTag : 32'h0),	// src/workerbee/scala/main/WorkerBee.scala:67:27
+    .io_resp_ready               (~io_cmd_valid | io_resp_ready),	// src/workerbee/scala/main/WorkerBee.scala:70:29
+    .io_resp_valid               (_regIf_io_resp_valid),
+    .io_resp_bits_data           (_regIf_io_resp_bits_data),
+    .io_resp_bits_err            (_regIf_io_resp_bits_err),
+    .io_wrErr_0                  (_regIf_io_wrErr_0),
+    .io_wrErr_1                  (_regIf_io_wrErr_1),
+    .io_wrErr_2                  (_regIf_io_wrErr_2),
+    .io_wrErr_3                  (_regIf_io_wrErr_3),
     .io_cfgRegs_0                (_regIf_io_cfgRegs_0),
     .io_cfgRegs_1                (_regIf_io_cfgRegs_1),
     .io_cfgRegs_2                (_regIf_io_cfgRegs_2),
@@ -803,8 +831,8 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
     .io_cfgRegs_10               (_regIf_io_cfgRegs_10),
     .io_cfgRegs_11               (_regIf_io_cfgRegs_11),
     .io_statusRegs_0
-      ({_executor_io_progress, 13'h0, inFlight, 1'h0, _executor_io_busy}),	// src/workerbee/scala/main/WorkerBee.scala:84:26, :100:33, :130:32
-    .io_statusRegs_1             ({28'h0, errorCodeReg}),	// src/workerbee/scala/main/WorkerBee.scala:103:37, :131:45
+      ({_executor_io_progress, 13'h0, inFlight, 1'h0, _executor_io_busy}),	// src/workerbee/scala/main/WorkerBee.scala:121:26, :137:33, :167:32
+    .io_statusRegs_1             ({28'h0, errorCodeReg}),	// src/workerbee/scala/main/WorkerBee.scala:140:37, :168:45
     .io_intrSrc
       ({dmaErrors_7,
         dmaErrors_6,
@@ -813,21 +841,21 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
         dmaErrors_3,
         io_dmaC_rsp_valid & io_dmaC_rsp_payload_err,
         io_dmaB_rsp_valid & io_dmaB_rsp_payload_err,
-        io_dmaA_rsp_valid & io_dmaA_rsp_payload_err}),	// src/workerbee/scala/main/WorkerBee.scala:120:36, :121:36, :122:36, :124:47, :125:47, :127:33, :499:{36,50}, :500:36, :501:36
+        io_dmaA_rsp_valid & io_dmaA_rsp_payload_err}),	// src/workerbee/scala/main/WorkerBee.scala:157:36, :158:36, :159:36, :161:47, :162:47, :164:33, :536:{36,50}, :537:36, :538:36
     .io_irq                      (io_irq),
     .io_start                    (_regIf_io_start),
-    .io_startReady               (~inFlight & ~flushing),	// src/workerbee/scala/main/WorkerBee.scala:100:33, :105:33, :115:{26,36,39}
+    .io_startReady               (~inFlight & ~flushing),	// src/workerbee/scala/main/WorkerBee.scala:137:33, :142:33, :152:{26,36,39}
     .io_startSwTag               (_regIf_io_startSwTag),
     .io_hwSignal_enable          (_regIf_io_hwSignal_enable),
     .io_hwSignal_isTimeline      (_regIf_io_hwSignal_isTimeline),
     .io_hwSignal_group           (_regIf_io_hwSignal_group),
     .io_hwSignal_mask            (_regIf_io_hwSignal_mask),
     .io_hwSignal_timeline        (_regIf_io_hwSignal_timeline)
-  );	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  Wb_WorkerBeeCalcConfig calcConfig (	// src/workerbee/scala/main/WorkerBee.scala:79:26
+  );	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  Wb_WorkerBeeCalcConfig calcConfig (	// src/workerbee/scala/main/WorkerBee.scala:116:26
     .clock                                    (clock),
     .reset                                    (reset),
-    .io_startIn                               (_regIf_io_start),	// src/workerbee/scala/main/WorkerBee.scala:38:21
+    .io_startIn                               (_regIf_io_start),	// src/workerbee/scala/main/WorkerBee.scala:40:21
     .io_startOut                              (_calcConfig_io_startOut),
     .io_errPluse                              (_calcConfig_io_errPluse),
     .io_errCode                               (_calcConfig_io_errCode),
@@ -862,111 +890,111 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
     .io_calcConfig_cDmaDmaBeatTar             (_calcConfig_io_calcConfig_cDmaDmaBeatTar),
     .io_calcConfig_isAX2                      (_calcConfig_io_calcConfig_isAX2),
     .io_calcConfig_isBX2                      (_calcConfig_io_calcConfig_isBX2),
-    .io_regFile_m                             (_regIf_io_cfgRegs_0[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :47:21
-    .io_regFile_n                             (_regIf_io_cfgRegs_1[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :48:21
-    .io_regFile_k                             (_regIf_io_cfgRegs_1[31:16]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :49:21
-    .io_regFile_bAddr                         (_regIf_io_cfgRegs_3),	// src/workerbee/scala/main/WorkerBee.scala:38:21
-    .io_regFile_cAddr                         (_regIf_io_cfgRegs_4),	// src/workerbee/scala/main/WorkerBee.scala:38:21
-    .io_regFile_aMxBlockSize                  (_regIf_io_cfgRegs_5[22]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :63:32
-    .io_regFile_bMxBlockSize                  (_regIf_io_cfgRegs_5[24]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :64:32
-    .io_regFile_cMxBlockSize                  (_regIf_io_cfgRegs_5[26]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :65:32
-    .io_regFile_loadWMode                     (_regIf_io_cfgRegs_5[28]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :67:29
-    .io_regFile_osM1                          (_regIf_io_cfgRegs_5[31]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :70:24
-    .io_regFile_aFmt                          (_regIf_io_cfgRegs_5[3:0]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :53:24
-    .io_regFile_bFmt                          (_regIf_io_cfgRegs_5[7:4]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :54:24
-    .io_regFile_cFmt                          (_regIf_io_cfgRegs_5[11:8]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :55:24
-    .io_regFile_biasOn                        (_regIf_io_cfgRegs_5[30]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :69:26
-    .io_regFile_biasAddr                      (_regIf_io_cfgRegs_9),	// src/workerbee/scala/main/WorkerBee.scala:38:21
-    .io_regFile_requantOn                     (_regIf_io_cfgRegs_5[29]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :68:29
-    .io_regFile_rqMBase                       (_regIf_io_cfgRegs_10)	// src/workerbee/scala/main/WorkerBee.scala:38:21
-  );	// src/workerbee/scala/main/WorkerBee.scala:79:26
-  Wb_WorkerBeeScratchpad scratchpad (	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_regFile_m                             (_regIf_io_cfgRegs_0[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :84:21
+    .io_regFile_n                             (_regIf_io_cfgRegs_1[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :85:21
+    .io_regFile_k                             (_regIf_io_cfgRegs_1[31:16]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :86:21
+    .io_regFile_bAddr                         (_regIf_io_cfgRegs_3),	// src/workerbee/scala/main/WorkerBee.scala:40:21
+    .io_regFile_cAddr                         (_regIf_io_cfgRegs_4),	// src/workerbee/scala/main/WorkerBee.scala:40:21
+    .io_regFile_aMxBlockSize                  (_regIf_io_cfgRegs_5[22]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :100:32
+    .io_regFile_bMxBlockSize                  (_regIf_io_cfgRegs_5[24]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :101:32
+    .io_regFile_cMxBlockSize                  (_regIf_io_cfgRegs_5[26]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :102:32
+    .io_regFile_loadWMode                     (_regIf_io_cfgRegs_5[28]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :104:29
+    .io_regFile_osM1                          (_regIf_io_cfgRegs_5[31]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :107:24
+    .io_regFile_aFmt                          (_regIf_io_cfgRegs_5[3:0]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :90:24
+    .io_regFile_bFmt                          (_regIf_io_cfgRegs_5[7:4]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :91:24
+    .io_regFile_cFmt                          (_regIf_io_cfgRegs_5[11:8]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :92:24
+    .io_regFile_biasOn                        (_regIf_io_cfgRegs_5[30]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :106:26
+    .io_regFile_biasAddr                      (_regIf_io_cfgRegs_9),	// src/workerbee/scala/main/WorkerBee.scala:40:21
+    .io_regFile_requantOn                     (_regIf_io_cfgRegs_5[29]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :105:29
+    .io_regFile_rqMBase                       (_regIf_io_cfgRegs_10)	// src/workerbee/scala/main/WorkerBee.scala:40:21
+  );	// src/workerbee/scala/main/WorkerBee.scala:116:26
+  Wb_WorkerBeeScratchpad scratchpad (	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .clock                 (clock),
     .reset                 (reset),
-    .io_aPush_valid        (_aDma_io_bufPush_valid),	// src/workerbee/scala/main/WorkerBee.scala:81:26
-    .io_aPush_payload      (_aDma_io_bufPush_payload),	// src/workerbee/scala/main/WorkerBee.scala:81:26
+    .io_aPush_valid        (_aDma_io_bufPush_valid),	// src/workerbee/scala/main/WorkerBee.scala:118:26
+    .io_aPush_payload      (_aDma_io_bufPush_payload),	// src/workerbee/scala/main/WorkerBee.scala:118:26
     .io_aPop_valid         (_scratchpad_io_aPop_valid),
-    .io_aPop_ready         (scratchpad_io_aPop_ready),	// src/workerbee/scala/main/WorkerBee.scala:337:34
+    .io_aPop_ready         (scratchpad_io_aPop_ready),	// src/workerbee/scala/main/WorkerBee.scala:374:34
     .io_aPop_payload       (_scratchpad_io_aPop_payload),
     .io_aOccupancy         (_scratchpad_io_aOccupancy),
-    .io_bPush_valid        (_bDma_io_bufPush_valid),	// src/workerbee/scala/main/WorkerBee.scala:82:26
+    .io_bPush_valid        (_bDma_io_bufPush_valid),	// src/workerbee/scala/main/WorkerBee.scala:119:26
     .io_bPush_ready        (_scratchpad_io_bPush_ready),
-    .io_bPush_payload      (_bDma_io_bufPush_payload),	// src/workerbee/scala/main/WorkerBee.scala:82:26
+    .io_bPush_payload      (_bDma_io_bufPush_payload),	// src/workerbee/scala/main/WorkerBee.scala:119:26
     .io_bPop_valid         (_scratchpad_io_bPop_valid),
-    .io_bPop_ready         (scratchpad_io_bPop_ready),	// src/workerbee/scala/main/WorkerBee.scala:290:34
+    .io_bPop_ready         (scratchpad_io_bPop_ready),	// src/workerbee/scala/main/WorkerBee.scala:327:34
     .io_bPop_payload       (_scratchpad_io_bPop_payload),
     .io_bOccupancy         (_scratchpad_io_bOccupancy),
-    .io_cPush_valid        (_executor_io_cPush_valid),	// src/workerbee/scala/main/WorkerBee.scala:84:26
+    .io_cPush_valid        (_executor_io_cPush_valid),	// src/workerbee/scala/main/WorkerBee.scala:121:26
     .io_cPush_ready        (_scratchpad_io_cPush_ready),
-    .io_cPush_payload      (_executor_io_cPush_payload),	// src/workerbee/scala/main/WorkerBee.scala:84:26
+    .io_cPush_payload      (_executor_io_cPush_payload),	// src/workerbee/scala/main/WorkerBee.scala:121:26
     .io_cPop_valid         (_scratchpad_io_cPop_valid),
     .io_cPop_ready
       (_executor_io_cStoreGate
          ? _cvt_io_in_ready & _cvt_io_in_valid_T_1
-         : _executor_io_cPop_ready),	// src/workerbee/scala/main/WorkerBee.scala:84:26, :85:26, :296:42, :297:{34,75,78}
+         : _executor_io_cPop_ready),	// src/workerbee/scala/main/WorkerBee.scala:121:26, :122:26, :333:42, :334:{34,75,78}
     .io_cPop_payload       (_scratchpad_io_cPop_payload),
     .io_cOccupancy         (_scratchpad_io_cOccupancy),
-    .io_flushA             (_executor_io_flushA),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_flushB             (_executor_io_flushB),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_flushC             (_executor_io_flushC),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAPush_valid   (_aDmaScale_io_bufPush_valid),	// src/workerbee/scala/main/WorkerBee.scala:88:45
-    .io_scaleAPush_payload (_aDmaScale_io_bufPush_payload),	// src/workerbee/scala/main/WorkerBee.scala:88:45
+    .io_flushA             (_executor_io_flushA),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_flushB             (_executor_io_flushB),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_flushC             (_executor_io_flushC),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAPush_valid   (_aDmaScale_io_bufPush_valid),	// src/workerbee/scala/main/WorkerBee.scala:125:45
+    .io_scaleAPush_payload (_aDmaScale_io_bufPush_payload),	// src/workerbee/scala/main/WorkerBee.scala:125:45
     .io_scaleAPop_valid    (_scratchpad_io_scaleAPop_valid),
-    .io_scaleAPop_ready    (scratchpad_io_scaleAPop_ready),	// src/workerbee/scala/main/WorkerBee.scala:584:45
+    .io_scaleAPop_ready    (scratchpad_io_scaleAPop_ready),	// src/workerbee/scala/main/WorkerBee.scala:621:45
     .io_scaleAPop_payload  (_scratchpad_io_scaleAPop_payload),
-    .io_scaleBPush_valid   (_bDmaScale_io_bufPush_valid),	// src/workerbee/scala/main/WorkerBee.scala:89:45
+    .io_scaleBPush_valid   (_bDmaScale_io_bufPush_valid),	// src/workerbee/scala/main/WorkerBee.scala:126:45
     .io_scaleBPush_ready   (_scratchpad_io_scaleBPush_ready),
-    .io_scaleBPush_payload (_bDmaScale_io_bufPush_payload),	// src/workerbee/scala/main/WorkerBee.scala:89:45
+    .io_scaleBPush_payload (_bDmaScale_io_bufPush_payload),	// src/workerbee/scala/main/WorkerBee.scala:126:45
     .io_scaleBPop_valid    (_scratchpad_io_scaleBPop_valid),
-    .io_scaleBPop_ready    (scratchpad_io_scaleBPop_ready),	// src/workerbee/scala/main/WorkerBee.scala:588:45
+    .io_scaleBPop_ready    (scratchpad_io_scaleBPop_ready),	// src/workerbee/scala/main/WorkerBee.scala:625:45
     .io_scaleBPop_payload  (_scratchpad_io_scaleBPop_payload),
     .io_scaleBOccupancy    (_scratchpad_io_scaleBOccupancy),
-    .io_flushScaleA        (_executor_io_flushA),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_flushScaleB        (_executor_io_flushB)	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  );	// src/workerbee/scala/main/WorkerBee.scala:80:26
-  Wb_WorkerBeeDmaRdOnly aDma (	// src/workerbee/scala/main/WorkerBee.scala:81:26
+    .io_flushScaleA        (_executor_io_flushA),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_flushScaleB        (_executor_io_flushB)	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  );	// src/workerbee/scala/main/WorkerBee.scala:117:26
+  Wb_WorkerBeeDmaRdOnly aDma (	// src/workerbee/scala/main/WorkerBee.scala:118:26
     .clock                          (clock),
     .reset                          (reset),
-    .io_start                       (_calcConfig_io_startOut),	// src/workerbee/scala/main/WorkerBee.scala:79:26
+    .io_start                       (_calcConfig_io_startOut),	// src/workerbee/scala/main/WorkerBee.scala:116:26
     .io_busy                        (_aDma_io_busy),
     .io_dmaExtRdIF_rsp_valid        (io_dmaA_rsp_valid),
     .io_dmaExtRdIF_rsp_payload_data (io_dmaA_rsp_payload_data),
     .io_dmaExtRdIF_req_valid        (_aDma_io_dmaExtRdIF_req_valid),
     .io_dmaExtRdIF_req_ready        (io_dmaA_req_ready),
     .io_dmaExtRdIF_req_payload_addr (io_dmaA_req_payload_addr),
-    .io_regFile_m                   (_regIf_io_cfgRegs_0[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :47:21
-    .io_reg_baseAddr                (_regIf_io_cfgRegs_2),	// src/workerbee/scala/main/WorkerBee.scala:38:21
-    .io_reg_kTile                   (_calcConfig_io_calcConfig_kTile),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_reg_nTile                   (_calcConfig_io_calcConfig_nTile),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_reg_rowOffset               (_calcConfig_io_calcConfig_aRowAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_reg_colTileOffset           (_calcConfig_io_calcConfig_aColTileAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:79:26
+    .io_regFile_m                   (_regIf_io_cfgRegs_0[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :84:21
+    .io_reg_baseAddr                (_regIf_io_cfgRegs_2),	// src/workerbee/scala/main/WorkerBee.scala:40:21
+    .io_reg_kTile                   (_calcConfig_io_calcConfig_kTile),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_reg_nTile                   (_calcConfig_io_calcConfig_nTile),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_reg_rowOffset               (_calcConfig_io_calcConfig_aRowAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_reg_colTileOffset           (_calcConfig_io_calcConfig_aColTileAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:116:26
     .io_bufPush_valid               (_aDma_io_bufPush_valid),
     .io_bufPush_payload             (_aDma_io_bufPush_payload),
-    .io_bufPopFire                  (_scratchpad_io_aPop_valid & scratchpad_io_aPop_ready)	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:80:26, :337:34
-  );	// src/workerbee/scala/main/WorkerBee.scala:81:26
-  Wb_WorkerBeeDmaRdOnly_1 bDma (	// src/workerbee/scala/main/WorkerBee.scala:82:26
+    .io_bufPopFire                  (_scratchpad_io_aPop_valid & scratchpad_io_aPop_ready)	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:117:26, :374:34
+  );	// src/workerbee/scala/main/WorkerBee.scala:118:26
+  Wb_WorkerBeeDmaRdOnly_1 bDma (	// src/workerbee/scala/main/WorkerBee.scala:119:26
     .clock                          (clock),
     .reset                          (reset),
-    .io_start                       (_calcConfig_io_startOut),	// src/workerbee/scala/main/WorkerBee.scala:79:26
+    .io_start                       (_calcConfig_io_startOut),	// src/workerbee/scala/main/WorkerBee.scala:116:26
     .io_busy                        (_bDma_io_busy),
     .io_dmaExtRdIF_rsp_valid        (io_dmaB_rsp_valid),
     .io_dmaExtRdIF_rsp_payload_data (io_dmaB_rsp_payload_data),
     .io_dmaExtRdIF_req_valid        (_bDma_io_dmaExtRdIF_req_valid),
     .io_dmaExtRdIF_req_ready        (io_dmaB_req_ready),
     .io_dmaExtRdIF_req_payload_addr (io_dmaB_req_payload_addr),
-    .io_regFile_loadWMode           (_regIf_io_cfgRegs_5[28]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :67:29
-    .io_regFile_osM1                (_regIf_io_cfgRegs_5[31]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :70:24
-    .io_reg_baseAddr                (_regIf_io_cfgRegs_3),	// src/workerbee/scala/main/WorkerBee.scala:38:21
-    .io_reg_kTile                   (_calcConfig_io_calcConfig_kTile),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_reg_nTile                   (_calcConfig_io_calcConfig_nTile),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_reg_rowOffset               (_calcConfig_io_calcConfig_bRowAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_reg_colTileOffset           (_calcConfig_io_calcConfig_bColTileAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:79:26
+    .io_regFile_loadWMode           (_regIf_io_cfgRegs_5[28]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :104:29
+    .io_regFile_osM1                (_regIf_io_cfgRegs_5[31]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :107:24
+    .io_reg_baseAddr                (_regIf_io_cfgRegs_3),	// src/workerbee/scala/main/WorkerBee.scala:40:21
+    .io_reg_kTile                   (_calcConfig_io_calcConfig_kTile),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_reg_nTile                   (_calcConfig_io_calcConfig_nTile),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_reg_rowOffset               (_calcConfig_io_calcConfig_bRowAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_reg_colTileOffset           (_calcConfig_io_calcConfig_bColTileAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:116:26
     .io_bufPush_valid               (_bDma_io_bufPush_valid),
-    .io_bufPush_ready               (_scratchpad_io_bPush_ready),	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_bufPush_ready               (_scratchpad_io_bPush_ready),	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .io_bufPush_payload             (_bDma_io_bufPush_payload),
     .io_bufPopFire
-      (_scratchpad_io_bPop_valid & scratchpad_io_bPop_ready),	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:80:26, :290:34
-    .io_stretch                     (w4a8Mix | intW4a8Mix),	// src/workerbee/scala/main/WorkerBee.scala:172:36, :179:38, :234:36
+      (_scratchpad_io_bPop_valid & scratchpad_io_bPop_ready),	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:117:26, :327:34
+    .io_stretch                     (w4a8Mix | intW4a8Mix),	// src/workerbee/scala/main/WorkerBee.scala:209:36, :216:38, :271:36
     .io_stretchSrc                  (_bDma_io_stretchSrc),
     .io_stretchBeat
       (intW4a8Mix
@@ -1097,13 +1125,13 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
             _bDma_io_stretchSrc[7],
             _GEN[_bDma_io_stretchSrc[6:4]],
             _bDma_io_stretchSrc[3],
-            _GEN[_bDma_io_stretchSrc[2:0]]})	// src/workerbee/scala/main/WorkerBee.scala:82:26, :179:38, :203:{10,14,26}, :205:8, :214:20, :215:{15,22,31}, :217:8, :235:35
-  );	// src/workerbee/scala/main/WorkerBee.scala:82:26
-  Wb_WorkerBeeDmaWrOnly cDma (	// src/workerbee/scala/main/WorkerBee.scala:83:26
+            _GEN[_bDma_io_stretchSrc[2:0]]})	// src/workerbee/scala/main/WorkerBee.scala:119:26, :216:38, :240:{10,14,26}, :242:8, :251:20, :252:{15,22,31}, :254:8, :272:35
+  );	// src/workerbee/scala/main/WorkerBee.scala:119:26
+  Wb_WorkerBeeDmaWrOnly cDma (	// src/workerbee/scala/main/WorkerBee.scala:120:26
     .clock                               (clock),
     .reset                               (reset),
-    .io_start                            (_calcConfig_io_startOut),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_peekBlock                        (_executor_io_cPeek),	// src/workerbee/scala/main/WorkerBee.scala:84:26
+    .io_start                            (_calcConfig_io_startOut),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_peekBlock                        (_executor_io_cPeek),	// src/workerbee/scala/main/WorkerBee.scala:121:26
     .io_doneBlock                        (_cDma_io_doneBlock),
     .io_busy                             (_cDma_io_busy),
     .io_dmaExtWrIF_rsp_valid             (io_dmaC_rsp_valid),
@@ -1112,71 +1140,71 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
     .io_dmaExtWrIF_req_payload_addr      (io_dmaC_req_payload_addr),
     .io_dmaExtWrIF_req_payload_data      (io_dmaC_req_payload_data),
     .io_dmaExtWrIF_req_payload_strb      (io_dmaC_req_payload_strb),
-    .io_calcConfig_nTile                 (_calcConfig_io_calcConfig_nTile),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_calcConfig_cRowAddressOffset     (_calcConfig_io_calcConfig_cRowAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:79:26
+    .io_calcConfig_nTile                 (_calcConfig_io_calcConfig_nTile),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_calcConfig_cRowAddressOffset     (_calcConfig_io_calcConfig_cRowAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:116:26
     .io_calcConfig_cColTileAddressOffset
-      (_calcConfig_io_calcConfig_cColTileAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_calcConfig_cBeatAddrStep         (_calcConfig_io_calcConfig_cBeatAddrStep),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_calcConfig_cDmaBufBeatTar        (_calcConfig_io_calcConfig_cDmaBufBeatTar),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_calcConfig_cDmaDmaBeatTar        (_calcConfig_io_calcConfig_cDmaDmaBeatTar),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_regFile_m                        (_regIf_io_cfgRegs_0[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :47:21
-    .io_regFile_cAddr                    (_regIf_io_cfgRegs_4),	// src/workerbee/scala/main/WorkerBee.scala:38:21
-    .io_bufPop_valid                     (_cvt_io_out_valid),	// src/workerbee/scala/main/WorkerBee.scala:85:26
+      (_calcConfig_io_calcConfig_cColTileAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_calcConfig_cBeatAddrStep         (_calcConfig_io_calcConfig_cBeatAddrStep),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_calcConfig_cDmaBufBeatTar        (_calcConfig_io_calcConfig_cDmaBufBeatTar),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_calcConfig_cDmaDmaBeatTar        (_calcConfig_io_calcConfig_cDmaDmaBeatTar),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_regFile_m                        (_regIf_io_cfgRegs_0[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :84:21
+    .io_regFile_cAddr                    (_regIf_io_cfgRegs_4),	// src/workerbee/scala/main/WorkerBee.scala:40:21
+    .io_bufPop_valid                     (_cvt_io_out_valid),	// src/workerbee/scala/main/WorkerBee.scala:122:26
     .io_bufPop_ready                     (_cDma_io_bufPop_ready),
-    .io_bufPop_payload                   (_cvt_io_out_bits),	// src/workerbee/scala/main/WorkerBee.scala:85:26
+    .io_bufPop_payload                   (_cvt_io_out_bits),	// src/workerbee/scala/main/WorkerBee.scala:122:26
     .io_nCntOut                          (_cDma_io_nCntOut)
-  );	// src/workerbee/scala/main/WorkerBee.scala:83:26
-  Wb_WorkerBeeExecutor2 executor (	// src/workerbee/scala/main/WorkerBee.scala:84:26
+  );	// src/workerbee/scala/main/WorkerBee.scala:120:26
+  Wb_WorkerBeeExecutor2 executor (	// src/workerbee/scala/main/WorkerBee.scala:121:26
     .clock                   (clock),
     .reset                   (reset),
-    .io_execute              (_calcConfig_io_startOut),	// src/workerbee/scala/main/WorkerBee.scala:79:26
+    .io_execute              (_calcConfig_io_startOut),	// src/workerbee/scala/main/WorkerBee.scala:116:26
     .io_busy                 (_executor_io_busy),
     .io_done                 (_executor_io_done),
-    .io_dmaCBusy             (_cDma_io_busy | _cDmaScale_io_busy),	// src/workerbee/scala/main/WorkerBee.scala:83:26, :90:45, :345:56
-    .io_regFile_m            (_regIf_io_cfgRegs_0[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :47:21
-    .io_regFile_n            (_regIf_io_cfgRegs_1[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :48:21
-    .io_regFile_k            (_regIf_io_cfgRegs_1[31:16]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :49:21
-    .io_regFile_aMxBlockSize (_regIf_io_cfgRegs_5[22]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :63:32
-    .io_regFile_bMxBlockSize (_regIf_io_cfgRegs_5[24]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :64:32
-    .io_regFile_loadWMode    (_regIf_io_cfgRegs_5[28]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :67:29
-    .io_regFile_osM1         (_regIf_io_cfgRegs_5[31]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :70:24
-    .io_regFile_osFmtKeep    (_regIf_io_cfgRegs_5[27]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :66:29
-    .io_regFile_aFmt         (_regIf_io_cfgRegs_5[3:0]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :53:24
-    .io_regFile_bFmt         (_regIf_io_cfgRegs_5[7:4]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :54:24
-    .io_regFile_rnd          (_regIf_io_cfgRegs_5[18:16]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :60:23
-    .io_regFile_bScaleAddr   (_regIf_io_cfgRegs_7),	// src/workerbee/scala/main/WorkerBee.scala:38:21
-    .io_regFile_biasOn       (_regIf_io_cfgRegs_5[30]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :69:26
-    .io_regFile_requantOn    (_regIf_io_cfgRegs_5[29]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :68:29
-    .io_calcConfig_isAX2     (_calcConfig_io_calcConfig_isAX2),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_calcConfig_isBX2     (_calcConfig_io_calcConfig_isBX2),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_aOccupancy           (_scratchpad_io_aOccupancy),	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_dmaCBusy             (_cDma_io_busy | _cDmaScale_io_busy),	// src/workerbee/scala/main/WorkerBee.scala:120:26, :127:45, :382:56
+    .io_regFile_m            (_regIf_io_cfgRegs_0[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :84:21
+    .io_regFile_n            (_regIf_io_cfgRegs_1[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :85:21
+    .io_regFile_k            (_regIf_io_cfgRegs_1[31:16]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :86:21
+    .io_regFile_aMxBlockSize (_regIf_io_cfgRegs_5[22]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :100:32
+    .io_regFile_bMxBlockSize (_regIf_io_cfgRegs_5[24]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :101:32
+    .io_regFile_loadWMode    (_regIf_io_cfgRegs_5[28]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :104:29
+    .io_regFile_osM1         (_regIf_io_cfgRegs_5[31]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :107:24
+    .io_regFile_osFmtKeep    (_regIf_io_cfgRegs_5[27]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :103:29
+    .io_regFile_aFmt         (_regIf_io_cfgRegs_5[3:0]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :90:24
+    .io_regFile_bFmt         (_regIf_io_cfgRegs_5[7:4]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :91:24
+    .io_regFile_rnd          (_regIf_io_cfgRegs_5[18:16]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :97:23
+    .io_regFile_bScaleAddr   (_regIf_io_cfgRegs_7),	// src/workerbee/scala/main/WorkerBee.scala:40:21
+    .io_regFile_biasOn       (_regIf_io_cfgRegs_5[30]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :106:26
+    .io_regFile_requantOn    (_regIf_io_cfgRegs_5[29]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :105:29
+    .io_calcConfig_isAX2     (_calcConfig_io_calcConfig_isAX2),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_calcConfig_isBX2     (_calcConfig_io_calcConfig_isBX2),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_aOccupancy           (_scratchpad_io_aOccupancy),	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .io_cStoreGate           (_executor_io_cStoreGate),
     .io_cPeek                (_executor_io_cPeek),
-    .io_cPeekDone            (_cDma_io_doneBlock),	// src/workerbee/scala/main/WorkerBee.scala:83:26
-    .io_cOccupancy           (_scratchpad_io_cOccupancy),	// src/workerbee/scala/main/WorkerBee.scala:80:26
-    .io_aPop_valid           (_scratchpad_io_aPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_cPeekDone            (_cDma_io_doneBlock),	// src/workerbee/scala/main/WorkerBee.scala:120:26
+    .io_cOccupancy           (_scratchpad_io_cOccupancy),	// src/workerbee/scala/main/WorkerBee.scala:117:26
+    .io_aPop_valid           (_scratchpad_io_aPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .io_aPop_ready           (_executor_io_aPop_ready),
-    .io_aPop_payload         (_scratchpad_io_aPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:80:26
-    .io_bPop_valid           (_scratchpad_io_bPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_aPop_payload         (_scratchpad_io_aPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:117:26
+    .io_bPop_valid           (_scratchpad_io_bPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .io_bPop_ready           (_executor_io_bPop_ready),
-    .io_bPop_payload         (_scratchpad_io_bPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:80:26
-    .io_bOccupancy           (_scratchpad_io_bOccupancy),	// src/workerbee/scala/main/WorkerBee.scala:80:26
-    .io_cPop_valid           (_scratchpad_io_cPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_bPop_payload         (_scratchpad_io_bPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:117:26
+    .io_bOccupancy           (_scratchpad_io_bOccupancy),	// src/workerbee/scala/main/WorkerBee.scala:117:26
+    .io_cPop_valid           (_scratchpad_io_cPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .io_cPop_ready           (_executor_io_cPop_ready),
-    .io_cPop_payload         (_scratchpad_io_cPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_cPop_payload         (_scratchpad_io_cPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .io_cPush_valid          (_executor_io_cPush_valid),
-    .io_cPush_ready          (_scratchpad_io_cPush_ready),	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_cPush_ready          (_scratchpad_io_cPush_ready),	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .io_cPush_payload        (_executor_io_cPush_payload),
     .io_flushA               (_executor_io_flushA),
     .io_flushB               (_executor_io_flushB),
     .io_flushC               (_executor_io_flushC),
-    .io_scaleAPop_valid      (_scratchpad_io_scaleAPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_scaleAPop_valid      (_scratchpad_io_scaleAPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .io_scaleAPop_ready      (_executor_io_scaleAPop_ready),
-    .io_scaleAPop_payload    (_scratchpad_io_scaleAPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:80:26
-    .io_scaleBPop_valid      (_scratchpad_io_scaleBPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_scaleAPop_payload    (_scratchpad_io_scaleAPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:117:26
+    .io_scaleBPop_valid      (_scratchpad_io_scaleBPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .io_scaleBPop_ready      (_executor_io_scaleBPop_ready),
-    .io_scaleBPop_payload    (_scratchpad_io_scaleBPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:80:26
-    .io_scaleBOcc            (_scratchpad_io_scaleBOccupancy),	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_scaleBPop_payload    (_scratchpad_io_scaleBPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:117:26
+    .io_scaleBOcc            (_scratchpad_io_scaleBOccupancy),	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .io_wbScaleAIn_0         (_executor_io_wbScaleAIn_0),
     .io_wbScaleAIn_1         (_executor_io_wbScaleAIn_1),
     .io_wbScaleAIn_2         (_executor_io_wbScaleAIn_2),
@@ -1209,12 +1237,12 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
     .io_wbScaleBIn_13        (_executor_io_wbScaleBIn_13),
     .io_wbScaleBIn_14        (_executor_io_wbScaleBIn_14),
     .io_wbScaleBIn_15        (_executor_io_wbScaleBIn_15),
-    .io_biasIn_valid         (executor_io_biasIn_valid),	// src/workerbee/scala/main/WorkerBee.scala:484:55
+    .io_biasIn_valid         (executor_io_biasIn_valid),	// src/workerbee/scala/main/WorkerBee.scala:521:55
     .io_biasIn_ready         (_executor_io_biasIn_ready),
     .io_biasIn_payload       (io_dmaScaleA_rsp_payload_data),
     .io_biasFetchReq         (_executor_io_biasFetchReq),
     .io_biasFetchNt          (_executor_io_biasFetchNt),
-    .io_rqMIn_valid          (executor_io_rqMIn_valid),	// src/workerbee/scala/main/WorkerBee.scala:486:54
+    .io_rqMIn_valid          (executor_io_rqMIn_valid),	// src/workerbee/scala/main/WorkerBee.scala:523:54
     .io_rqMIn_ready          (_executor_io_rqMIn_ready),
     .io_rqMIn_payload        (io_dmaScaleA_rsp_payload_data),
     .io_rqMFetchReq          (_executor_io_rqMFetchReq),
@@ -1292,23 +1320,23 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
     .io_wbRdSelIn            (_executor_io_wbRdSelIn),
     .io_wbValidIn            (_executor_io_wbValidIn),
     .io_wbClear              (_executor_io_wbClear),
-    .io_wbCOut_0             (_wbComb_io_cOut_0),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbCOut_1             (_wbComb_io_cOut_1),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbCOut_2             (_wbComb_io_cOut_2),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbCOut_3             (_wbComb_io_cOut_3),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbCOut_4             (_wbComb_io_cOut_4),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbCOut_5             (_wbComb_io_cOut_5),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbCOut_6             (_wbComb_io_cOut_6),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbCOut_7             (_wbComb_io_cOut_7),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbCOut_8             (_wbComb_io_cOut_8),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbCOut_9             (_wbComb_io_cOut_9),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbCOut_10            (_wbComb_io_cOut_10),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbCOut_11            (_wbComb_io_cOut_11),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbCOut_12            (_wbComb_io_cOut_12),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbCOut_13            (_wbComb_io_cOut_13),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbCOut_14            (_wbComb_io_cOut_14),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbCOut_15            (_wbComb_io_cOut_15),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_wbValidOut           (_wbComb_io_validOut),	// src/workerbee/scala/main/WorkerBee.scala:86:24
+    .io_wbCOut_0             (_wbComb_io_cOut_0),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbCOut_1             (_wbComb_io_cOut_1),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbCOut_2             (_wbComb_io_cOut_2),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbCOut_3             (_wbComb_io_cOut_3),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbCOut_4             (_wbComb_io_cOut_4),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbCOut_5             (_wbComb_io_cOut_5),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbCOut_6             (_wbComb_io_cOut_6),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbCOut_7             (_wbComb_io_cOut_7),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbCOut_8             (_wbComb_io_cOut_8),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbCOut_9             (_wbComb_io_cOut_9),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbCOut_10            (_wbComb_io_cOut_10),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbCOut_11            (_wbComb_io_cOut_11),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbCOut_12            (_wbComb_io_cOut_12),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbCOut_13            (_wbComb_io_cOut_13),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbCOut_14            (_wbComb_io_cOut_14),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbCOut_15            (_wbComb_io_cOut_15),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_wbValidOut           (_wbComb_io_validOut),	// src/workerbee/scala/main/WorkerBee.scala:123:24
     .io_progress             (_executor_io_progress),
     .io_osActive             (_executor_io_osActive),
     .io_osStart              (_executor_io_osStart),
@@ -1320,23 +1348,23 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
     .io_osScaleABlk          (_executor_io_osScaleABlk),
     .io_osScaleBBlk          (_executor_io_osScaleBBlk),
     .io_osScaleBAligned      (_executor_io_osScaleBAligned),
-    .io_osResultsReady       (_osSeq_io_resultsReady),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osPsum_0             (_wbComb_io_osPsum_0),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_osPsum_1             (_wbComb_io_osPsum_1),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_osPsum_2             (_wbComb_io_osPsum_2),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_osPsum_3             (_wbComb_io_osPsum_3),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_osPsum_4             (_wbComb_io_osPsum_4),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_osPsum_5             (_wbComb_io_osPsum_5),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_osPsum_6             (_wbComb_io_osPsum_6),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_osPsum_7             (_wbComb_io_osPsum_7),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_osPsum_8             (_wbComb_io_osPsum_8),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_osPsum_9             (_wbComb_io_osPsum_9),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_osPsum_10            (_wbComb_io_osPsum_10),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_osPsum_11            (_wbComb_io_osPsum_11),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_osPsum_12            (_wbComb_io_osPsum_12),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_osPsum_13            (_wbComb_io_osPsum_13),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_osPsum_14            (_wbComb_io_osPsum_14),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_osPsum_15            (_wbComb_io_osPsum_15),	// src/workerbee/scala/main/WorkerBee.scala:86:24
+    .io_osResultsReady       (_osSeq_io_resultsReady),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osPsum_0             (_wbComb_io_osPsum_0),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_osPsum_1             (_wbComb_io_osPsum_1),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_osPsum_2             (_wbComb_io_osPsum_2),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_osPsum_3             (_wbComb_io_osPsum_3),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_osPsum_4             (_wbComb_io_osPsum_4),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_osPsum_5             (_wbComb_io_osPsum_5),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_osPsum_6             (_wbComb_io_osPsum_6),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_osPsum_7             (_wbComb_io_osPsum_7),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_osPsum_8             (_wbComb_io_osPsum_8),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_osPsum_9             (_wbComb_io_osPsum_9),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_osPsum_10            (_wbComb_io_osPsum_10),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_osPsum_11            (_wbComb_io_osPsum_11),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_osPsum_12            (_wbComb_io_osPsum_12),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_osPsum_13            (_wbComb_io_osPsum_13),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_osPsum_14            (_wbComb_io_osPsum_14),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_osPsum_15            (_wbComb_io_osPsum_15),	// src/workerbee/scala/main/WorkerBee.scala:123:24
     .io_osSeed_0             (_executor_io_osSeed_0),
     .io_osSeed_1             (_executor_io_osSeed_1),
     .io_osSeed_2             (_executor_io_osSeed_2),
@@ -1356,79 +1384,79 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
     .io_osSeedEn             (_executor_io_osSeedEn),
     .io_perf_stallA          (_executor_io_perf_stallA),
     .io_perf_stallB          (_executor_io_perf_stallB)
-  );	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  Wb_WbOutCvt cvt (	// src/workerbee/scala/main/WorkerBee.scala:85:26
+  );	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  Wb_WbOutCvt cvt (	// src/workerbee/scala/main/WorkerBee.scala:122:26
     .clock             (clock),
     .reset             (reset),
     .io_in_ready       (_cvt_io_in_ready),
-    .io_in_valid       (cvt_io_in_valid),	// src/workerbee/scala/main/WorkerBee.scala:303:{47,73}
-    .io_in_bits        (_scratchpad_io_cPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:80:26
-    .io_outFmt         (_regIf_io_cfgRegs_5[11:8]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :55:24
-    .io_rnd            (_regIf_io_cfgRegs_5[18:16]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :60:23
-    .io_blkSel         (_regIf_io_cfgRegs_5[26]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :65:32
-    .io_nEff           ((|(_cNRemain_T_1[20:4])) ? 5'h10 : _cNRemain_T_1[4:0]),	// src/workerbee/scala/main/WorkerBee.scala:310:{36,54}, :312:{21,31,84}
-    .io_out_ready      (_cDma_io_bufPop_ready),	// src/workerbee/scala/main/WorkerBee.scala:83:26
+    .io_in_valid       (cvt_io_in_valid),	// src/workerbee/scala/main/WorkerBee.scala:340:{47,73}
+    .io_in_bits        (_scratchpad_io_cPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:117:26
+    .io_outFmt         (_regIf_io_cfgRegs_5[11:8]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :92:24
+    .io_rnd            (_regIf_io_cfgRegs_5[18:16]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :97:23
+    .io_blkSel         (_regIf_io_cfgRegs_5[26]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :102:32
+    .io_nEff           ((|(_cNRemain_T_1[20:4])) ? 5'h10 : _cNRemain_T_1[4:0]),	// src/workerbee/scala/main/WorkerBee.scala:347:{36,54}, :349:{21,31,84}
+    .io_out_ready      (_cDma_io_bufPop_ready),	// src/workerbee/scala/main/WorkerBee.scala:120:26
     .io_out_valid      (_cvt_io_out_valid),
     .io_out_bits       (_cvt_io_out_bits),
-    .io_scaleOut_ready (_cScaleFifo_io_push_ready),	// src/workerbee/scala/main/WorkerBee.scala:607:28
+    .io_scaleOut_ready (_cScaleFifo_io_push_ready),	// src/workerbee/scala/main/WorkerBee.scala:644:28
     .io_scaleOut_valid (_cvt_io_scaleOut_valid),
     .io_scaleOut_bits  (_cvt_io_scaleOut_bits),
-    .io_rqM_0          (_executor_io_rqMOut_0),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqM_1          (_executor_io_rqMOut_1),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqM_2          (_executor_io_rqMOut_2),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqM_3          (_executor_io_rqMOut_3),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqM_4          (_executor_io_rqMOut_4),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqM_5          (_executor_io_rqMOut_5),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqM_6          (_executor_io_rqMOut_6),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqM_7          (_executor_io_rqMOut_7),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqM_8          (_executor_io_rqMOut_8),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqM_9          (_executor_io_rqMOut_9),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqM_10         (_executor_io_rqMOut_10),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqM_11         (_executor_io_rqMOut_11),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqM_12         (_executor_io_rqMOut_12),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqM_13         (_executor_io_rqMOut_13),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqM_14         (_executor_io_rqMOut_14),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqM_15         (_executor_io_rqMOut_15),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rqEn           (_regIf_io_cfgRegs_5[29]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :68:29
-    .io_rqShift        (_regIf_io_cfgRegs_11[5:0]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :76:28
-    .io_rqZp           (_regIf_io_cfgRegs_11[31:16]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :77:25
-    .io_reluOn         (_regIf_io_cfgRegs_5[15])	// src/workerbee/scala/main/WorkerBee.scala:38:21, :59:26
-  );	// src/workerbee/scala/main/WorkerBee.scala:85:26
-  Wb_WbComb wbComb (	// src/workerbee/scala/main/WorkerBee.scala:86:24
+    .io_rqM_0          (_executor_io_rqMOut_0),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqM_1          (_executor_io_rqMOut_1),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqM_2          (_executor_io_rqMOut_2),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqM_3          (_executor_io_rqMOut_3),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqM_4          (_executor_io_rqMOut_4),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqM_5          (_executor_io_rqMOut_5),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqM_6          (_executor_io_rqMOut_6),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqM_7          (_executor_io_rqMOut_7),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqM_8          (_executor_io_rqMOut_8),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqM_9          (_executor_io_rqMOut_9),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqM_10         (_executor_io_rqMOut_10),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqM_11         (_executor_io_rqMOut_11),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqM_12         (_executor_io_rqMOut_12),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqM_13         (_executor_io_rqMOut_13),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqM_14         (_executor_io_rqMOut_14),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqM_15         (_executor_io_rqMOut_15),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rqEn           (_regIf_io_cfgRegs_5[29]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :105:29
+    .io_rqShift        (_regIf_io_cfgRegs_11[5:0]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :113:28
+    .io_rqZp           (_regIf_io_cfgRegs_11[31:16]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :114:25
+    .io_reluOn         (_regIf_io_cfgRegs_5[15])	// src/workerbee/scala/main/WorkerBee.scala:40:21, :96:26
+  );	// src/workerbee/scala/main/WorkerBee.scala:122:26
+  Wb_WbComb wbComb (	// src/workerbee/scala/main/WorkerBee.scala:123:24
     .clock           (clock),
     .reset           (reset),
-    .io_aIn_0        (_executor_io_osActive ? _osSeq_io_aOut : _executor_io_wbAIn_0),	// src/workerbee/scala/main/WorkerBee.scala:84:26, :87:24, :349:28
-    .io_aIn_1        (_executor_io_wbAIn_1),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_aIn_2        (_executor_io_wbAIn_2),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_aIn_3        (_executor_io_wbAIn_3),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_aIn_4        (_executor_io_wbAIn_4),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_aIn_5        (_executor_io_wbAIn_5),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_aIn_6        (_executor_io_wbAIn_6),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_aIn_7        (_executor_io_wbAIn_7),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_aIn_8        (_executor_io_wbAIn_8),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_aIn_9        (_executor_io_wbAIn_9),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_aIn_10       (_executor_io_wbAIn_10),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_aIn_11       (_executor_io_wbAIn_11),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_aIn_12       (_executor_io_wbAIn_12),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_aIn_13       (_executor_io_wbAIn_13),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_aIn_14       (_executor_io_wbAIn_14),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_aIn_15       (_executor_io_wbAIn_15),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_0     (_executor_io_wbPsumIn_0),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_1     (_executor_io_wbPsumIn_1),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_2     (_executor_io_wbPsumIn_2),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_3     (_executor_io_wbPsumIn_3),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_4     (_executor_io_wbPsumIn_4),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_5     (_executor_io_wbPsumIn_5),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_6     (_executor_io_wbPsumIn_6),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_7     (_executor_io_wbPsumIn_7),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_8     (_executor_io_wbPsumIn_8),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_9     (_executor_io_wbPsumIn_9),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_10    (_executor_io_wbPsumIn_10),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_11    (_executor_io_wbPsumIn_11),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_12    (_executor_io_wbPsumIn_12),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_13    (_executor_io_wbPsumIn_13),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_14    (_executor_io_wbPsumIn_14),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_psumIn_15    (_executor_io_wbPsumIn_15),	// src/workerbee/scala/main/WorkerBee.scala:84:26
+    .io_aIn_0        (_executor_io_osActive ? _osSeq_io_aOut : _executor_io_wbAIn_0),	// src/workerbee/scala/main/WorkerBee.scala:121:26, :124:24, :386:28
+    .io_aIn_1        (_executor_io_wbAIn_1),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_aIn_2        (_executor_io_wbAIn_2),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_aIn_3        (_executor_io_wbAIn_3),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_aIn_4        (_executor_io_wbAIn_4),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_aIn_5        (_executor_io_wbAIn_5),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_aIn_6        (_executor_io_wbAIn_6),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_aIn_7        (_executor_io_wbAIn_7),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_aIn_8        (_executor_io_wbAIn_8),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_aIn_9        (_executor_io_wbAIn_9),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_aIn_10       (_executor_io_wbAIn_10),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_aIn_11       (_executor_io_wbAIn_11),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_aIn_12       (_executor_io_wbAIn_12),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_aIn_13       (_executor_io_wbAIn_13),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_aIn_14       (_executor_io_wbAIn_14),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_aIn_15       (_executor_io_wbAIn_15),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_0     (_executor_io_wbPsumIn_0),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_1     (_executor_io_wbPsumIn_1),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_2     (_executor_io_wbPsumIn_2),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_3     (_executor_io_wbPsumIn_3),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_4     (_executor_io_wbPsumIn_4),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_5     (_executor_io_wbPsumIn_5),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_6     (_executor_io_wbPsumIn_6),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_7     (_executor_io_wbPsumIn_7),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_8     (_executor_io_wbPsumIn_8),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_9     (_executor_io_wbPsumIn_9),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_10    (_executor_io_wbPsumIn_10),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_11    (_executor_io_wbPsumIn_11),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_12    (_executor_io_wbPsumIn_12),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_13    (_executor_io_wbPsumIn_13),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_14    (_executor_io_wbPsumIn_14),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_psumIn_15    (_executor_io_wbPsumIn_15),	// src/workerbee/scala/main/WorkerBee.scala:121:26
     .io_cOut_0       (_wbComb_io_cOut_0),
     .io_cOut_1       (_wbComb_io_cOut_1),
     .io_cOut_2       (_wbComb_io_cOut_2),
@@ -1445,129 +1473,129 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
     .io_cOut_13      (_wbComb_io_cOut_13),
     .io_cOut_14      (_wbComb_io_cOut_14),
     .io_cOut_15      (_wbComb_io_cOut_15),
-    .io_loadHIn      (_executor_io_wbLoadH),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_loadVInLock  (_executor_io_wbLoadVLock),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_loadVIn      (_executor_io_wbLoadV),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_loadWIn      (_executor_io_wbLoadW),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_loadWInLock  (_executor_io_wbLoadWLock),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_0        (_executor_io_wbWIn_0),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_1        (_executor_io_wbWIn_1),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_2        (_executor_io_wbWIn_2),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_3        (_executor_io_wbWIn_3),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_4        (_executor_io_wbWIn_4),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_5        (_executor_io_wbWIn_5),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_6        (_executor_io_wbWIn_6),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_7        (_executor_io_wbWIn_7),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_8        (_executor_io_wbWIn_8),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_9        (_executor_io_wbWIn_9),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_10       (_executor_io_wbWIn_10),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_11       (_executor_io_wbWIn_11),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_12       (_executor_io_wbWIn_12),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_13       (_executor_io_wbWIn_13),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_14       (_executor_io_wbWIn_14),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wIn_15       (_executor_io_wbWIn_15),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_wrSel        (_executor_io_wbWrSel),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_rdSelIn      (_executor_io_wbRdSelIn),	// src/workerbee/scala/main/WorkerBee.scala:84:26
+    .io_loadHIn      (_executor_io_wbLoadH),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_loadVInLock  (_executor_io_wbLoadVLock),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_loadVIn      (_executor_io_wbLoadV),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_loadWIn      (_executor_io_wbLoadW),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_loadWInLock  (_executor_io_wbLoadWLock),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_0        (_executor_io_wbWIn_0),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_1        (_executor_io_wbWIn_1),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_2        (_executor_io_wbWIn_2),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_3        (_executor_io_wbWIn_3),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_4        (_executor_io_wbWIn_4),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_5        (_executor_io_wbWIn_5),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_6        (_executor_io_wbWIn_6),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_7        (_executor_io_wbWIn_7),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_8        (_executor_io_wbWIn_8),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_9        (_executor_io_wbWIn_9),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_10       (_executor_io_wbWIn_10),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_11       (_executor_io_wbWIn_11),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_12       (_executor_io_wbWIn_12),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_13       (_executor_io_wbWIn_13),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_14       (_executor_io_wbWIn_14),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wIn_15       (_executor_io_wbWIn_15),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_wrSel        (_executor_io_wbWrSel),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_rdSelIn      (_executor_io_wbRdSelIn),	// src/workerbee/scala/main/WorkerBee.scala:121:26
     .io_validIn
-      (_executor_io_osActive ? _osSeq_io_aTokenValid : _executor_io_wbValidIn),	// src/workerbee/scala/main/WorkerBee.scala:84:26, :87:24, :363:28
+      (_executor_io_osActive ? _osSeq_io_aTokenValid : _executor_io_wbValidIn),	// src/workerbee/scala/main/WorkerBee.scala:121:26, :124:24, :400:28
     .io_fmtIn
       (_regIf_io_cfgRegs_5[3:0] == 4'hB
          ? 4'h4
-         : _regIf_io_cfgRegs_5[3:0] == 4'hA ? 4'h3 : _regIf_io_cfgRegs_5[3:0]),	// src/workerbee/scala/main/WbEnum.scala:9:{43,59}, src/workerbee/scala/main/WorkerBee.scala:38:21, :53:24, :187:{8,11}, :188:{10,13}
-    .io_rndIn        (_regIf_io_cfgRegs_5[18:16]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :60:23
+         : _regIf_io_cfgRegs_5[3:0] == 4'hA ? 4'h3 : _regIf_io_cfgRegs_5[3:0]),	// src/workerbee/scala/main/WbEnum.scala:9:{43,59}, src/workerbee/scala/main/WorkerBee.scala:40:21, :90:24, :224:{8,11}, :225:{10,13}
+    .io_rndIn        (_regIf_io_cfgRegs_5[18:16]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :97:23
     .io_bFmtIn
       (wbComb_io_bFmtIn_bFmtChain == 4'hB
          ? 4'h4
          : wbComb_io_bFmtIn_bFmtChain == 4'hA | w4a8Mix
              ? 4'h3
-             : _wbComb_io_bFmtIn_bFmtChain_T),	// src/workerbee/scala/main/WbEnum.scala:9:{43,59}, src/workerbee/scala/main/WorkerBee.scala:172:36, :187:{8,11}, :188:{10,13}, :374:{10,42}
+             : _wbComb_io_bFmtIn_bFmtChain_T),	// src/workerbee/scala/main/WbEnum.scala:9:{43,59}, src/workerbee/scala/main/WorkerBee.scala:209:36, :224:{8,11}, :225:{10,13}, :411:{10,42}
     .io_scaleAIn_0
-      (_executor_io_osActive ? _osSeq_io_aScaleByte : _executor_io_wbScaleAIn_0),	// src/workerbee/scala/main/WorkerBee.scala:84:26, :87:24, :385:33
-    .io_scaleAIn_1   (_executor_io_wbScaleAIn_1),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAIn_2   (_executor_io_wbScaleAIn_2),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAIn_3   (_executor_io_wbScaleAIn_3),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAIn_4   (_executor_io_wbScaleAIn_4),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAIn_5   (_executor_io_wbScaleAIn_5),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAIn_6   (_executor_io_wbScaleAIn_6),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAIn_7   (_executor_io_wbScaleAIn_7),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAIn_8   (_executor_io_wbScaleAIn_8),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAIn_9   (_executor_io_wbScaleAIn_9),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAIn_10  (_executor_io_wbScaleAIn_10),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAIn_11  (_executor_io_wbScaleAIn_11),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAIn_12  (_executor_io_wbScaleAIn_12),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAIn_13  (_executor_io_wbScaleAIn_13),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAIn_14  (_executor_io_wbScaleAIn_14),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAIn_15  (_executor_io_wbScaleAIn_15),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_0   (_executor_io_wbScaleBIn_0),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_1   (_executor_io_wbScaleBIn_1),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_2   (_executor_io_wbScaleBIn_2),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_3   (_executor_io_wbScaleBIn_3),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_4   (_executor_io_wbScaleBIn_4),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_5   (_executor_io_wbScaleBIn_5),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_6   (_executor_io_wbScaleBIn_6),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_7   (_executor_io_wbScaleBIn_7),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_8   (_executor_io_wbScaleBIn_8),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_9   (_executor_io_wbScaleBIn_9),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_10  (_executor_io_wbScaleBIn_10),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_11  (_executor_io_wbScaleBIn_11),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_12  (_executor_io_wbScaleBIn_12),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_13  (_executor_io_wbScaleBIn_13),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_14  (_executor_io_wbScaleBIn_14),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBIn_15  (_executor_io_wbScaleBIn_15),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_clear        (_executor_io_wbClear),	// src/workerbee/scala/main/WorkerBee.scala:84:26
+      (_executor_io_osActive ? _osSeq_io_aScaleByte : _executor_io_wbScaleAIn_0),	// src/workerbee/scala/main/WorkerBee.scala:121:26, :124:24, :422:33
+    .io_scaleAIn_1   (_executor_io_wbScaleAIn_1),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAIn_2   (_executor_io_wbScaleAIn_2),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAIn_3   (_executor_io_wbScaleAIn_3),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAIn_4   (_executor_io_wbScaleAIn_4),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAIn_5   (_executor_io_wbScaleAIn_5),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAIn_6   (_executor_io_wbScaleAIn_6),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAIn_7   (_executor_io_wbScaleAIn_7),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAIn_8   (_executor_io_wbScaleAIn_8),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAIn_9   (_executor_io_wbScaleAIn_9),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAIn_10  (_executor_io_wbScaleAIn_10),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAIn_11  (_executor_io_wbScaleAIn_11),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAIn_12  (_executor_io_wbScaleAIn_12),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAIn_13  (_executor_io_wbScaleAIn_13),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAIn_14  (_executor_io_wbScaleAIn_14),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAIn_15  (_executor_io_wbScaleAIn_15),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_0   (_executor_io_wbScaleBIn_0),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_1   (_executor_io_wbScaleBIn_1),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_2   (_executor_io_wbScaleBIn_2),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_3   (_executor_io_wbScaleBIn_3),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_4   (_executor_io_wbScaleBIn_4),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_5   (_executor_io_wbScaleBIn_5),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_6   (_executor_io_wbScaleBIn_6),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_7   (_executor_io_wbScaleBIn_7),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_8   (_executor_io_wbScaleBIn_8),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_9   (_executor_io_wbScaleBIn_9),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_10  (_executor_io_wbScaleBIn_10),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_11  (_executor_io_wbScaleBIn_11),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_12  (_executor_io_wbScaleBIn_12),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_13  (_executor_io_wbScaleBIn_13),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_14  (_executor_io_wbScaleBIn_14),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBIn_15  (_executor_io_wbScaleBIn_15),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_clear        (_executor_io_wbClear),	// src/workerbee/scala/main/WorkerBee.scala:121:26
     .io_validOut     (_wbComb_io_validOut),
-    .io_osM1         (_executor_io_osActive),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osB_0        (_osSeq_io_bOut_0),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osB_1        (_osSeq_io_bOut_1),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osB_2        (_osSeq_io_bOut_2),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osB_3        (_osSeq_io_bOut_3),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osB_4        (_osSeq_io_bOut_4),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osB_5        (_osSeq_io_bOut_5),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osB_6        (_osSeq_io_bOut_6),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osB_7        (_osSeq_io_bOut_7),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osB_8        (_osSeq_io_bOut_8),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osB_9        (_osSeq_io_bOut_9),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osB_10       (_osSeq_io_bOut_10),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osB_11       (_osSeq_io_bOut_11),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osB_12       (_osSeq_io_bOut_12),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osB_13       (_osSeq_io_bOut_13),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osB_14       (_osSeq_io_bOut_14),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osB_15       (_osSeq_io_bOut_15),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_0   (_osSeq_io_scaleBByte_0),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_1   (_osSeq_io_scaleBByte_1),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_2   (_osSeq_io_scaleBByte_2),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_3   (_osSeq_io_scaleBByte_3),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_4   (_osSeq_io_scaleBByte_4),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_5   (_osSeq_io_scaleBByte_5),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_6   (_osSeq_io_scaleBByte_6),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_7   (_osSeq_io_scaleBByte_7),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_8   (_osSeq_io_scaleBByte_8),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_9   (_osSeq_io_scaleBByte_9),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_10  (_osSeq_io_scaleBByte_10),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_11  (_osSeq_io_scaleBByte_11),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_12  (_osSeq_io_scaleBByte_12),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_13  (_osSeq_io_scaleBByte_13),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_14  (_osSeq_io_scaleBByte_14),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osScaleB_15  (_osSeq_io_scaleBByte_15),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osSeed_0     (_executor_io_osSeed_0),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeed_1     (_executor_io_osSeed_1),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeed_2     (_executor_io_osSeed_2),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeed_3     (_executor_io_osSeed_3),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeed_4     (_executor_io_osSeed_4),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeed_5     (_executor_io_osSeed_5),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeed_6     (_executor_io_osSeed_6),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeed_7     (_executor_io_osSeed_7),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeed_8     (_executor_io_osSeed_8),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeed_9     (_executor_io_osSeed_9),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeed_10    (_executor_io_osSeed_10),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeed_11    (_executor_io_osSeed_11),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeed_12    (_executor_io_osSeed_12),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeed_13    (_executor_io_osSeed_13),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeed_14    (_executor_io_osSeed_14),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeed_15    (_executor_io_osSeed_15),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osSeedEn     (_executor_io_osSeedEn),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_osAdvance    (_osSeq_io_advance),	// src/workerbee/scala/main/WorkerBee.scala:87:24
-    .io_osLastIn     (_osSeq_io_aLast),	// src/workerbee/scala/main/WorkerBee.scala:87:24
+    .io_osM1         (_executor_io_osActive),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osB_0        (_osSeq_io_bOut_0),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osB_1        (_osSeq_io_bOut_1),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osB_2        (_osSeq_io_bOut_2),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osB_3        (_osSeq_io_bOut_3),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osB_4        (_osSeq_io_bOut_4),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osB_5        (_osSeq_io_bOut_5),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osB_6        (_osSeq_io_bOut_6),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osB_7        (_osSeq_io_bOut_7),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osB_8        (_osSeq_io_bOut_8),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osB_9        (_osSeq_io_bOut_9),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osB_10       (_osSeq_io_bOut_10),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osB_11       (_osSeq_io_bOut_11),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osB_12       (_osSeq_io_bOut_12),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osB_13       (_osSeq_io_bOut_13),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osB_14       (_osSeq_io_bOut_14),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osB_15       (_osSeq_io_bOut_15),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_0   (_osSeq_io_scaleBByte_0),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_1   (_osSeq_io_scaleBByte_1),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_2   (_osSeq_io_scaleBByte_2),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_3   (_osSeq_io_scaleBByte_3),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_4   (_osSeq_io_scaleBByte_4),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_5   (_osSeq_io_scaleBByte_5),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_6   (_osSeq_io_scaleBByte_6),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_7   (_osSeq_io_scaleBByte_7),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_8   (_osSeq_io_scaleBByte_8),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_9   (_osSeq_io_scaleBByte_9),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_10  (_osSeq_io_scaleBByte_10),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_11  (_osSeq_io_scaleBByte_11),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_12  (_osSeq_io_scaleBByte_12),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_13  (_osSeq_io_scaleBByte_13),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_14  (_osSeq_io_scaleBByte_14),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osScaleB_15  (_osSeq_io_scaleBByte_15),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osSeed_0     (_executor_io_osSeed_0),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeed_1     (_executor_io_osSeed_1),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeed_2     (_executor_io_osSeed_2),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeed_3     (_executor_io_osSeed_3),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeed_4     (_executor_io_osSeed_4),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeed_5     (_executor_io_osSeed_5),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeed_6     (_executor_io_osSeed_6),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeed_7     (_executor_io_osSeed_7),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeed_8     (_executor_io_osSeed_8),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeed_9     (_executor_io_osSeed_9),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeed_10    (_executor_io_osSeed_10),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeed_11    (_executor_io_osSeed_11),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeed_12    (_executor_io_osSeed_12),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeed_13    (_executor_io_osSeed_13),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeed_14    (_executor_io_osSeed_14),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeed_15    (_executor_io_osSeed_15),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osSeedEn     (_executor_io_osSeedEn),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_osAdvance    (_osSeq_io_advance),	// src/workerbee/scala/main/WorkerBee.scala:124:24
+    .io_osLastIn     (_osSeq_io_aLast),	// src/workerbee/scala/main/WorkerBee.scala:124:24
     .io_osPsum_0     (_wbComb_io_osPsum_0),
     .io_osPsum_1     (_wbComb_io_osPsum_1),
     .io_osPsum_2     (_wbComb_io_osPsum_2),
@@ -1618,64 +1646,64 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
     .io_osDone_15    (_wbComb_io_osDone_15),
     .io_rdSelFirst   (io_perf_rdSelFirst),
     .io_rdSelLast    (io_perf_rdSelLast)
-  );	// src/workerbee/scala/main/WorkerBee.scala:86:24
-  Wb_WbOsM1Sequencer osSeq (	// src/workerbee/scala/main/WorkerBee.scala:87:24
+  );	// src/workerbee/scala/main/WorkerBee.scala:123:24
+  Wb_WbOsM1Sequencer osSeq (	// src/workerbee/scala/main/WorkerBee.scala:124:24
     .clock               (clock),
     .reset               (reset),
-    .io_aIn_valid        (_scratchpad_io_aPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_aIn_valid        (_scratchpad_io_aPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .io_aIn_ready        (_osSeq_io_aIn_ready),
-    .io_aIn_payload      (_scratchpad_io_aPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:80:26
-    .io_scaleAIn_valid   (_scratchpad_io_scaleAPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_aIn_payload      (_scratchpad_io_aPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:117:26
+    .io_scaleAIn_valid   (_scratchpad_io_scaleAPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .io_scaleAIn_ready   (_osSeq_io_scaleAIn_ready),
-    .io_scaleAIn_payload (_scratchpad_io_scaleAPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:80:26
-    .io_bIn_valid        (_scratchpad_io_bPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_scaleAIn_payload (_scratchpad_io_scaleAPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:117:26
+    .io_bIn_valid        (_scratchpad_io_bPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .io_bIn_ready        (_osSeq_io_bIn_ready),
-    .io_bIn_payload      (_scratchpad_io_bPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:80:26
-    .io_scaleBIn_valid   (_scratchpad_io_scaleBPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_bIn_payload      (_scratchpad_io_bPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:117:26
+    .io_scaleBIn_valid   (_scratchpad_io_scaleBPop_valid),	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .io_scaleBIn_ready   (_osSeq_io_scaleBIn_ready),
-    .io_scaleBIn_payload (_scratchpad_io_scaleBPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:80:26
-    .io_mxMode           (_executor_io_osMxMode),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_flush            (~_executor_io_osActive),	// src/workerbee/scala/main/WorkerBee.scala:84:26, :401:23
-    .io_start            (_executor_io_osStart),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_kTiles           (_executor_io_osKTiles),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_consume_0        (_wbComb_io_osConsume_0),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_consume_1        (_wbComb_io_osConsume_1),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_consume_2        (_wbComb_io_osConsume_2),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_consume_3        (_wbComb_io_osConsume_3),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_consume_4        (_wbComb_io_osConsume_4),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_consume_5        (_wbComb_io_osConsume_5),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_consume_6        (_wbComb_io_osConsume_6),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_consume_7        (_wbComb_io_osConsume_7),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_consume_8        (_wbComb_io_osConsume_8),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_consume_9        (_wbComb_io_osConsume_9),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_consume_10       (_wbComb_io_osConsume_10),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_consume_11       (_wbComb_io_osConsume_11),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_consume_12       (_wbComb_io_osConsume_12),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_consume_13       (_wbComb_io_osConsume_13),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_consume_14       (_wbComb_io_osConsume_14),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_consume_15       (_wbComb_io_osConsume_15),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_0           (_wbComb_io_osDone_0),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_1           (_wbComb_io_osDone_1),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_2           (_wbComb_io_osDone_2),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_3           (_wbComb_io_osDone_3),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_4           (_wbComb_io_osDone_4),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_5           (_wbComb_io_osDone_5),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_6           (_wbComb_io_osDone_6),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_7           (_wbComb_io_osDone_7),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_8           (_wbComb_io_osDone_8),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_9           (_wbComb_io_osDone_9),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_10          (_wbComb_io_osDone_10),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_11          (_wbComb_io_osDone_11),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_12          (_wbComb_io_osDone_12),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_13          (_wbComb_io_osDone_13),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_14          (_wbComb_io_osDone_14),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_done_15          (_wbComb_io_osDone_15),	// src/workerbee/scala/main/WorkerBee.scala:86:24
-    .io_scaleOne         (_executor_io_osScaleOne),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleAStep       (_executor_io_osScaleAStep),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBStep       (_executor_io_osScaleBStep),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleABlk        (_executor_io_osScaleABlk),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBBlk        (_executor_io_osScaleBBlk),	// src/workerbee/scala/main/WorkerBee.scala:84:26
-    .io_scaleBAligned    (_executor_io_osScaleBAligned),	// src/workerbee/scala/main/WorkerBee.scala:84:26
+    .io_scaleBIn_payload (_scratchpad_io_scaleBPop_payload),	// src/workerbee/scala/main/WorkerBee.scala:117:26
+    .io_mxMode           (_executor_io_osMxMode),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_flush            (~_executor_io_osActive),	// src/workerbee/scala/main/WorkerBee.scala:121:26, :438:23
+    .io_start            (_executor_io_osStart),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_kTiles           (_executor_io_osKTiles),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_consume_0        (_wbComb_io_osConsume_0),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_consume_1        (_wbComb_io_osConsume_1),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_consume_2        (_wbComb_io_osConsume_2),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_consume_3        (_wbComb_io_osConsume_3),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_consume_4        (_wbComb_io_osConsume_4),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_consume_5        (_wbComb_io_osConsume_5),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_consume_6        (_wbComb_io_osConsume_6),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_consume_7        (_wbComb_io_osConsume_7),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_consume_8        (_wbComb_io_osConsume_8),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_consume_9        (_wbComb_io_osConsume_9),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_consume_10       (_wbComb_io_osConsume_10),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_consume_11       (_wbComb_io_osConsume_11),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_consume_12       (_wbComb_io_osConsume_12),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_consume_13       (_wbComb_io_osConsume_13),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_consume_14       (_wbComb_io_osConsume_14),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_consume_15       (_wbComb_io_osConsume_15),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_0           (_wbComb_io_osDone_0),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_1           (_wbComb_io_osDone_1),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_2           (_wbComb_io_osDone_2),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_3           (_wbComb_io_osDone_3),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_4           (_wbComb_io_osDone_4),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_5           (_wbComb_io_osDone_5),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_6           (_wbComb_io_osDone_6),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_7           (_wbComb_io_osDone_7),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_8           (_wbComb_io_osDone_8),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_9           (_wbComb_io_osDone_9),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_10          (_wbComb_io_osDone_10),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_11          (_wbComb_io_osDone_11),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_12          (_wbComb_io_osDone_12),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_13          (_wbComb_io_osDone_13),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_14          (_wbComb_io_osDone_14),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_done_15          (_wbComb_io_osDone_15),	// src/workerbee/scala/main/WorkerBee.scala:123:24
+    .io_scaleOne         (_executor_io_osScaleOne),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleAStep       (_executor_io_osScaleAStep),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBStep       (_executor_io_osScaleBStep),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleABlk        (_executor_io_osScaleABlk),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBBlk        (_executor_io_osScaleBBlk),	// src/workerbee/scala/main/WorkerBee.scala:121:26
+    .io_scaleBAligned    (_executor_io_osScaleBAligned),	// src/workerbee/scala/main/WorkerBee.scala:121:26
     .io_advance          (_osSeq_io_advance),
     .io_aOut             (_osSeq_io_aOut),
     .io_aScaleByte       (_osSeq_io_aScaleByte),
@@ -1731,149 +1759,166 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
     .io_headValid_15     (_osSeq_io_headValid_15),
     .io_resultsReady     (_osSeq_io_resultsReady),
     .io_phase            (_osSeq_io_phase)
-  );	// src/workerbee/scala/main/WorkerBee.scala:87:24
-  Wb_WorkerBeeDmaRdOnly_2 aDmaScale (	// src/workerbee/scala/main/WorkerBee.scala:88:45
+  );	// src/workerbee/scala/main/WorkerBee.scala:124:24
+  Wb_WorkerBeeDmaRdOnly_2 aDmaScale (	// src/workerbee/scala/main/WorkerBee.scala:125:45
     .clock                          (clock),
     .reset                          (reset),
     .io_start
       (_calcConfig_io_startOut
        & (_aDmaScale_io_start_T | _aDmaScale_io_start_T_1
-          | _regIf_io_cfgRegs_5[3:0] == 4'h5)),	// src/workerbee/scala/main/WbEnum.scala:8:{53,69,74}, :9:{43,59}, :10:43, src/workerbee/scala/main/WorkerBee.scala:38:21, :53:24, :79:26, :434:55
+          | _regIf_io_cfgRegs_5[3:0] == 4'h5)),	// src/workerbee/scala/main/WbEnum.scala:8:{53,69,74}, :9:{43,59}, :10:43, src/workerbee/scala/main/WorkerBee.scala:40:21, :90:24, :116:26, :471:55
     .io_busy                        (_aDmaScale_io_busy),
     .io_dmaExtRdIF_rsp_valid
-      (io_dmaScaleA_rsp_valid & _dmaErrors_3_T & ~(&biasFState)),	// src/workerbee/scala/main/WorkerBee.scala:456:30, :470:32, :471:32, :482:{43,46,57,60}
+      (io_dmaScaleA_rsp_valid & _dmaErrors_3_T & ~(&biasFState)),	// src/workerbee/scala/main/WorkerBee.scala:493:30, :507:32, :508:32, :519:{43,46,57,60}
     .io_dmaExtRdIF_rsp_payload_data (io_dmaScaleA_rsp_payload_data),
     .io_dmaExtRdIF_req_valid        (_aDmaScale_io_dmaExtRdIF_req_valid),
-    .io_dmaExtRdIF_req_ready        (io_dmaScaleA_req_ready & ~biasSteal_layerCapture),	// src/workerbee/scala/main/WorkerBee.scala:469:32, :478:{43,46}
+    .io_dmaExtRdIF_req_ready        (io_dmaScaleA_req_ready & ~biasSteal_layerCapture),	// src/workerbee/scala/main/WorkerBee.scala:506:32, :515:{43,46}
     .io_dmaExtRdIF_req_payload_addr (_aDmaScale_io_dmaExtRdIF_req_payload_addr),
-    .io_regFile_m                   (_regIf_io_cfgRegs_0[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :47:21
-    .io_reg_baseAddr                (_regIf_io_cfgRegs_6),	// src/workerbee/scala/main/WorkerBee.scala:38:21
-    .io_reg_kTile                   (_calcConfig_io_calcConfig_kTile),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_reg_nTile                   (_calcConfig_io_calcConfig_nTile),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_reg_rowOffset               (_calcConfig_io_calcConfig_scaleARowAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:79:26
+    .io_regFile_m                   (_regIf_io_cfgRegs_0[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :84:21
+    .io_reg_baseAddr                (_regIf_io_cfgRegs_6),	// src/workerbee/scala/main/WorkerBee.scala:40:21
+    .io_reg_kTile                   (_calcConfig_io_calcConfig_kTile),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_reg_nTile                   (_calcConfig_io_calcConfig_nTile),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_reg_rowOffset               (_calcConfig_io_calcConfig_scaleARowAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:116:26
     .io_reg_colTileOffset
-      (_calcConfig_io_calcConfig_scaleAColTileAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:79:26
+      (_calcConfig_io_calcConfig_scaleAColTileAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:116:26
     .io_bufPush_valid               (_aDmaScale_io_bufPush_valid),
     .io_bufPush_payload             (_aDmaScale_io_bufPush_payload),
     .io_bufPopFire
-      (_scratchpad_io_scaleAPop_valid & scratchpad_io_scaleAPop_ready)	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:80:26, :584:45
-  );	// src/workerbee/scala/main/WorkerBee.scala:88:45
-  Wb_WorkerBeeDmaRdOnly_3 bDmaScale (	// src/workerbee/scala/main/WorkerBee.scala:89:45
+      (_scratchpad_io_scaleAPop_valid & scratchpad_io_scaleAPop_ready)	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:117:26, :621:45
+  );	// src/workerbee/scala/main/WorkerBee.scala:125:45
+  Wb_WorkerBeeDmaRdOnly_3 bDmaScale (	// src/workerbee/scala/main/WorkerBee.scala:126:45
     .clock                          (clock),
     .reset                          (reset),
     .io_start
       (_calcConfig_io_startOut
        & (_regIf_io_cfgRegs_5[7:4] == 4'h3 | _regIf_io_cfgRegs_5[7:4] == 4'h4
-          | _bDmaScale_io_start_T_3)),	// src/workerbee/scala/main/WbEnum.scala:8:{42,53,58,69}, :9:{43,59}, :10:43, src/workerbee/scala/main/WorkerBee.scala:38:21, :54:24, :79:26, :546:55
+          | _bDmaScale_io_start_T_3)),	// src/workerbee/scala/main/WbEnum.scala:8:{42,53,58,69}, :9:{43,59}, :10:43, src/workerbee/scala/main/WorkerBee.scala:40:21, :91:24, :116:26, :583:55
     .io_busy                        (_bDmaScale_io_busy),
     .io_dmaExtRdIF_rsp_valid        (io_dmaScaleB_rsp_valid),
     .io_dmaExtRdIF_rsp_payload_data (io_dmaScaleB_rsp_payload_data),
     .io_dmaExtRdIF_req_valid        (_bDmaScale_io_dmaExtRdIF_req_valid),
     .io_dmaExtRdIF_req_ready        (io_dmaScaleB_req_ready),
     .io_dmaExtRdIF_req_payload_addr (io_dmaScaleB_req_payload_addr),
-    .io_regFile_loadWMode           (_regIf_io_cfgRegs_5[28]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :67:29
-    .io_regFile_osM1                (_regIf_io_cfgRegs_5[31]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :70:24
-    .io_reg_baseAddr                (_regIf_io_cfgRegs_7),	// src/workerbee/scala/main/WorkerBee.scala:38:21
-    .io_reg_kTile                   (_calcConfig_io_calcConfig_kTile),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_reg_nTile                   (_calcConfig_io_calcConfig_nTile),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_reg_rowOffset               (_calcConfig_io_calcConfig_scaleBRowAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:79:26
+    .io_regFile_loadWMode           (_regIf_io_cfgRegs_5[28]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :104:29
+    .io_regFile_osM1                (_regIf_io_cfgRegs_5[31]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :107:24
+    .io_reg_baseAddr                (_regIf_io_cfgRegs_7),	// src/workerbee/scala/main/WorkerBee.scala:40:21
+    .io_reg_kTile                   (_calcConfig_io_calcConfig_kTile),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_reg_nTile                   (_calcConfig_io_calcConfig_nTile),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_reg_rowOffset               (_calcConfig_io_calcConfig_scaleBRowAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:116:26
     .io_reg_colTileOffset
-      (_calcConfig_io_calcConfig_scaleBColTileAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:79:26
+      (_calcConfig_io_calcConfig_scaleBColTileAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:116:26
     .io_bufPush_valid               (_bDmaScale_io_bufPush_valid),
-    .io_bufPush_ready               (_scratchpad_io_scaleBPush_ready),	// src/workerbee/scala/main/WorkerBee.scala:80:26
+    .io_bufPush_ready               (_scratchpad_io_scaleBPush_ready),	// src/workerbee/scala/main/WorkerBee.scala:117:26
     .io_bufPush_payload             (_bDmaScale_io_bufPush_payload),
     .io_bufPopFire
-      (_scratchpad_io_scaleBPop_valid & scratchpad_io_scaleBPop_ready)	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:80:26, :588:45
-  );	// src/workerbee/scala/main/WorkerBee.scala:89:45
-  Wb_WorkerBeeDmaScaleWr cDmaScale (	// src/workerbee/scala/main/WorkerBee.scala:90:45
+      (_scratchpad_io_scaleBPop_valid & scratchpad_io_scaleBPop_ready)	// src/utils/Stream/Stream.scala:43:26, src/workerbee/scala/main/WorkerBee.scala:117:26, :625:45
+  );	// src/workerbee/scala/main/WorkerBee.scala:126:45
+  Wb_WorkerBeeDmaScaleWr cDmaScale (	// src/workerbee/scala/main/WorkerBee.scala:127:45
     .clock                                    (clock),
     .reset                                    (reset),
     .io_start
       (_calcConfig_io_startOut
        & (_regIf_io_cfgRegs_5[11:8] == 4'h3 | _regIf_io_cfgRegs_5[11:8] == 4'h4
-          | _regIf_io_cfgRegs_5[11:8] == 4'h5)),	// src/workerbee/scala/main/WbEnum.scala:8:{42,53,58,69,74}, :9:{43,59}, :10:43, src/workerbee/scala/main/WorkerBee.scala:38:21, :55:24, :79:26, :598:59
+          | _regIf_io_cfgRegs_5[11:8] == 4'h5)),	// src/workerbee/scala/main/WbEnum.scala:8:{42,53,58,69,74}, :9:{43,59}, :10:43, src/workerbee/scala/main/WorkerBee.scala:40:21, :92:24, :116:26, :635:59
     .io_busy                                  (_cDmaScale_io_busy),
     .io_dmaExtWrIF_rsp_valid                  (io_dmaCScale_rsp_valid),
     .io_dmaExtWrIF_req_valid                  (_cDmaScale_io_dmaExtWrIF_req_valid),
     .io_dmaExtWrIF_req_ready                  (io_dmaCScale_req_ready),
     .io_dmaExtWrIF_req_payload_addr           (io_dmaCScale_req_payload_addr),
     .io_dmaExtWrIF_req_payload_data           (io_dmaCScale_req_payload_data),
-    .io_calcConfig_nTile                      (_calcConfig_io_calcConfig_nTile),	// src/workerbee/scala/main/WorkerBee.scala:79:26
+    .io_calcConfig_nTile                      (_calcConfig_io_calcConfig_nTile),	// src/workerbee/scala/main/WorkerBee.scala:116:26
     .io_calcConfig_scaleCRowAddressOffset
-      (_calcConfig_io_calcConfig_scaleCRowAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:79:26
+      (_calcConfig_io_calcConfig_scaleCRowAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:116:26
     .io_calcConfig_scaleCColTileAddressOffset
-      (_calcConfig_io_calcConfig_scaleCColTileAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:79:26
-    .io_baseAddr                              (_regIf_io_cfgRegs_8),	// src/workerbee/scala/main/WorkerBee.scala:38:21
-    .io_regFile_m                             (_regIf_io_cfgRegs_0[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:38:21, :47:21
-    .io_bufPop_valid                          (_cScaleFifo_io_pop_valid),	// src/workerbee/scala/main/WorkerBee.scala:607:28
+      (_calcConfig_io_calcConfig_scaleCColTileAddressOffset),	// src/workerbee/scala/main/WorkerBee.scala:116:26
+    .io_baseAddr                              (_regIf_io_cfgRegs_8),	// src/workerbee/scala/main/WorkerBee.scala:40:21
+    .io_regFile_m                             (_regIf_io_cfgRegs_0[15:0]),	// src/workerbee/scala/main/WorkerBee.scala:40:21, :84:21
+    .io_bufPop_valid                          (_cScaleFifo_io_pop_valid),	// src/workerbee/scala/main/WorkerBee.scala:644:28
     .io_bufPop_ready                          (_cDmaScale_io_bufPop_ready),
-    .io_bufPop_payload                        (_cScaleFifo_io_pop_payload)	// src/workerbee/scala/main/WorkerBee.scala:607:28
-  );	// src/workerbee/scala/main/WorkerBee.scala:90:45
-  Wb_StreamFifo_5 cScaleFifo (	// src/workerbee/scala/main/WorkerBee.scala:607:28
+    .io_bufPop_payload                        (_cScaleFifo_io_pop_payload)	// src/workerbee/scala/main/WorkerBee.scala:644:28
+  );	// src/workerbee/scala/main/WorkerBee.scala:127:45
+  Wb_StreamFifo_5 cScaleFifo (	// src/workerbee/scala/main/WorkerBee.scala:644:28
     .clock           (clock),
     .reset           (reset),
-    .io_push_valid   (_cvt_io_scaleOut_valid),	// src/workerbee/scala/main/WorkerBee.scala:85:26
+    .io_push_valid   (_cvt_io_scaleOut_valid),	// src/workerbee/scala/main/WorkerBee.scala:122:26
     .io_push_ready   (_cScaleFifo_io_push_ready),
-    .io_push_payload (_cvt_io_scaleOut_bits),	// src/workerbee/scala/main/WorkerBee.scala:85:26
+    .io_push_payload (_cvt_io_scaleOut_bits),	// src/workerbee/scala/main/WorkerBee.scala:122:26
     .io_pop_valid    (_cScaleFifo_io_pop_valid),
-    .io_pop_ready    (_cDmaScale_io_bufPop_ready),	// src/workerbee/scala/main/WorkerBee.scala:90:45
+    .io_pop_ready    (_cDmaScale_io_bufPop_ready),	// src/workerbee/scala/main/WorkerBee.scala:127:45
     .io_pop_payload  (_cScaleFifo_io_pop_payload),
-    .io_flush        (_executor_io_flushC)	// src/workerbee/scala/main/WorkerBee.scala:84:26
-  );	// src/workerbee/scala/main/WorkerBee.scala:607:28
-  assign io_completion_valid = io_completion_valid_0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :113:18
-  assign io_completion_bits_swTag = swTagCtx;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :101:33
+    .io_flush        (_executor_io_flushC)	// src/workerbee/scala/main/WorkerBee.scala:121:26
+  );	// src/workerbee/scala/main/WorkerBee.scala:644:28
+  assign io_cmd_ready = _regIf_io_cmd_ready;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :40:21
+  assign io_resp_valid = _regIf_io_resp_valid & io_cmd_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :40:21, :71:40
+  assign io_resp_bits_data = _regIf_io_resp_bits_data;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :40:21
+  assign io_resp_bits_err = _regIf_io_resp_bits_err;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :40:21
+  assign io_wrErr_0 = io_cmd_valid & _regIf_io_wrErr_0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :40:21, :73:18
+  assign io_wrErr_1 = io_cmd_valid & _regIf_io_wrErr_1;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :40:21, :73:18
+  assign io_wrErr_2 = io_cmd_valid & _regIf_io_wrErr_2;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :40:21, :73:18
+  assign io_wrErr_3 = io_cmd_valid & _regIf_io_wrErr_3;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :40:21, :73:18
+  assign io_completion_valid = io_completion_valid_0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :150:18
+  assign io_completion_bits_swTag = swTagCtx;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :138:33
   assign io_completion_bits_hwTag = 32'h0;	// src/workerbee/scala/main/WorkerBee.scala:4:7
-  assign io_completion_bits_error = _calcConfig_io_errPluse;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :79:26
+  assign io_completion_bits_error = _calcConfig_io_errPluse;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :116:26
   assign io_completion_bits_code =
-    _calcConfig_io_errPluse ? {4'h0, _calcConfig_io_errCode} : 8'h0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :79:26, :138:{33,72}
-  assign io_completion_bits_hwSignal_enable = ~_calcConfig_io_errPluse & hwSigCtx_enable;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :79:26, :102:33, :139:37
+    _calcConfig_io_errPluse ? {4'h0, _calcConfig_io_errCode} : 8'h0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :116:26, :175:{33,72}
+  assign io_completion_bits_hwSignal_enable = ~_calcConfig_io_errPluse & hwSigCtx_enable;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :116:26, :139:33, :176:37
   assign io_completion_bits_hwSignal_isTimeline =
-    ~_calcConfig_io_errPluse & hwSigCtx_isTimeline;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :79:26, :102:33, :139:37
+    ~_calcConfig_io_errPluse & hwSigCtx_isTimeline;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :116:26, :139:33, :176:37
   assign io_completion_bits_hwSignal_group =
-    _calcConfig_io_errPluse ? 5'h0 : hwSigCtx_group;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :79:26, :102:33, :139:37
+    _calcConfig_io_errPluse ? 5'h0 : hwSigCtx_group;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :116:26, :139:33, :176:37
   assign io_completion_bits_hwSignal_mask =
-    _calcConfig_io_errPluse ? 32'h0 : hwSigCtx_mask;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :79:26, :102:33, :139:37
+    _calcConfig_io_errPluse ? 32'h0 : hwSigCtx_mask;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :116:26, :139:33, :176:37
   assign io_completion_bits_hwSignal_timeline =
-    _calcConfig_io_errPluse ? 3'h0 : hwSigCtx_timeline;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :79:26, :102:33, :139:37
-  assign io_respForTracing_valid = tracingSt ? io_completion_valid_0 : _regIf_io_start;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :38:21, :113:18, :142:26, :149:26, :150:23, :160:29
+    _calcConfig_io_errPluse ? 3'h0 : hwSigCtx_timeline;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :116:26, :139:33, :176:37
+  assign io_respForTracing_valid = tracingSt ? io_completion_valid_0 : _regIf_io_start;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :40:21, :150:18, :179:26, :186:26, :187:23, :197:29
   assign io_respForTracing_payload_state =
-    tracingSt ? (_executor_io_done ? 2'h1 : {2{_calcConfig_io_errPluse}}) : 2'h0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :79:26, :84:26, :142:26, :146:35, :149:26, :150:23, :161:27, :162:39, :163:39, :164:39, :657:30
+    tracingSt ? (_executor_io_done ? 2'h1 : {2{_calcConfig_io_errPluse}}) : 2'h0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :116:26, :121:26, :179:26, :183:35, :186:26, :187:23, :198:27, :199:39, :200:39, :201:39, :694:30
   assign io_respForTracing_payload_pc = 32'h0;	// src/workerbee/scala/main/WorkerBee.scala:4:7
   assign io_respForTracing_payload_tag =
-    _GEN_0 ? _regIf_io_startSwTag[7:0] : tracingTagReg;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :38:21, :142:26, :144:26, :149:26, :150:23, :151:19, :153:{23,45}
+    _GEN_0 ? _regIf_io_startSwTag[7:0] : tracingTagReg;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :40:21, :179:26, :181:26, :186:26, :187:23, :188:19, :190:{23,45}
   assign io_dmaA_rsp_ready = 1'h1;	// src/workerbee/scala/main/WorkerBee.scala:4:7
-  assign io_dmaA_req_valid = _aDma_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :81:26
+  assign io_dmaA_req_valid = _aDma_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :118:26
   assign io_dmaC_rsp_ready = 1'h1;	// src/workerbee/scala/main/WorkerBee.scala:4:7
-  assign io_dmaC_req_valid = _cDma_io_dmaExtWrIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :83:26
+  assign io_dmaC_req_valid = _cDma_io_dmaExtWrIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :120:26
   assign io_dmaB_rsp_ready = 1'h1;	// src/workerbee/scala/main/WorkerBee.scala:4:7
-  assign io_dmaB_req_valid = _bDma_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :82:26
-  assign io_dmaScaleA_rsp_ready = io_dmaScaleA_rsp_ready_0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :488:29
-  assign io_dmaScaleA_req_valid = io_perf_scaleA_0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :476:29
+  assign io_dmaB_req_valid = _bDma_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :119:26
+  assign io_dmaScaleA_rsp_ready = io_dmaScaleA_rsp_ready_0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :525:29
+  assign io_dmaScaleA_req_valid = io_perf_scaleA_0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :513:29
   assign io_dmaScaleA_req_payload_addr =
     biasSteal_layerCapture
       ? (rspToBias
            ? _regIf_io_cfgRegs_9 + _GEN_1 + _GEN_2
            : _regIf_io_cfgRegs_10 + _GEN_1 + _GEN_2)
-      : _aDmaScale_io_dmaExtRdIF_req_payload_addr;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :38:21, :88:45, :469:32, :470:32, :473:{41,72}, :474:{41,72}, :477:{36,51}
+      : _aDmaScale_io_dmaExtRdIF_req_payload_addr;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :40:21, :125:45, :506:32, :507:32, :510:{41,72}, :511:{41,72}, :514:{36,51}
   assign io_dmaScaleB_rsp_ready = 1'h1;	// src/workerbee/scala/main/WorkerBee.scala:4:7
-  assign io_dmaScaleB_req_valid = _bDmaScale_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :89:45
+  assign io_dmaScaleB_req_valid = _bDmaScale_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :126:45
   assign io_dmaCScale_rsp_ready = 1'h1;	// src/workerbee/scala/main/WorkerBee.scala:4:7
-  assign io_dmaCScale_req_valid = _cDmaScale_io_dmaExtWrIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :90:45
+  assign io_dmaCScale_req_valid = _cDmaScale_io_dmaExtWrIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :127:45
   assign io_dmaCScale_req_payload_strb = 1'h1;	// src/workerbee/scala/main/WorkerBee.scala:4:7
-  assign io_status_busy = _executor_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :84:26
-  assign io_status_inFlight = inFlight;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :100:33
-  assign io_status_progress = _executor_io_progress;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :84:26
-  assign io_status_aOccupancy = _scratchpad_io_aOccupancy;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :80:26
-  assign io_status_bOccupancy = _scratchpad_io_bOccupancy;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :80:26
-  assign io_status_cOccupancy = _scratchpad_io_cOccupancy;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :80:26
-  assign io_deviceIdle = io_deviceIdle_0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :632:{38,51,76}, :633:{19,36,53}, :634:{38,74}, :635:{38,62,79}, :637:{30,56,82}
-  assign io_flushAck = flushAckReg;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :106:36
-  assign io_perf_dmaA = _aDma_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :81:26
-  assign io_perf_dmaB = _bDma_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :82:26
-  assign io_perf_dmaC = _cDma_io_dmaExtWrIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :83:26
-  assign io_perf_scaleA = io_perf_scaleA_0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :476:29
-  assign io_perf_scaleB = _bDmaScale_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :89:45
-  assign io_perf_scaleC = _cDmaScale_io_dmaExtWrIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :90:45
+  assign io_status_busy = _executor_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :121:26
+  assign io_status_inFlight = inFlight;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :137:33
+  assign io_status_progress = _executor_io_progress;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :121:26
+  assign io_status_aOccupancy = _scratchpad_io_aOccupancy;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :117:26
+  assign io_status_bOccupancy = _scratchpad_io_bOccupancy;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :117:26
+  assign io_status_cOccupancy = _scratchpad_io_cOccupancy;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :117:26
+  assign io_deviceIdle = io_deviceIdle_0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :669:{38,51,76}, :670:{19,36,53}, :671:{38,74}, :672:{38,62,79}, :674:{30,56,82}
+  assign io_flushAck = flushAckReg;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :143:36
+  assign io_apb_PREADY = apbAccept;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :76:{34,47}
+  assign io_apb_PRDATA =
+    apbAccept & ~io_apb_PWRITE & ~(|(io_apb_PADDR[1:0]))
+      ? _regIf_io_resp_bits_data
+      : 32'h0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :40:21, :46:{40,47}, :76:{34,47}, :79:{23,34,37,52}
+  assign io_apb_PSLVERR =
+    apbAccept
+    & ((|(io_apb_PADDR[1:0]))
+       | (io_apb_PWRITE ? _regIf_io_wrErr_0 : _regIf_io_resp_bits_err));	// src/workerbee/scala/main/WorkerBee.scala:4:7, :40:21, :46:{40,47}, :76:{34,47}, :78:{31,47,53}
+  assign io_perf_dmaA = _aDma_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :118:26
+  assign io_perf_dmaB = _bDma_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :119:26
+  assign io_perf_dmaC = _cDma_io_dmaExtWrIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :120:26
+  assign io_perf_scaleA = io_perf_scaleA_0;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :513:29
+  assign io_perf_scaleB = _bDmaScale_io_dmaExtRdIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :126:45
+  assign io_perf_scaleC = _cDmaScale_io_dmaExtWrIF_req_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :127:45
   assign io_perf_array =
     _executor_io_osActive
       ? (|{_wbComb_io_osConsume_15,
@@ -1892,9 +1937,9 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
            _wbComb_io_osConsume_2,
            _wbComb_io_osConsume_1,
            _wbComb_io_osConsume_0})
-      : _executor_io_wbValidIn;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :84:26, :86:24, :660:{24,67,74}
+      : _executor_io_wbValidIn;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :121:26, :123:24, :697:{24,67,74}
   assign io_perf_stallA =
-    _executor_io_osActive ? osRun & ~_osSeq_io_aTokenValid : _executor_io_perf_stallA;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :84:26, :87:24, :657:30, :661:{24,53,56}
+    _executor_io_osActive ? osRun & ~_osSeq_io_aTokenValid : _executor_io_perf_stallA;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :121:26, :124:24, :694:30, :698:{24,53,56}
   assign io_perf_stallB =
     _executor_io_osActive
       ? osRun
@@ -1941,11 +1986,11 @@ module Wb_WorkerBee(	// src/workerbee/scala/main/WorkerBee.scala:4:7
            | ~_osSeq_io_headValid_12 & ~_wbComb_io_osDone_12 | ~_osSeq_io_headValid_13
            & ~_wbComb_io_osDone_13 | ~_osSeq_io_headValid_14 & ~_wbComb_io_osDone_14
            | ~_osSeq_io_headValid_15 & ~_wbComb_io_osDone_15)
-      : _executor_io_perf_stallB;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :84:26, :86:24, :87:24, :470:32, :657:30, :658:{31,53,74,81}, :659:{88,94,97,114}, :662:24, :663:{12,35,42,48,59}
+      : _executor_io_perf_stallB;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :57:8, :121:26, :123:24, :124:24, :694:30, :695:{31,53,74,81}, :696:{88,94,97,114}, :699:24, :700:{12,35,42,48,59}
   assign io_perf_epilogue =
     biasSteal_layerCapture | _io_perf_epilogue_T | _cvt_io_out_valid
-    | _cvt_io_scaleOut_valid;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/workerbee/scala/main/WorkerBee.scala:4:7, :85:26, :469:32, :666:{43,61,81}
-  assign io_perf_busy = _executor_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :84:26
-  assign io_perf_cRowIn = _executor_io_cPush_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :84:26
+    | _cvt_io_scaleOut_valid;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35, src/workerbee/scala/main/WorkerBee.scala:4:7, :122:26, :506:32, :703:{43,61,81}
+  assign io_perf_busy = _executor_io_busy;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :121:26
+  assign io_perf_cRowIn = _executor_io_cPush_valid;	// src/workerbee/scala/main/WorkerBee.scala:4:7, :121:26
 endmodule
 

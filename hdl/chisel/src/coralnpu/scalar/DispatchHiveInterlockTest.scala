@@ -281,7 +281,8 @@ class DispatchHiveInterlockSpec extends AnyFreeSpec with ChiselSim {
       checkIllegal(dut, 0x1c00300bL, illegal = true) // ctrl cmd 7
       checkIllegal(dut, 0x2c00300bL, illegal = true) // ctrl cmd 11
       checkIllegal(dut, 0x8000100bL, illegal = true) // endpoint VPU
-      checkIllegal(dut, 0x0c00300bL, illegal = true) // sched-only cmd on GEMM
+      checkIllegal(dut, 0x0c00300bL, illegal = false) // signal timeline on GEMM
+      checkIllegal(dut, 0x2800300bL, illegal = true) // sched-only cmd on GEMM
       checkIllegal(dut, 0xc000300bL, illegal = true) // ctrl qwr on SCHED
       checkIllegal(dut, 0xc400300bL, illegal = true) // no-sched cmd on SCHED
       checkIllegal(dut, 0x7e62880bL, illegal = true) // register base 63

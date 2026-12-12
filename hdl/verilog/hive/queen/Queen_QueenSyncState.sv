@@ -43,233 +43,401 @@
     `define INIT_RANDOM_PROLOG_
   `endif // RANDOMIZE
 `endif // not def INIT_RANDOM_PROLOG_
-module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
-  input         clock,	// src/queen/scala/main/QueenSyncState.scala:20:7
-                reset,	// src/queen/scala/main/QueenSyncState.scala:20:7
-                io_completion_0_valid,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_completion_0_bits_hwSignal_enable,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_completion_0_bits_hwSignal_isTimeline,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input  [4:0]  io_completion_0_bits_hwSignal_group,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input  [31:0] io_completion_0_bits_hwSignal_mask,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input  [2:0]  io_completion_0_bits_hwSignal_timeline,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input         io_completion_1_valid,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_completion_1_bits_hwSignal_enable,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_completion_1_bits_hwSignal_isTimeline,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input  [4:0]  io_completion_1_bits_hwSignal_group,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input  [31:0] io_completion_1_bits_hwSignal_mask,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input  [2:0]  io_completion_1_bits_hwSignal_timeline,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input         io_completion_2_valid,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_completion_2_bits_hwSignal_enable,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_completion_2_bits_hwSignal_isTimeline,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input  [4:0]  io_completion_2_bits_hwSignal_group,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input  [31:0] io_completion_2_bits_hwSignal_mask,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input  [2:0]  io_completion_2_bits_hwSignal_timeline,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input         io_sw_valid,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_sw_isTimeline,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input  [4:0]  io_sw_index,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input         io_sw_clr,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_sw_assign,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input  [31:0] io_sw_data,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  output [31:0] io_events_0,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_1,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_2,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_3,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_4,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_5,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_6,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_7,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_8,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_9,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_10,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_11,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_12,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_13,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_14,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_15,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_16,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_17,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_18,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_19,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_20,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_21,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_22,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_23,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_24,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_25,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_26,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_27,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_28,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_29,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_30,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_events_31,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_timelines_0,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_timelines_1,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_timelines_2,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_timelines_3,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_timelines_4,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_timelines_5,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_timelines_6,	// src/queen/scala/main/QueenSyncState.scala:21:16
-                io_timelines_7,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  output        io_rollback,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  output [2:0]  io_rollbackId,	// src/queen/scala/main/QueenSyncState.scala:21:16
-  input         io_clear	// src/queen/scala/main/QueenSyncState.scala:21:16
+module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:28:7
+  input         clock,	// src/queen/scala/main/QueenSyncState.scala:28:7
+                reset,	// src/queen/scala/main/QueenSyncState.scala:28:7
+                io_completion_0_valid,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_completion_0_bits_hwSignal_enable,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_completion_0_bits_hwSignal_isTimeline,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [4:0]  io_completion_0_bits_hwSignal_group,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [31:0] io_completion_0_bits_hwSignal_mask,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [2:0]  io_completion_0_bits_hwSignal_timeline,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input         io_completion_1_valid,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_completion_1_bits_hwSignal_enable,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_completion_1_bits_hwSignal_isTimeline,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [4:0]  io_completion_1_bits_hwSignal_group,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [31:0] io_completion_1_bits_hwSignal_mask,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [2:0]  io_completion_1_bits_hwSignal_timeline,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input         io_completion_2_valid,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_completion_2_bits_hwSignal_enable,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_completion_2_bits_hwSignal_isTimeline,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [4:0]  io_completion_2_bits_hwSignal_group,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [31:0] io_completion_2_bits_hwSignal_mask,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [2:0]  io_completion_2_bits_hwSignal_timeline,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input         io_sw_0_valid,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_sw_0_isTimeline,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [4:0]  io_sw_0_index,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input         io_sw_0_clr,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_sw_0_assign,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [31:0] io_sw_0_data,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input         io_sw_1_valid,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_sw_1_isTimeline,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [4:0]  io_sw_1_index,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input         io_sw_1_clr,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_sw_1_assign,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [31:0] io_sw_1_data,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input         io_sw_2_valid,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_sw_2_isTimeline,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [4:0]  io_sw_2_index,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input         io_sw_2_clr,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_sw_2_assign,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [31:0] io_sw_2_data,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input         io_remote_valid,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [4:0]  io_remote_bits_group,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input  [31:0] io_remote_bits_mask,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  output [31:0] io_events_0,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_1,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_2,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_3,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_4,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_5,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_6,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_7,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_8,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_9,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_10,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_11,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_12,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_13,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_14,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_15,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_16,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_17,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_18,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_19,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_20,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_21,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_22,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_23,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_24,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_25,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_26,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_27,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_28,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_29,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_30,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_events_31,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_timelines_0,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_timelines_1,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_timelines_2,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_timelines_3,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_timelines_4,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_timelines_5,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_timelines_6,	// src/queen/scala/main/QueenSyncState.scala:29:16
+                io_timelines_7,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  output        io_timelineErr,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  output [2:0]  io_timelineErrId,	// src/queen/scala/main/QueenSyncState.scala:29:16
+  input         io_clear	// src/queen/scala/main/QueenSyncState.scala:29:16
 );
 
-  reg  [31:0]      events_0;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_1;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_2;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_3;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_4;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_5;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_6;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_7;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_8;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_9;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_10;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_11;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_12;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_13;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_14;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_15;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_16;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_17;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_18;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_19;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_20;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_21;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_22;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_23;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_24;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_25;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_26;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_27;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_28;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_29;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_30;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      events_31;	// src/queen/scala/main/QueenSyncState.scala:31:33
-  reg  [31:0]      timelines_0;	// src/queen/scala/main/QueenSyncState.scala:32:36
-  reg  [31:0]      timelines_1;	// src/queen/scala/main/QueenSyncState.scala:32:36
-  reg  [31:0]      timelines_2;	// src/queen/scala/main/QueenSyncState.scala:32:36
-  reg  [31:0]      timelines_3;	// src/queen/scala/main/QueenSyncState.scala:32:36
-  reg  [31:0]      timelines_4;	// src/queen/scala/main/QueenSyncState.scala:32:36
-  reg  [31:0]      timelines_5;	// src/queen/scala/main/QueenSyncState.scala:32:36
-  reg  [31:0]      timelines_6;	// src/queen/scala/main/QueenSyncState.scala:32:36
-  reg  [31:0]      timelines_7;	// src/queen/scala/main/QueenSyncState.scala:32:36
-  wire             swTimeline = io_sw_valid & io_sw_isTimeline;	// src/queen/scala/main/QueenSyncState.scala:40:42
-  wire             _assignSel_T_28 = swTimeline & io_sw_assign;	// src/queen/scala/main/QueenSyncState.scala:40:42, :53:20
-  wire             assignSel_0 = _assignSel_T_28 & ~(|(io_sw_index[2:0]));	// src/queen/scala/main/QueenSyncState.scala:53:{20,36,50,57}
-  wire             assignSel_1 = _assignSel_T_28 & io_sw_index[2:0] == 3'h1;	// src/queen/scala/main/QueenSyncState.scala:53:{20,36,50,57}
-  wire             assignSel_2 = _assignSel_T_28 & io_sw_index[2:0] == 3'h2;	// src/queen/scala/main/QueenSyncState.scala:53:{20,36,50,57}
-  wire             assignSel_3 = _assignSel_T_28 & io_sw_index[2:0] == 3'h3;	// src/queen/scala/main/QueenSyncState.scala:53:{20,36,50,57}
-  wire             assignSel_4 = _assignSel_T_28 & io_sw_index[2:0] == 3'h4;	// src/queen/scala/main/QueenSyncState.scala:44:58, :53:{20,36,50,57}
-  wire             assignSel_5 = _assignSel_T_28 & io_sw_index[2:0] == 3'h5;	// src/queen/scala/main/QueenSyncState.scala:44:58, :53:{20,36,50,57}
-  wire             assignSel_6 = _assignSel_T_28 & io_sw_index[2:0] == 3'h6;	// src/queen/scala/main/QueenSyncState.scala:44:58, :53:{20,36,50,57}
-  wire             assignSel_7 = _assignSel_T_28 & (&(io_sw_index[2:0]));	// src/queen/scala/main/QueenSyncState.scala:53:{20,36,50,57}
-  wire [7:0][31:0] _GEN =
-    {{timelines_7},
-     {timelines_6},
-     {timelines_5},
-     {timelines_4},
-     {timelines_3},
-     {timelines_2},
-     {timelines_1},
-     {timelines_0}};	// src/queen/scala/main/QueenSyncState.scala:32:36, :55:21
-  wire             io_rollback_0 =
-    (|{assignSel_7,
-       assignSel_6,
-       assignSel_5,
-       assignSel_4,
-       assignSel_3,
-       assignSel_2,
-       assignSel_1,
-       assignSel_0}) & $signed(io_sw_data - _GEN[io_sw_index[2:0]]) < 32'sh0;	// src/queen/scala/main/QueenSyncState.scala:31:41, :53:{36,50}, :54:{30,37,41}, :55:{21,60}
-  always @(posedge clock) begin	// src/queen/scala/main/QueenSyncState.scala:20:7
-    if (reset) begin	// src/queen/scala/main/QueenSyncState.scala:20:7
-      events_0 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_1 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_2 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_3 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_4 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_5 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_6 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_7 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_8 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_9 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_10 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_11 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_12 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_13 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_14 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_15 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_16 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_17 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_18 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_19 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_20 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_21 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_22 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_23 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_24 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_25 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_26 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_27 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_28 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_29 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_30 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      events_31 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}
-      timelines_0 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36
-      timelines_1 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36
-      timelines_2 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36
-      timelines_3 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36
-      timelines_4 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36
-      timelines_5 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36
-      timelines_6 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36
-      timelines_7 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36
+  reg  [31:0] events_0;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_1;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_2;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_3;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_4;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_5;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_6;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_7;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_8;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_9;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_10;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_11;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_12;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_13;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_14;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_15;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_16;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_17;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_18;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_19;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_20;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_21;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_22;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_23;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_24;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_25;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_26;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_27;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_28;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_29;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_30;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] events_31;	// src/queen/scala/main/QueenSyncState.scala:41:33
+  reg  [31:0] timelines_0;	// src/queen/scala/main/QueenSyncState.scala:42:36
+  reg  [31:0] timelines_1;	// src/queen/scala/main/QueenSyncState.scala:42:36
+  reg  [31:0] timelines_2;	// src/queen/scala/main/QueenSyncState.scala:42:36
+  reg  [31:0] timelines_3;	// src/queen/scala/main/QueenSyncState.scala:42:36
+  reg  [31:0] timelines_4;	// src/queen/scala/main/QueenSyncState.scala:42:36
+  reg  [31:0] timelines_5;	// src/queen/scala/main/QueenSyncState.scala:42:36
+  reg  [31:0] timelines_6;	// src/queen/scala/main/QueenSyncState.scala:42:36
+  reg  [31:0] timelines_7;	// src/queen/scala/main/QueenSyncState.scala:42:36
+  wire        assignHit_0 =
+    io_sw_0_valid & io_sw_0_isTimeline & io_sw_0_assign & ~(|(io_sw_0_index[2:0]));	// src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42,52,59}
+  wire        assignHit_1 =
+    io_sw_1_valid & io_sw_1_isTimeline & io_sw_1_assign & ~(|(io_sw_1_index[2:0]));	// src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42,52,59}
+  wire        assignHit_2 =
+    io_sw_2_valid & io_sw_2_isTimeline & io_sw_2_assign & ~(|(io_sw_2_index[2:0]));	// src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42,52,59}
+  wire [1:0]  _nAssign_T_2 =
+    {1'h0, assignHit_0} + {1'h0, assignHit_1} + {1'h0, assignHit_2};	// src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42}, :71:31
+  wire [2:0]  _rollback_T_15 =
+    {assignHit_2 & $signed(io_sw_2_data - timelines_0) < 32'sh0,
+     assignHit_1 & $signed(io_sw_1_data - timelines_0) < 32'sh0,
+     assignHit_0 & $signed(io_sw_0_data - timelines_0) < 32'sh0};	// src/queen/scala/main/QueenSyncState.scala:42:36, :50:17, :70:{30,42}, :74:{26,44,67,75}
+  wire        timelineErr_0 = (|_rollback_T_15) | _nAssign_T_2[1];	// src/queen/scala/main/QueenSyncState.scala:71:31, :74:{75,82}, :75:32, :83:36
+  wire        assignHit_1_0 =
+    io_sw_0_valid & io_sw_0_isTimeline & io_sw_0_assign & io_sw_0_index[2:0] == 3'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42,52,59}
+  wire        assignHit_1_1 =
+    io_sw_1_valid & io_sw_1_isTimeline & io_sw_1_assign & io_sw_1_index[2:0] == 3'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42,52,59}
+  wire        assignHit_1_2 =
+    io_sw_2_valid & io_sw_2_isTimeline & io_sw_2_assign & io_sw_2_index[2:0] == 3'h1;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42,52,59}
+  wire [1:0]  _nAssign_T_5 =
+    {1'h0, assignHit_1_0} + {1'h0, assignHit_1_1} + {1'h0, assignHit_1_2};	// src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42}, :71:31
+  wire [2:0]  _rollback_T_31 =
+    {assignHit_1_2 & $signed(io_sw_2_data - timelines_1) < 32'sh0,
+     assignHit_1_1 & $signed(io_sw_1_data - timelines_1) < 32'sh0,
+     assignHit_1_0 & $signed(io_sw_0_data - timelines_1) < 32'sh0};	// src/queen/scala/main/QueenSyncState.scala:42:36, :50:17, :70:{30,42}, :74:{26,44,67,75}
+  wire        timelineErr_1 = (|_rollback_T_31) | _nAssign_T_5[1];	// src/queen/scala/main/QueenSyncState.scala:71:31, :74:{75,82}, :75:32, :83:36
+  wire        assignHit_2_0 =
+    io_sw_0_valid & io_sw_0_isTimeline & io_sw_0_assign & io_sw_0_index[2:0] == 3'h2;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42,52,59}
+  wire        assignHit_2_1 =
+    io_sw_1_valid & io_sw_1_isTimeline & io_sw_1_assign & io_sw_1_index[2:0] == 3'h2;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42,52,59}
+  wire        assignHit_2_2 =
+    io_sw_2_valid & io_sw_2_isTimeline & io_sw_2_assign & io_sw_2_index[2:0] == 3'h2;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42,52,59}
+  wire [1:0]  _nAssign_T_8 =
+    {1'h0, assignHit_2_0} + {1'h0, assignHit_2_1} + {1'h0, assignHit_2_2};	// src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42}, :71:31
+  wire [2:0]  _rollback_T_47 =
+    {assignHit_2_2 & $signed(io_sw_2_data - timelines_2) < 32'sh0,
+     assignHit_2_1 & $signed(io_sw_1_data - timelines_2) < 32'sh0,
+     assignHit_2_0 & $signed(io_sw_0_data - timelines_2) < 32'sh0};	// src/queen/scala/main/QueenSyncState.scala:42:36, :50:17, :70:{30,42}, :74:{26,44,67,75}
+  wire        timelineErr_2 = (|_rollback_T_47) | _nAssign_T_8[1];	// src/queen/scala/main/QueenSyncState.scala:71:31, :74:{75,82}, :75:32, :83:36
+  wire        assignHit_3_0 =
+    io_sw_0_valid & io_sw_0_isTimeline & io_sw_0_assign & io_sw_0_index[2:0] == 3'h3;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42,52,59}
+  wire        assignHit_3_1 =
+    io_sw_1_valid & io_sw_1_isTimeline & io_sw_1_assign & io_sw_1_index[2:0] == 3'h3;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42,52,59}
+  wire        assignHit_3_2 =
+    io_sw_2_valid & io_sw_2_isTimeline & io_sw_2_assign & io_sw_2_index[2:0] == 3'h3;	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42,52,59}
+  wire [1:0]  _nAssign_T_11 =
+    {1'h0, assignHit_3_0} + {1'h0, assignHit_3_1} + {1'h0, assignHit_3_2};	// src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42}, :71:31
+  wire [2:0]  _rollback_T_63 =
+    {assignHit_3_2 & $signed(io_sw_2_data - timelines_3) < 32'sh0,
+     assignHit_3_1 & $signed(io_sw_1_data - timelines_3) < 32'sh0,
+     assignHit_3_0 & $signed(io_sw_0_data - timelines_3) < 32'sh0};	// src/queen/scala/main/QueenSyncState.scala:42:36, :50:17, :70:{30,42}, :74:{26,44,67,75}
+  wire        timelineErr_3 = (|_rollback_T_63) | _nAssign_T_11[1];	// src/queen/scala/main/QueenSyncState.scala:71:31, :74:{75,82}, :75:32, :83:36
+  wire        assignHit_4_0 =
+    io_sw_0_valid & io_sw_0_isTimeline & io_sw_0_assign & io_sw_0_index[2:0] == 3'h4;	// src/queen/scala/main/QueenSyncState.scala:50:17, :54:58, :70:{30,42,52,59}
+  wire        assignHit_4_1 =
+    io_sw_1_valid & io_sw_1_isTimeline & io_sw_1_assign & io_sw_1_index[2:0] == 3'h4;	// src/queen/scala/main/QueenSyncState.scala:50:17, :54:58, :70:{30,42,52,59}
+  wire        assignHit_4_2 =
+    io_sw_2_valid & io_sw_2_isTimeline & io_sw_2_assign & io_sw_2_index[2:0] == 3'h4;	// src/queen/scala/main/QueenSyncState.scala:50:17, :54:58, :70:{30,42,52,59}
+  wire [1:0]  _nAssign_T_14 =
+    {1'h0, assignHit_4_0} + {1'h0, assignHit_4_1} + {1'h0, assignHit_4_2};	// src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42}, :71:31
+  wire [2:0]  _rollback_T_79 =
+    {assignHit_4_2 & $signed(io_sw_2_data - timelines_4) < 32'sh0,
+     assignHit_4_1 & $signed(io_sw_1_data - timelines_4) < 32'sh0,
+     assignHit_4_0 & $signed(io_sw_0_data - timelines_4) < 32'sh0};	// src/queen/scala/main/QueenSyncState.scala:42:36, :50:17, :70:{30,42}, :74:{26,44,67,75}
+  wire        timelineErr_4 = (|_rollback_T_79) | _nAssign_T_14[1];	// src/queen/scala/main/QueenSyncState.scala:71:31, :74:{75,82}, :75:32, :83:36
+  wire        assignHit_5_0 =
+    io_sw_0_valid & io_sw_0_isTimeline & io_sw_0_assign & io_sw_0_index[2:0] == 3'h5;	// src/queen/scala/main/QueenSyncState.scala:50:17, :54:58, :70:{30,42,52,59}
+  wire        assignHit_5_1 =
+    io_sw_1_valid & io_sw_1_isTimeline & io_sw_1_assign & io_sw_1_index[2:0] == 3'h5;	// src/queen/scala/main/QueenSyncState.scala:50:17, :54:58, :70:{30,42,52,59}
+  wire        assignHit_5_2 =
+    io_sw_2_valid & io_sw_2_isTimeline & io_sw_2_assign & io_sw_2_index[2:0] == 3'h5;	// src/queen/scala/main/QueenSyncState.scala:50:17, :54:58, :70:{30,42,52,59}
+  wire [1:0]  _nAssign_T_17 =
+    {1'h0, assignHit_5_0} + {1'h0, assignHit_5_1} + {1'h0, assignHit_5_2};	// src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42}, :71:31
+  wire [2:0]  _rollback_T_95 =
+    {assignHit_5_2 & $signed(io_sw_2_data - timelines_5) < 32'sh0,
+     assignHit_5_1 & $signed(io_sw_1_data - timelines_5) < 32'sh0,
+     assignHit_5_0 & $signed(io_sw_0_data - timelines_5) < 32'sh0};	// src/queen/scala/main/QueenSyncState.scala:42:36, :50:17, :70:{30,42}, :74:{26,44,67,75}
+  wire        timelineErr_5 = (|_rollback_T_95) | _nAssign_T_17[1];	// src/queen/scala/main/QueenSyncState.scala:71:31, :74:{75,82}, :75:32, :83:36
+  wire        assignHit_6_0 =
+    io_sw_0_valid & io_sw_0_isTimeline & io_sw_0_assign & io_sw_0_index[2:0] == 3'h6;	// src/queen/scala/main/QueenSyncState.scala:50:17, :54:58, :70:{30,42,52,59}
+  wire        assignHit_6_1 =
+    io_sw_1_valid & io_sw_1_isTimeline & io_sw_1_assign & io_sw_1_index[2:0] == 3'h6;	// src/queen/scala/main/QueenSyncState.scala:50:17, :54:58, :70:{30,42,52,59}
+  wire        assignHit_6_2 =
+    io_sw_2_valid & io_sw_2_isTimeline & io_sw_2_assign & io_sw_2_index[2:0] == 3'h6;	// src/queen/scala/main/QueenSyncState.scala:50:17, :54:58, :70:{30,42,52,59}
+  wire [1:0]  _nAssign_T_20 =
+    {1'h0, assignHit_6_0} + {1'h0, assignHit_6_1} + {1'h0, assignHit_6_2};	// src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42}, :71:31
+  wire [2:0]  _rollback_T_111 =
+    {assignHit_6_2 & $signed(io_sw_2_data - timelines_6) < 32'sh0,
+     assignHit_6_1 & $signed(io_sw_1_data - timelines_6) < 32'sh0,
+     assignHit_6_0 & $signed(io_sw_0_data - timelines_6) < 32'sh0};	// src/queen/scala/main/QueenSyncState.scala:42:36, :50:17, :70:{30,42}, :74:{26,44,67,75}
+  wire        timelineErr_6 = (|_rollback_T_111) | _nAssign_T_20[1];	// src/queen/scala/main/QueenSyncState.scala:71:31, :74:{75,82}, :75:32, :83:36
+  wire        assignHit_7_0 =
+    io_sw_0_valid & io_sw_0_isTimeline & io_sw_0_assign & (&(io_sw_0_index[2:0]));	// src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42,52,59}
+  wire        assignHit_7_1 =
+    io_sw_1_valid & io_sw_1_isTimeline & io_sw_1_assign & (&(io_sw_1_index[2:0]));	// src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42,52,59}
+  wire        assignHit_7_2 =
+    io_sw_2_valid & io_sw_2_isTimeline & io_sw_2_assign & (&(io_sw_2_index[2:0]));	// src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42,52,59}
+  wire [1:0]  _nAssign_T_23 =
+    {1'h0, assignHit_7_0} + {1'h0, assignHit_7_1} + {1'h0, assignHit_7_2};	// src/queen/scala/main/QueenSyncState.scala:50:17, :70:{30,42}, :71:31
+  wire [2:0]  _rollback_T_127 =
+    {assignHit_7_2 & $signed(io_sw_2_data - timelines_7) < 32'sh0,
+     assignHit_7_1 & $signed(io_sw_1_data - timelines_7) < 32'sh0,
+     assignHit_7_0 & $signed(io_sw_0_data - timelines_7) < 32'sh0};	// src/queen/scala/main/QueenSyncState.scala:42:36, :50:17, :70:{30,42}, :74:{26,44,67,75}
+  wire [7:0]  _io_timelineErr_T =
+    {(|_rollback_T_127) | _nAssign_T_23[1],
+     timelineErr_6,
+     timelineErr_5,
+     timelineErr_4,
+     timelineErr_3,
+     timelineErr_2,
+     timelineErr_1,
+     timelineErr_0};	// src/queen/scala/main/QueenSyncState.scala:71:31, :74:{75,82}, :75:32, :83:36, :85:35
+  always @(posedge clock) begin	// src/queen/scala/main/QueenSyncState.scala:28:7
+    if (reset) begin	// src/queen/scala/main/QueenSyncState.scala:28:7
+      events_0 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_1 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_2 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_3 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_4 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_5 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_6 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_7 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_8 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_9 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_10 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_11 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_12 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_13 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_14 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_15 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_16 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_17 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_18 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_19 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_20 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_21 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_22 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_23 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_24 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_25 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_26 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_27 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_28 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_29 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_30 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      events_31 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:41:33, :74:67
+      timelines_0 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:42:36, :74:67
+      timelines_1 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:42:36, :74:67
+      timelines_2 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:42:36, :74:67
+      timelines_3 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:42:36, :74:67
+      timelines_4 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:42:36, :74:67
+      timelines_5 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:42:36, :74:67
+      timelines_6 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:42:36, :74:67
+      timelines_7 <= 32'h0;	// src/queen/scala/main/QueenSyncState.scala:42:36, :74:67
     end
-    else begin	// src/queen/scala/main/QueenSyncState.scala:20:7
-      automatic logic swEvent = io_sw_valid & ~io_sw_isTimeline;	// src/queen/scala/main/QueenSyncState.scala:39:{39,42}
+    else begin	// src/queen/scala/main/QueenSyncState.scala:28:7
       automatic logic _hwInc_T_126 =
-        io_completion_0_valid & io_completion_0_bits_hwSignal_enable;	// src/queen/scala/main/QueenSyncState.scala:37:17
+        io_completion_0_valid & io_completion_0_bits_hwSignal_enable;	// src/queen/scala/main/QueenSyncState.scala:47:17
       automatic logic _hwInc_T_131 =
-        io_completion_1_valid & io_completion_1_bits_hwSignal_enable;	// src/queen/scala/main/QueenSyncState.scala:37:17
+        io_completion_1_valid & io_completion_1_bits_hwSignal_enable;	// src/queen/scala/main/QueenSyncState.scala:47:17
       automatic logic _hwInc_T_136 =
-        io_completion_2_valid & io_completion_2_bits_hwSignal_enable;	// src/queen/scala/main/QueenSyncState.scala:37:17
-      automatic logic sel = swEvent & io_sw_index == 5'h0;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_1 = swEvent & io_sw_index == 5'h1;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_2 = swEvent & io_sw_index == 5'h2;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_3 = swEvent & io_sw_index == 5'h3;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_4 = swEvent & io_sw_index == 5'h4;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_5 = swEvent & io_sw_index == 5'h5;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_6 = swEvent & io_sw_index == 5'h6;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_7 = swEvent & io_sw_index == 5'h7;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_8 = swEvent & io_sw_index == 5'h8;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_9 = swEvent & io_sw_index == 5'h9;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_10 = swEvent & io_sw_index == 5'hA;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_11 = swEvent & io_sw_index == 5'hB;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_12 = swEvent & io_sw_index == 5'hC;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_13 = swEvent & io_sw_index == 5'hD;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_14 = swEvent & io_sw_index == 5'hE;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_15 = swEvent & io_sw_index == 5'hF;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_16 = swEvent & io_sw_index == 5'h10;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_17 = swEvent & io_sw_index == 5'h11;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_18 = swEvent & io_sw_index == 5'h12;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_19 = swEvent & io_sw_index == 5'h13;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_20 = swEvent & io_sw_index == 5'h14;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_21 = swEvent & io_sw_index == 5'h15;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_22 = swEvent & io_sw_index == 5'h16;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_23 = swEvent & io_sw_index == 5'h17;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_24 = swEvent & io_sw_index == 5'h18;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_25 = swEvent & io_sw_index == 5'h19;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_26 = swEvent & io_sw_index == 5'h1A;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_27 = swEvent & io_sw_index == 5'h1B;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_28 = swEvent & io_sw_index == 5'h1C;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_29 = swEvent & io_sw_index == 5'h1D;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_30 = swEvent & io_sw_index == 5'h1E;	// src/queen/scala/main/QueenSyncState.scala:39:39, :44:58, :46:{27,42}
-      automatic logic sel_31 = swEvent & (&io_sw_index);	// src/queen/scala/main/QueenSyncState.scala:39:39, :46:{27,42}
+        io_completion_2_valid & io_completion_2_bits_hwSignal_enable;	// src/queen/scala/main/QueenSyncState.scala:47:17
+      automatic logic _swClr_T_2 = io_sw_0_index == 5'h0;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_8 = io_sw_1_index == 5'h0;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_14 = io_sw_2_index == 5'h0;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_21 = io_sw_0_index == 5'h1;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_27 = io_sw_1_index == 5'h1;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_33 = io_sw_2_index == 5'h1;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_40 = io_sw_0_index == 5'h2;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_46 = io_sw_1_index == 5'h2;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_52 = io_sw_2_index == 5'h2;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_59 = io_sw_0_index == 5'h3;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_65 = io_sw_1_index == 5'h3;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_71 = io_sw_2_index == 5'h3;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_78 = io_sw_0_index == 5'h4;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_84 = io_sw_1_index == 5'h4;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_90 = io_sw_2_index == 5'h4;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_97 = io_sw_0_index == 5'h5;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_103 = io_sw_1_index == 5'h5;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_109 = io_sw_2_index == 5'h5;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_116 = io_sw_0_index == 5'h6;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_122 = io_sw_1_index == 5'h6;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_128 = io_sw_2_index == 5'h6;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_135 = io_sw_0_index == 5'h7;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_141 = io_sw_1_index == 5'h7;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_147 = io_sw_2_index == 5'h7;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_154 = io_sw_0_index == 5'h8;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_160 = io_sw_1_index == 5'h8;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_166 = io_sw_2_index == 5'h8;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_173 = io_sw_0_index == 5'h9;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_179 = io_sw_1_index == 5'h9;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_185 = io_sw_2_index == 5'h9;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_192 = io_sw_0_index == 5'hA;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_198 = io_sw_1_index == 5'hA;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_204 = io_sw_2_index == 5'hA;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_211 = io_sw_0_index == 5'hB;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_217 = io_sw_1_index == 5'hB;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_223 = io_sw_2_index == 5'hB;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_230 = io_sw_0_index == 5'hC;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_236 = io_sw_1_index == 5'hC;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_242 = io_sw_2_index == 5'hC;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_249 = io_sw_0_index == 5'hD;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_255 = io_sw_1_index == 5'hD;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_261 = io_sw_2_index == 5'hD;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_268 = io_sw_0_index == 5'hE;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_274 = io_sw_1_index == 5'hE;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_280 = io_sw_2_index == 5'hE;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_287 = io_sw_0_index == 5'hF;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_293 = io_sw_1_index == 5'hF;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_299 = io_sw_2_index == 5'hF;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_306 = io_sw_0_index == 5'h10;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_312 = io_sw_1_index == 5'h10;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_318 = io_sw_2_index == 5'h10;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_325 = io_sw_0_index == 5'h11;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_331 = io_sw_1_index == 5'h11;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_337 = io_sw_2_index == 5'h11;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_344 = io_sw_0_index == 5'h12;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_350 = io_sw_1_index == 5'h12;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_356 = io_sw_2_index == 5'h12;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_363 = io_sw_0_index == 5'h13;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_369 = io_sw_1_index == 5'h13;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_375 = io_sw_2_index == 5'h13;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_382 = io_sw_0_index == 5'h14;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_388 = io_sw_1_index == 5'h14;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_394 = io_sw_2_index == 5'h14;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_401 = io_sw_0_index == 5'h15;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_407 = io_sw_1_index == 5'h15;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_413 = io_sw_2_index == 5'h15;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_420 = io_sw_0_index == 5'h16;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_426 = io_sw_1_index == 5'h16;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_432 = io_sw_2_index == 5'h16;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_439 = io_sw_0_index == 5'h17;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_445 = io_sw_1_index == 5'h17;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_451 = io_sw_2_index == 5'h17;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_458 = io_sw_0_index == 5'h18;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_464 = io_sw_1_index == 5'h18;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_470 = io_sw_2_index == 5'h18;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_477 = io_sw_0_index == 5'h19;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_483 = io_sw_1_index == 5'h19;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_489 = io_sw_2_index == 5'h19;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_496 = io_sw_0_index == 5'h1A;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_502 = io_sw_1_index == 5'h1A;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_508 = io_sw_2_index == 5'h1A;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_515 = io_sw_0_index == 5'h1B;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_521 = io_sw_1_index == 5'h1B;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_527 = io_sw_2_index == 5'h1B;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_534 = io_sw_0_index == 5'h1C;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_540 = io_sw_1_index == 5'h1C;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_546 = io_sw_2_index == 5'h1C;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_553 = io_sw_0_index == 5'h1D;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_559 = io_sw_1_index == 5'h1D;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_565 = io_sw_2_index == 5'h1D;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_572 = io_sw_0_index == 5'h1E;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_578 = io_sw_1_index == 5'h1E;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
+      automatic logic _swClr_T_584 = io_sw_2_index == 5'h1E;	// src/queen/scala/main/QueenSyncState.scala:54:58, :57:46
       events_0 <=
         io_clear
           ? 32'h0
-          : events_0 & ~(sel & io_sw_clr ? io_sw_data : 32'h0)
+          : events_0
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_2 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_8 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_14 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h0
                  ? io_completion_0_bits_hwSignal_mask
@@ -281,11 +449,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h0
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_2 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_8 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_14 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h0
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_1 <=
         io_clear
           ? 32'h0
-          : events_1 & ~(sel_1 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_1
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_21 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_27 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_33 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h1
                  ? io_completion_0_bits_hwSignal_mask
@@ -297,11 +486,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h1
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_1 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_21 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_27 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_33 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h1
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_2 <=
         io_clear
           ? 32'h0
-          : events_2 & ~(sel_2 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_2
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_40 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_46 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_52 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h2
                  ? io_completion_0_bits_hwSignal_mask
@@ -313,11 +523,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h2
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_2 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_40 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_46 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_52 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h2
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_3 <=
         io_clear
           ? 32'h0
-          : events_3 & ~(sel_3 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_3
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_59 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_65 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_71 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h3
                  ? io_completion_0_bits_hwSignal_mask
@@ -329,11 +560,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h3
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_3 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_59 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_65 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_71 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h3
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_4 <=
         io_clear
           ? 32'h0
-          : events_4 & ~(sel_4 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_4
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_78 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_84 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_90 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h4
                  ? io_completion_0_bits_hwSignal_mask
@@ -345,11 +597,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h4
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_4 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_78 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_84 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_90 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h4
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_5 <=
         io_clear
           ? 32'h0
-          : events_5 & ~(sel_5 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_5
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_97 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_103 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_109 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h5
                  ? io_completion_0_bits_hwSignal_mask
@@ -361,11 +634,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h5
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_5 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_97 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_103 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_109 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h5
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_6 <=
         io_clear
           ? 32'h0
-          : events_6 & ~(sel_6 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_6
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_116 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_122 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_128 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h6
                  ? io_completion_0_bits_hwSignal_mask
@@ -377,11 +671,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h6
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_6 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_116 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_122 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_128 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h6
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_7 <=
         io_clear
           ? 32'h0
-          : events_7 & ~(sel_7 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_7
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_135 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_141 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_147 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h7
                  ? io_completion_0_bits_hwSignal_mask
@@ -393,11 +708,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h7
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_7 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_135 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_141 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_147 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h7
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_8 <=
         io_clear
           ? 32'h0
-          : events_8 & ~(sel_8 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_8
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_154 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_160 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_166 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h8
                  ? io_completion_0_bits_hwSignal_mask
@@ -409,11 +745,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h8
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_8 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_154 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_160 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_166 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h8
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_9 <=
         io_clear
           ? 32'h0
-          : events_9 & ~(sel_9 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_9
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_173 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_179 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_185 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h9
                  ? io_completion_0_bits_hwSignal_mask
@@ -425,11 +782,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h9
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_9 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_173 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_179 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_185 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h9
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_10 <=
         io_clear
           ? 32'h0
-          : events_10 & ~(sel_10 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_10
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_192 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_198 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_204 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'hA
                  ? io_completion_0_bits_hwSignal_mask
@@ -441,11 +819,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'hA
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_10 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_192 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_198 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_204 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'hA
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_11 <=
         io_clear
           ? 32'h0
-          : events_11 & ~(sel_11 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_11
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_211 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_217 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_223 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'hB
                  ? io_completion_0_bits_hwSignal_mask
@@ -457,11 +856,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'hB
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_11 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_211 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_217 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_223 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'hB
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_12 <=
         io_clear
           ? 32'h0
-          : events_12 & ~(sel_12 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_12
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_230 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_236 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_242 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'hC
                  ? io_completion_0_bits_hwSignal_mask
@@ -473,11 +893,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'hC
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_12 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_230 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_236 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_242 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'hC
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_13 <=
         io_clear
           ? 32'h0
-          : events_13 & ~(sel_13 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_13
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_249 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_255 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_261 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'hD
                  ? io_completion_0_bits_hwSignal_mask
@@ -489,11 +930,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'hD
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_13 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_249 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_255 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_261 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'hD
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_14 <=
         io_clear
           ? 32'h0
-          : events_14 & ~(sel_14 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_14
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_268 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_274 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_280 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'hE
                  ? io_completion_0_bits_hwSignal_mask
@@ -505,11 +967,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'hE
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_14 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_268 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_274 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_280 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'hE
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_15 <=
         io_clear
           ? 32'h0
-          : events_15 & ~(sel_15 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_15
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_287 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_293 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_299 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'hF
                  ? io_completion_0_bits_hwSignal_mask
@@ -521,11 +1004,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'hF
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_15 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_287 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_293 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_299 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'hF
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_16 <=
         io_clear
           ? 32'h0
-          : events_16 & ~(sel_16 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_16
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_306 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_312 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_318 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h10
                  ? io_completion_0_bits_hwSignal_mask
@@ -537,11 +1041,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h10
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_16 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_306 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_312 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_318 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h10
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_17 <=
         io_clear
           ? 32'h0
-          : events_17 & ~(sel_17 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_17
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_325 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_331 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_337 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h11
                  ? io_completion_0_bits_hwSignal_mask
@@ -553,11 +1078,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h11
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_17 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_325 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_331 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_337 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h11
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_18 <=
         io_clear
           ? 32'h0
-          : events_18 & ~(sel_18 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_18
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_344 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_350 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_356 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h12
                  ? io_completion_0_bits_hwSignal_mask
@@ -569,11 +1115,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h12
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_18 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_344 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_350 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_356 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h12
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_19 <=
         io_clear
           ? 32'h0
-          : events_19 & ~(sel_19 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_19
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_363 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_369 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_375 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h13
                  ? io_completion_0_bits_hwSignal_mask
@@ -585,11 +1152,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h13
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_19 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_363 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_369 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_375 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h13
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_20 <=
         io_clear
           ? 32'h0
-          : events_20 & ~(sel_20 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_20
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_382 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_388 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_394 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h14
                  ? io_completion_0_bits_hwSignal_mask
@@ -601,11 +1189,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h14
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_20 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_382 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_388 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_394 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h14
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_21 <=
         io_clear
           ? 32'h0
-          : events_21 & ~(sel_21 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_21
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_401 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_407 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_413 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h15
                  ? io_completion_0_bits_hwSignal_mask
@@ -617,11 +1226,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h15
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_21 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_401 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_407 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_413 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h15
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_22 <=
         io_clear
           ? 32'h0
-          : events_22 & ~(sel_22 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_22
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_420 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_426 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_432 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h16
                  ? io_completion_0_bits_hwSignal_mask
@@ -633,11 +1263,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h16
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_22 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_420 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_426 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_432 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h16
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_23 <=
         io_clear
           ? 32'h0
-          : events_23 & ~(sel_23 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_23
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_439 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_445 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_451 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h17
                  ? io_completion_0_bits_hwSignal_mask
@@ -649,11 +1300,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h17
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_23 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_439 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_445 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_451 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h17
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_24 <=
         io_clear
           ? 32'h0
-          : events_24 & ~(sel_24 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_24
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_458 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_464 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_470 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h18
                  ? io_completion_0_bits_hwSignal_mask
@@ -665,11 +1337,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h18
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_24 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_458 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_464 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_470 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h18
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_25 <=
         io_clear
           ? 32'h0
-          : events_25 & ~(sel_25 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_25
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_477 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_483 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_489 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h19
                  ? io_completion_0_bits_hwSignal_mask
@@ -681,11 +1374,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h19
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_25 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_477 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_483 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_489 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h19
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_26 <=
         io_clear
           ? 32'h0
-          : events_26 & ~(sel_26 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_26
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_496 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_502 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_508 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h1A
                  ? io_completion_0_bits_hwSignal_mask
@@ -697,11 +1411,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h1A
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_26 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_496 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_502 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_508 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h1A
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_27 <=
         io_clear
           ? 32'h0
-          : events_27 & ~(sel_27 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_27
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_515 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_521 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_527 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h1B
                  ? io_completion_0_bits_hwSignal_mask
@@ -713,11 +1448,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h1B
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_27 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_515 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_521 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_527 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h1B
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_28 <=
         io_clear
           ? 32'h0
-          : events_28 & ~(sel_28 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_28
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_534 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_540 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_546 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h1C
                  ? io_completion_0_bits_hwSignal_mask
@@ -729,11 +1485,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h1C
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_28 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_534 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_540 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_546 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h1C
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_29 <=
         io_clear
           ? 32'h0
-          : events_29 & ~(sel_29 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_29
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_553 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_559 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_565 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h1D
                  ? io_completion_0_bits_hwSignal_mask
@@ -745,11 +1522,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h1D
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_29 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_553 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_559 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_565 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h1D
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_30 <=
         io_clear
           ? 32'h0
-          : events_30 & ~(sel_30 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_30
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_572 & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_578 & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_584 & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & io_completion_0_bits_hwSignal_group == 5'h1E
                  ? io_completion_0_bits_hwSignal_mask
@@ -761,11 +1559,32 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & io_completion_2_bits_hwSignal_group == 5'h1E
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_30 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & _swClr_T_572 & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & _swClr_T_578 & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & _swClr_T_584 & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & io_remote_bits_group == 5'h1E
+                 ? io_remote_bits_mask
+                 : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       events_31 <=
         io_clear
           ? 32'h0
-          : events_31 & ~(sel_31 & io_sw_clr ? io_sw_data : 32'h0)
+          : events_31
+            & ~((io_sw_0_valid & ~io_sw_0_isTimeline & (&io_sw_0_index) & io_sw_0_clr
+                   ? io_sw_0_data
+                   : 32'h0)
+                | (io_sw_1_valid & ~io_sw_1_isTimeline & (&io_sw_1_index) & io_sw_1_clr
+                     ? io_sw_1_data
+                     : 32'h0)
+                | (io_sw_2_valid & ~io_sw_2_isTimeline & (&io_sw_2_index) & io_sw_2_clr
+                     ? io_sw_2_data
+                     : 32'h0))
             | (_hwInc_T_126 & ~io_completion_0_bits_hwSignal_isTimeline
                & (&io_completion_0_bits_hwSignal_group)
                  ? io_completion_0_bits_hwSignal_mask
@@ -777,12 +1596,24 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
             | (_hwInc_T_136 & ~io_completion_2_bits_hwSignal_isTimeline
                & (&io_completion_2_bits_hwSignal_group)
                  ? io_completion_2_bits_hwSignal_mask
-                 : 32'h0) | (sel_31 & ~io_sw_clr ? io_sw_data : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:31:{33,41}, :37:{17,43,73}, :44:{16,33,58}, :45:23, :46:27, :47:{24,29,32}, :48:{24,29}, :49:{25,58,60,68,76}
+                 : 32'h0)
+            | (io_sw_0_valid & ~io_sw_0_isTimeline & (&io_sw_0_index) & ~io_sw_0_clr
+                 ? io_sw_0_data
+                 : 32'h0)
+            | (io_sw_1_valid & ~io_sw_1_isTimeline & (&io_sw_1_index) & ~io_sw_1_clr
+                 ? io_sw_1_data
+                 : 32'h0)
+            | (io_sw_2_valid & ~io_sw_2_isTimeline & (&io_sw_2_index) & ~io_sw_2_clr
+                 ? io_sw_2_data
+                 : 32'h0)
+            | (io_remote_valid & (&io_remote_bits_group) ? io_remote_bits_mask : 32'h0);	// src/queen/scala/main/QueenSyncState.scala:41:33, :47:{17,43,73}, :50:{17,33}, :54:{16,33,58}, :55:23, :57:{16,35,46,54,57}, :58:23, :60:{16,35,54}, :61:23, :62:{28,45,69}, :64:{25,58,60,68,76,84}, :74:67
       timelines_0 <=
         io_clear
           ? 32'h0
-          : assignSel_0 & ~io_rollback_0
-              ? io_sw_data
+          : _nAssign_T_2 == 2'h1 & ~(|_rollback_T_15)
+              ? (assignHit_0 ? io_sw_0_data : 32'h0)
+                | (assignHit_1 ? io_sw_1_data : 32'h0)
+                | (assignHit_2 ? io_sw_2_data : 32'h0)
               : timelines_0
                 + {30'h0,
                    {1'h0,
@@ -794,12 +1625,23 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
                      + {1'h0,
                         _hwInc_T_136 & io_completion_2_bits_hwSignal_isTimeline
                           & io_completion_2_bits_hwSignal_timeline == 3'h0}}
-                + {31'h0, swTimeline & ~io_sw_assign & ~(|(io_sw_index[2:0]))};	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36, :37:{17,43}, :40:42, :44:58, :53:{36,50,57}, :54:41, :59:29, :60:{28,56}, :61:{32,35,49,70}, :62:{35,38}, :63:28, :64:{16,50,58}
+                + {30'h0,
+                   {1'h0,
+                    io_sw_0_valid & io_sw_0_isTimeline & ~io_sw_0_assign
+                      & ~(|(io_sw_0_index[2:0]))}
+                     + {1'h0,
+                        io_sw_1_valid & io_sw_1_isTimeline & ~io_sw_1_assign
+                          & ~(|(io_sw_1_index[2:0]))}
+                     + {1'h0,
+                        io_sw_2_valid & io_sw_2_isTimeline & ~io_sw_2_assign
+                          & ~(|(io_sw_2_index[2:0]))}};	// src/queen/scala/main/QueenSyncState.scala:42:36, :47:{17,43}, :50:17, :70:{30,42,52,59}, :71:31, :72:31, :74:{67,75,82}, :75:32, :76:29, :77:{28,56}, :78:29, :79:{30,33,43,60}, :80:{30,38,41}, :81:28, :82:{16,50,58}
       timelines_1 <=
         io_clear
           ? 32'h0
-          : assignSel_1 & ~io_rollback_0
-              ? io_sw_data
+          : _nAssign_T_5 == 2'h1 & ~(|_rollback_T_31)
+              ? (assignHit_1_0 ? io_sw_0_data : 32'h0)
+                | (assignHit_1_1 ? io_sw_1_data : 32'h0)
+                | (assignHit_1_2 ? io_sw_2_data : 32'h0)
               : timelines_1
                 + {30'h0,
                    {1'h0,
@@ -811,12 +1653,23 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
                      + {1'h0,
                         _hwInc_T_136 & io_completion_2_bits_hwSignal_isTimeline
                           & io_completion_2_bits_hwSignal_timeline == 3'h1}}
-                + {31'h0, swTimeline & ~io_sw_assign & io_sw_index[2:0] == 3'h1};	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36, :37:{17,43}, :40:42, :53:{36,50,57}, :54:41, :59:29, :60:{28,56}, :61:{32,35,49,70}, :62:{35,38}, :63:28, :64:{16,50,58}
+                + {30'h0,
+                   {1'h0,
+                    io_sw_0_valid & io_sw_0_isTimeline & ~io_sw_0_assign
+                      & io_sw_0_index[2:0] == 3'h1}
+                     + {1'h0,
+                        io_sw_1_valid & io_sw_1_isTimeline & ~io_sw_1_assign
+                          & io_sw_1_index[2:0] == 3'h1}
+                     + {1'h0,
+                        io_sw_2_valid & io_sw_2_isTimeline & ~io_sw_2_assign
+                          & io_sw_2_index[2:0] == 3'h1}};	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenSyncState.scala:42:36, :47:{17,43}, :50:17, :70:{30,42,52}, :71:31, :72:31, :74:{67,75,82}, :75:32, :76:29, :77:{28,56}, :78:29, :79:{30,33,43,60}, :80:{30,38,41}, :81:28, :82:{16,50,58}
       timelines_2 <=
         io_clear
           ? 32'h0
-          : assignSel_2 & ~io_rollback_0
-              ? io_sw_data
+          : _nAssign_T_8 == 2'h1 & ~(|_rollback_T_47)
+              ? (assignHit_2_0 ? io_sw_0_data : 32'h0)
+                | (assignHit_2_1 ? io_sw_1_data : 32'h0)
+                | (assignHit_2_2 ? io_sw_2_data : 32'h0)
               : timelines_2
                 + {30'h0,
                    {1'h0,
@@ -828,12 +1681,23 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
                      + {1'h0,
                         _hwInc_T_136 & io_completion_2_bits_hwSignal_isTimeline
                           & io_completion_2_bits_hwSignal_timeline == 3'h2}}
-                + {31'h0, swTimeline & ~io_sw_assign & io_sw_index[2:0] == 3'h2};	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36, :37:{17,43}, :40:42, :53:{36,50,57}, :54:41, :59:29, :60:{28,56}, :61:{32,35,49,70}, :62:{35,38}, :63:28, :64:{16,50,58}
+                + {30'h0,
+                   {1'h0,
+                    io_sw_0_valid & io_sw_0_isTimeline & ~io_sw_0_assign
+                      & io_sw_0_index[2:0] == 3'h2}
+                     + {1'h0,
+                        io_sw_1_valid & io_sw_1_isTimeline & ~io_sw_1_assign
+                          & io_sw_1_index[2:0] == 3'h2}
+                     + {1'h0,
+                        io_sw_2_valid & io_sw_2_isTimeline & ~io_sw_2_assign
+                          & io_sw_2_index[2:0] == 3'h2}};	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenSyncState.scala:42:36, :47:{17,43}, :50:17, :70:{30,42,52}, :71:31, :72:31, :74:{67,75,82}, :75:32, :76:29, :77:{28,56}, :78:29, :79:{30,33,43,60}, :80:{30,38,41}, :81:28, :82:{16,50,58}
       timelines_3 <=
         io_clear
           ? 32'h0
-          : assignSel_3 & ~io_rollback_0
-              ? io_sw_data
+          : _nAssign_T_11 == 2'h1 & ~(|_rollback_T_63)
+              ? (assignHit_3_0 ? io_sw_0_data : 32'h0)
+                | (assignHit_3_1 ? io_sw_1_data : 32'h0)
+                | (assignHit_3_2 ? io_sw_2_data : 32'h0)
               : timelines_3
                 + {30'h0,
                    {1'h0,
@@ -845,12 +1709,23 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
                      + {1'h0,
                         _hwInc_T_136 & io_completion_2_bits_hwSignal_isTimeline
                           & io_completion_2_bits_hwSignal_timeline == 3'h3}}
-                + {31'h0, swTimeline & ~io_sw_assign & io_sw_index[2:0] == 3'h3};	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36, :37:{17,43}, :40:42, :53:{36,50,57}, :54:41, :59:29, :60:{28,56}, :61:{32,35,49,70}, :62:{35,38}, :63:28, :64:{16,50,58}
+                + {30'h0,
+                   {1'h0,
+                    io_sw_0_valid & io_sw_0_isTimeline & ~io_sw_0_assign
+                      & io_sw_0_index[2:0] == 3'h3}
+                     + {1'h0,
+                        io_sw_1_valid & io_sw_1_isTimeline & ~io_sw_1_assign
+                          & io_sw_1_index[2:0] == 3'h3}
+                     + {1'h0,
+                        io_sw_2_valid & io_sw_2_isTimeline & ~io_sw_2_assign
+                          & io_sw_2_index[2:0] == 3'h3}};	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenSyncState.scala:42:36, :47:{17,43}, :50:17, :70:{30,42,52}, :71:31, :72:31, :74:{67,75,82}, :75:32, :76:29, :77:{28,56}, :78:29, :79:{30,33,43,60}, :80:{30,38,41}, :81:28, :82:{16,50,58}
       timelines_4 <=
         io_clear
           ? 32'h0
-          : assignSel_4 & ~io_rollback_0
-              ? io_sw_data
+          : _nAssign_T_14 == 2'h1 & ~(|_rollback_T_79)
+              ? (assignHit_4_0 ? io_sw_0_data : 32'h0)
+                | (assignHit_4_1 ? io_sw_1_data : 32'h0)
+                | (assignHit_4_2 ? io_sw_2_data : 32'h0)
               : timelines_4
                 + {30'h0,
                    {1'h0,
@@ -862,12 +1737,23 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
                      + {1'h0,
                         _hwInc_T_136 & io_completion_2_bits_hwSignal_isTimeline
                           & io_completion_2_bits_hwSignal_timeline == 3'h4}}
-                + {31'h0, swTimeline & ~io_sw_assign & io_sw_index[2:0] == 3'h4};	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36, :37:{17,43}, :40:42, :44:58, :53:{36,50}, :54:41, :59:29, :60:{28,56}, :61:{32,35,49,70}, :62:{35,38}, :63:28, :64:{16,50,58}
+                + {30'h0,
+                   {1'h0,
+                    io_sw_0_valid & io_sw_0_isTimeline & ~io_sw_0_assign
+                      & io_sw_0_index[2:0] == 3'h4}
+                     + {1'h0,
+                        io_sw_1_valid & io_sw_1_isTimeline & ~io_sw_1_assign
+                          & io_sw_1_index[2:0] == 3'h4}
+                     + {1'h0,
+                        io_sw_2_valid & io_sw_2_isTimeline & ~io_sw_2_assign
+                          & io_sw_2_index[2:0] == 3'h4}};	// src/queen/scala/main/QueenSyncState.scala:42:36, :47:{17,43}, :50:17, :54:58, :70:{30,42,52}, :71:31, :72:31, :74:{67,75,82}, :75:32, :76:29, :77:{28,56}, :78:29, :79:{30,33,43,60}, :80:{30,38,41}, :81:28, :82:{16,50,58}
       timelines_5 <=
         io_clear
           ? 32'h0
-          : assignSel_5 & ~io_rollback_0
-              ? io_sw_data
+          : _nAssign_T_17 == 2'h1 & ~(|_rollback_T_95)
+              ? (assignHit_5_0 ? io_sw_0_data : 32'h0)
+                | (assignHit_5_1 ? io_sw_1_data : 32'h0)
+                | (assignHit_5_2 ? io_sw_2_data : 32'h0)
               : timelines_5
                 + {30'h0,
                    {1'h0,
@@ -879,12 +1765,23 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
                      + {1'h0,
                         _hwInc_T_136 & io_completion_2_bits_hwSignal_isTimeline
                           & io_completion_2_bits_hwSignal_timeline == 3'h5}}
-                + {31'h0, swTimeline & ~io_sw_assign & io_sw_index[2:0] == 3'h5};	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36, :37:{17,43}, :40:42, :44:58, :53:{36,50}, :54:41, :59:29, :60:{28,56}, :61:{32,35,49,70}, :62:{35,38}, :63:28, :64:{16,50,58}
+                + {30'h0,
+                   {1'h0,
+                    io_sw_0_valid & io_sw_0_isTimeline & ~io_sw_0_assign
+                      & io_sw_0_index[2:0] == 3'h5}
+                     + {1'h0,
+                        io_sw_1_valid & io_sw_1_isTimeline & ~io_sw_1_assign
+                          & io_sw_1_index[2:0] == 3'h5}
+                     + {1'h0,
+                        io_sw_2_valid & io_sw_2_isTimeline & ~io_sw_2_assign
+                          & io_sw_2_index[2:0] == 3'h5}};	// src/queen/scala/main/QueenSyncState.scala:42:36, :47:{17,43}, :50:17, :54:58, :70:{30,42,52}, :71:31, :72:31, :74:{67,75,82}, :75:32, :76:29, :77:{28,56}, :78:29, :79:{30,33,43,60}, :80:{30,38,41}, :81:28, :82:{16,50,58}
       timelines_6 <=
         io_clear
           ? 32'h0
-          : assignSel_6 & ~io_rollback_0
-              ? io_sw_data
+          : _nAssign_T_20 == 2'h1 & ~(|_rollback_T_111)
+              ? (assignHit_6_0 ? io_sw_0_data : 32'h0)
+                | (assignHit_6_1 ? io_sw_1_data : 32'h0)
+                | (assignHit_6_2 ? io_sw_2_data : 32'h0)
               : timelines_6
                 + {30'h0,
                    {1'h0,
@@ -896,12 +1793,23 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
                      + {1'h0,
                         _hwInc_T_136 & io_completion_2_bits_hwSignal_isTimeline
                           & io_completion_2_bits_hwSignal_timeline == 3'h6}}
-                + {31'h0, swTimeline & ~io_sw_assign & io_sw_index[2:0] == 3'h6};	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36, :37:{17,43}, :40:42, :44:58, :53:{36,50}, :54:41, :59:29, :60:{28,56}, :61:{32,35,49,70}, :62:{35,38}, :63:28, :64:{16,50,58}
+                + {30'h0,
+                   {1'h0,
+                    io_sw_0_valid & io_sw_0_isTimeline & ~io_sw_0_assign
+                      & io_sw_0_index[2:0] == 3'h6}
+                     + {1'h0,
+                        io_sw_1_valid & io_sw_1_isTimeline & ~io_sw_1_assign
+                          & io_sw_1_index[2:0] == 3'h6}
+                     + {1'h0,
+                        io_sw_2_valid & io_sw_2_isTimeline & ~io_sw_2_assign
+                          & io_sw_2_index[2:0] == 3'h6}};	// src/queen/scala/main/QueenSyncState.scala:42:36, :47:{17,43}, :50:17, :54:58, :70:{30,42,52}, :71:31, :72:31, :74:{67,75,82}, :75:32, :76:29, :77:{28,56}, :78:29, :79:{30,33,43,60}, :80:{30,38,41}, :81:28, :82:{16,50,58}
       timelines_7 <=
         io_clear
           ? 32'h0
-          : assignSel_7 & ~io_rollback_0
-              ? io_sw_data
+          : _nAssign_T_23 == 2'h1 & ~(|_rollback_T_127)
+              ? (assignHit_7_0 ? io_sw_0_data : 32'h0)
+                | (assignHit_7_1 ? io_sw_1_data : 32'h0)
+                | (assignHit_7_2 ? io_sw_2_data : 32'h0)
               : timelines_7
                 + {30'h0,
                    {1'h0,
@@ -913,109 +1821,127 @@ module Queen_QueenSyncState(	// src/queen/scala/main/QueenSyncState.scala:20:7
                      + {1'h0,
                         _hwInc_T_136 & io_completion_2_bits_hwSignal_isTimeline
                           & (&io_completion_2_bits_hwSignal_timeline)}}
-                + {31'h0, swTimeline & ~io_sw_assign & (&(io_sw_index[2:0]))};	// src/queen/scala/main/QueenSyncState.scala:31:41, :32:36, :37:{17,43}, :40:42, :53:{36,50}, :54:41, :59:29, :60:{28,56}, :61:{32,35,49,70}, :62:{35,38}, :63:28, :64:{16,50,58}
+                + {30'h0,
+                   {1'h0,
+                    io_sw_0_valid & io_sw_0_isTimeline & ~io_sw_0_assign
+                      & (&(io_sw_0_index[2:0]))}
+                     + {1'h0,
+                        io_sw_1_valid & io_sw_1_isTimeline & ~io_sw_1_assign
+                          & (&(io_sw_1_index[2:0]))}
+                     + {1'h0,
+                        io_sw_2_valid & io_sw_2_isTimeline & ~io_sw_2_assign
+                          & (&(io_sw_2_index[2:0]))}};	// src/queen/scala/main/QueenSyncState.scala:42:36, :47:{17,43}, :50:17, :70:{30,42,52}, :71:31, :72:31, :74:{67,75,82}, :75:32, :76:29, :77:{28,56}, :78:29, :79:{30,33,43,60}, :80:{30,38,41}, :81:28, :82:{16,50,58}
     end
   end // always @(posedge)
-  `ifdef ENABLE_INITIAL_REG_	// src/queen/scala/main/QueenSyncState.scala:20:7
-    `ifdef FIRRTL_BEFORE_INITIAL	// src/queen/scala/main/QueenSyncState.scala:20:7
-      `FIRRTL_BEFORE_INITIAL	// src/queen/scala/main/QueenSyncState.scala:20:7
+  `ifdef ENABLE_INITIAL_REG_	// src/queen/scala/main/QueenSyncState.scala:28:7
+    `ifdef FIRRTL_BEFORE_INITIAL	// src/queen/scala/main/QueenSyncState.scala:28:7
+      `FIRRTL_BEFORE_INITIAL	// src/queen/scala/main/QueenSyncState.scala:28:7
     `endif // FIRRTL_BEFORE_INITIAL
-    initial begin	// src/queen/scala/main/QueenSyncState.scala:20:7
-      automatic logic [31:0] _RANDOM[0:39];	// src/queen/scala/main/QueenSyncState.scala:20:7
-      `ifdef INIT_RANDOM_PROLOG_	// src/queen/scala/main/QueenSyncState.scala:20:7
-        `INIT_RANDOM_PROLOG_	// src/queen/scala/main/QueenSyncState.scala:20:7
+    initial begin	// src/queen/scala/main/QueenSyncState.scala:28:7
+      automatic logic [31:0] _RANDOM[0:39];	// src/queen/scala/main/QueenSyncState.scala:28:7
+      `ifdef INIT_RANDOM_PROLOG_	// src/queen/scala/main/QueenSyncState.scala:28:7
+        `INIT_RANDOM_PROLOG_	// src/queen/scala/main/QueenSyncState.scala:28:7
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// src/queen/scala/main/QueenSyncState.scala:20:7
+      `ifdef RANDOMIZE_REG_INIT	// src/queen/scala/main/QueenSyncState.scala:28:7
         for (logic [5:0] i = 6'h0; i < 6'h28; i += 6'h1) begin
-          _RANDOM[i] = `RANDOM;	// src/queen/scala/main/QueenSyncState.scala:20:7
-        end	// src/queen/scala/main/QueenSyncState.scala:20:7
-        events_0 = _RANDOM[6'h0];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_1 = _RANDOM[6'h1];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_2 = _RANDOM[6'h2];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_3 = _RANDOM[6'h3];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_4 = _RANDOM[6'h4];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_5 = _RANDOM[6'h5];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_6 = _RANDOM[6'h6];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_7 = _RANDOM[6'h7];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_8 = _RANDOM[6'h8];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_9 = _RANDOM[6'h9];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_10 = _RANDOM[6'hA];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_11 = _RANDOM[6'hB];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_12 = _RANDOM[6'hC];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_13 = _RANDOM[6'hD];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_14 = _RANDOM[6'hE];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_15 = _RANDOM[6'hF];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_16 = _RANDOM[6'h10];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_17 = _RANDOM[6'h11];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_18 = _RANDOM[6'h12];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_19 = _RANDOM[6'h13];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_20 = _RANDOM[6'h14];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_21 = _RANDOM[6'h15];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_22 = _RANDOM[6'h16];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_23 = _RANDOM[6'h17];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_24 = _RANDOM[6'h18];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_25 = _RANDOM[6'h19];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_26 = _RANDOM[6'h1A];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_27 = _RANDOM[6'h1B];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_28 = _RANDOM[6'h1C];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_29 = _RANDOM[6'h1D];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_30 = _RANDOM[6'h1E];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        events_31 = _RANDOM[6'h1F];	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-        timelines_0 = _RANDOM[6'h20];	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
-        timelines_1 = _RANDOM[6'h21];	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
-        timelines_2 = _RANDOM[6'h22];	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
-        timelines_3 = _RANDOM[6'h23];	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
-        timelines_4 = _RANDOM[6'h24];	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
-        timelines_5 = _RANDOM[6'h25];	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
-        timelines_6 = _RANDOM[6'h26];	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
-        timelines_7 = _RANDOM[6'h27];	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
+          _RANDOM[i] = `RANDOM;	// src/queen/scala/main/QueenSyncState.scala:28:7
+        end	// src/queen/scala/main/QueenSyncState.scala:28:7
+        events_0 = _RANDOM[6'h0];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_1 = _RANDOM[6'h1];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_2 = _RANDOM[6'h2];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_3 = _RANDOM[6'h3];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_4 = _RANDOM[6'h4];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_5 = _RANDOM[6'h5];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_6 = _RANDOM[6'h6];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_7 = _RANDOM[6'h7];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_8 = _RANDOM[6'h8];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_9 = _RANDOM[6'h9];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_10 = _RANDOM[6'hA];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_11 = _RANDOM[6'hB];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_12 = _RANDOM[6'hC];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_13 = _RANDOM[6'hD];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_14 = _RANDOM[6'hE];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_15 = _RANDOM[6'hF];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_16 = _RANDOM[6'h10];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_17 = _RANDOM[6'h11];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_18 = _RANDOM[6'h12];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_19 = _RANDOM[6'h13];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_20 = _RANDOM[6'h14];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_21 = _RANDOM[6'h15];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_22 = _RANDOM[6'h16];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_23 = _RANDOM[6'h17];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_24 = _RANDOM[6'h18];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_25 = _RANDOM[6'h19];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_26 = _RANDOM[6'h1A];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_27 = _RANDOM[6'h1B];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_28 = _RANDOM[6'h1C];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_29 = _RANDOM[6'h1D];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_30 = _RANDOM[6'h1E];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        events_31 = _RANDOM[6'h1F];	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+        timelines_0 = _RANDOM[6'h20];	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
+        timelines_1 = _RANDOM[6'h21];	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
+        timelines_2 = _RANDOM[6'h22];	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
+        timelines_3 = _RANDOM[6'h23];	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
+        timelines_4 = _RANDOM[6'h24];	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
+        timelines_5 = _RANDOM[6'h25];	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
+        timelines_6 = _RANDOM[6'h26];	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
+        timelines_7 = _RANDOM[6'h27];	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// src/queen/scala/main/QueenSyncState.scala:20:7
-      `FIRRTL_AFTER_INITIAL	// src/queen/scala/main/QueenSyncState.scala:20:7
+    `ifdef FIRRTL_AFTER_INITIAL	// src/queen/scala/main/QueenSyncState.scala:28:7
+      `FIRRTL_AFTER_INITIAL	// src/queen/scala/main/QueenSyncState.scala:28:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  assign io_events_0 = events_0;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_1 = events_1;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_2 = events_2;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_3 = events_3;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_4 = events_4;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_5 = events_5;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_6 = events_6;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_7 = events_7;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_8 = events_8;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_9 = events_9;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_10 = events_10;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_11 = events_11;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_12 = events_12;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_13 = events_13;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_14 = events_14;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_15 = events_15;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_16 = events_16;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_17 = events_17;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_18 = events_18;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_19 = events_19;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_20 = events_20;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_21 = events_21;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_22 = events_22;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_23 = events_23;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_24 = events_24;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_25 = events_25;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_26 = events_26;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_27 = events_27;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_28 = events_28;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_29 = events_29;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_30 = events_30;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_events_31 = events_31;	// src/queen/scala/main/QueenSyncState.scala:20:7, :31:33
-  assign io_timelines_0 = timelines_0;	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
-  assign io_timelines_1 = timelines_1;	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
-  assign io_timelines_2 = timelines_2;	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
-  assign io_timelines_3 = timelines_3;	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
-  assign io_timelines_4 = timelines_4;	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
-  assign io_timelines_5 = timelines_5;	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
-  assign io_timelines_6 = timelines_6;	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
-  assign io_timelines_7 = timelines_7;	// src/queen/scala/main/QueenSyncState.scala:20:7, :32:36
-  assign io_rollback = io_rollback_0;	// src/queen/scala/main/QueenSyncState.scala:20:7, :54:41
-  assign io_rollbackId = io_sw_index[2:0];	// src/queen/scala/main/QueenSyncState.scala:20:7, :53:50
+  assign io_events_0 = events_0;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_1 = events_1;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_2 = events_2;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_3 = events_3;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_4 = events_4;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_5 = events_5;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_6 = events_6;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_7 = events_7;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_8 = events_8;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_9 = events_9;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_10 = events_10;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_11 = events_11;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_12 = events_12;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_13 = events_13;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_14 = events_14;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_15 = events_15;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_16 = events_16;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_17 = events_17;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_18 = events_18;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_19 = events_19;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_20 = events_20;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_21 = events_21;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_22 = events_22;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_23 = events_23;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_24 = events_24;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_25 = events_25;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_26 = events_26;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_27 = events_27;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_28 = events_28;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_29 = events_29;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_30 = events_30;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_events_31 = events_31;	// src/queen/scala/main/QueenSyncState.scala:28:7, :41:33
+  assign io_timelines_0 = timelines_0;	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
+  assign io_timelines_1 = timelines_1;	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
+  assign io_timelines_2 = timelines_2;	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
+  assign io_timelines_3 = timelines_3;	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
+  assign io_timelines_4 = timelines_4;	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
+  assign io_timelines_5 = timelines_5;	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
+  assign io_timelines_6 = timelines_6;	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
+  assign io_timelines_7 = timelines_7;	// src/queen/scala/main/QueenSyncState.scala:28:7, :42:36
+  assign io_timelineErr = |_io_timelineErr_T;	// src/queen/scala/main/QueenSyncState.scala:28:7, :85:{35,42}
+  assign io_timelineErrId =
+    ~(|_io_timelineErr_T) | timelineErr_0
+      ? 3'h0
+      : timelineErr_1
+          ? 3'h1
+          : timelineErr_2
+              ? 3'h2
+              : timelineErr_3
+                  ? 3'h3
+                  : timelineErr_4 ? 3'h4 : timelineErr_5 ? 3'h5 : {2'h3, ~timelineErr_6};	// src/main/scala/chisel3/util/Mux.scala:58:84, src/queen/scala/main/QueenSyncState.scala:28:7, :54:58, :83:36, :85:{35,42}, :87:28
 endmodule
 
